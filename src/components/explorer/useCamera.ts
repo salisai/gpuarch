@@ -30,6 +30,9 @@ export interface Insets {
   left: number;
 }
 
+/** Animation progress at which the camera counts as arrived (focus moves, URL settles). */
+const ARRIVED_AT = 0.995;
+
 export const ZERO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
 
 /** Camera that fits `rect` with padding into the visible part of the viewport. */
@@ -121,18 +124,22 @@ export function useCamera(containerRef: React.RefObject<HTMLElement | null>, ini
         return;
       }
       const from = get();
-      const progress = { t: 0 };
+      let arrived = false;
+      // The spring's tail is invisible; treat the camera as arrived once it is visually there.
+      const arrive = () => {
+        if (arrived) return;
+        arrived = true;
+        setAnimating(false);
+        opts.onComplete?.();
+      };
       setAnimating(true);
       controls.current = animate(0, 1, {
-        ...(reducedMotion ? motionTokens.cameraReduced : motionTokens.camera),
+        ...motionTokens.camera,
         onUpdate: (t) => {
-          progress.t = t;
           set(interpolateCamera(from, target, t));
+          if (t >= ARRIVED_AT) arrive();
         },
-        onComplete: () => {
-          setAnimating(false);
-          opts.onComplete?.();
-        },
+        onComplete: arrive,
       });
     },
     [viewport, reducedMotion, get, set],

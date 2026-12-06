@@ -11,6 +11,7 @@ import { describeUnit } from "@/components/explorer/describe";
 import { Legend } from "@/components/explorer/Legend";
 import { Minimap } from "@/components/explorer/Minimap";
 import { QuerySync } from "@/components/explorer/QuerySync";
+import { ShortcutsDialog } from "@/components/explorer/ShortcutsDialog";
 import { ScreenReaderTree } from "@/components/explorer/ScreenReaderTree";
 import { fitCamera, useCamera, type Insets, ZERO_INSETS } from "@/components/explorer/useCamera";
 import { ZoomControls } from "@/components/explorer/ZoomControls";
@@ -350,6 +351,7 @@ export function Explorer({ variantId, toolbar, renderPanel, bottomInset = 0 }: E
         <KeyBridge svgRef={svgRef} onKeyDown={onSvgKeyDown} />
       </div>
       {panel}
+      <ShortcutsDialog />
     </div>
   );
 }
