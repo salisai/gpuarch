@@ -35,7 +35,6 @@ src/
   lib/                 pure logic: build-tree, layout, metrics, format, paths, unit-style
   styles/
     theme.css          the ONLY file with color values
-docs/                  product, design system, architecture, H100 data, decisions log
 e2e/                   Playwright specs
 scripts/               check-colors, validate-data
 ```
@@ -102,7 +101,7 @@ CI runs all of these on every pull request.
 - [Conventional commits](https://www.conventionalcommits.org/): `feat: …`, `fix: …`, `data: …` (number changes), `docs: …`, `chore: …`.
 - One topic per PR. For data changes, link the source in the PR description.
 - Fill in the PR checklist, and attach screenshots in both themes for UI changes.
-- Record non-obvious decisions in `docs/DECISIONS.md` (one line: date, decision, reason).
+- Explain non-obvious decisions in the PR description.
 
 ## Reporting a wrong number
 

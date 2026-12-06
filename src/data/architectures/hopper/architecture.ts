@@ -8,7 +8,7 @@ const unpublishedTensorRate = (key: string, label: string) => ({
   value: null,
   unit: "flops" as const,
   provenance: "unpublished" as const,
-  note: "NVIDIA's per-SM per-clock table (whitepaper) could not be verified; see docs/DECISIONS.md.",
+  note: "NVIDIA's per-SM per-clock table (whitepaper) could not be verified against a readable NVIDIA source, so those rates are shown as not published.",
 });
 
 /**

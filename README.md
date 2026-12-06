@@ -3,8 +3,8 @@
 **Zoom from a rack of 8 GPUs down to a single Tensor Core, with real numbers at every level.**
 
 <!-- TODO(maintainer): record a ~10 s screen capture (node → GPU → GPC → TPC → SM → SMSP, then a variant switch)
-     and save it as docs/media/demo.gif. -->
-![GPU Atlas demo](docs/media/demo.gif)
+     and save it as .github/media/demo.gif. -->
+![GPU Atlas demo](.github/media/demo.gif)
 
 **Live demo:** _coming soon_. The first Vercel deployment will be linked here. To run it locally, see [Quick start](#quick-start).
 
@@ -73,11 +73,9 @@ Per-unit metrics are always **the datasheet total divided by the enabled units**
 - Data-flow animations (a GEMM tile moving HBM → L2 → SMEM → Tensor Core)
 - Internationalization
 
-Issue drafts live in [docs/ROADMAP_ISSUES.md](docs/ROADMAP_ISSUES.md).
-
 ## Contributing
 
-Contributions are welcome, especially new architectures and data corrections. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Design and engineering decisions are logged in [docs/DECISIONS.md](docs/DECISIONS.md).
+Contributions are welcome, especially new architectures and data corrections. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
 
 ## Deployment
 

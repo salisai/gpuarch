@@ -48,3 +48,9 @@ next-env.d.ts
 
 # claude
 .claude/settings.local.json
+
+# Local planning docs and agent instructions (not published)
+/docs/
+/CLAUDE.md
+/AGENTS.md
+/CODE_OF_CONDUCT.md

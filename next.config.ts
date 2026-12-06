@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  // Every route is statically generated; see docs/DECISIONS.md for why Cache Components is off.
+  // Every route is statically generated; Cache Components is off so unknown explorer paths can 404 (dynamicParams = false).
   cacheComponents: false,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   turbopack: {
