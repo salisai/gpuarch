@@ -1,0 +1,24 @@
+// Copy to architecture.ts. See ../hopper/architecture.ts for a complete example.
+import { Architecture, type ArchitectureInput } from "@/data/schema";
+import { cite } from "@/data/sources";
+
+const data: ArchitectureInput = {
+  id: "my-family", // URL-safe id, e.g. "ampere"
+  name: "My Family", // display name
+  vendor: "Vendor",
+  year: 2020,
+  summary: "One or two sentences on what is new in this architecture.",
+  // Architectural per-clock rates (per SM). Use provenance "whitepaper" + a source,
+  // "derived" + a formula, or value: null + "unpublished".
+  metrics: [
+    // { key: "perclk.fp32", label: "FP32 FLOP per clock per SM", value: 128, unit: "flops",
+    //   provenance: "derived", formula: "64 FP32 cores × 2 FLOP per FMA", sources: [cite("my-whitepaper", "Table 2")] },
+  ],
+  innovations: [
+    // { id: "feature", title: "Feature", summary: "What it does and why it matters.", sources: [cite("my-whitepaper")] },
+  ],
+  sources: [],
+};
+
+export const myArchitecture = Architecture.parse(data);
+void cite;

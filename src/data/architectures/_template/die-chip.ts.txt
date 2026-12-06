@@ -1,0 +1,29 @@
+// Copy to die-<chip>.ts. See ../hopper/die-gh100.ts for a complete example.
+//
+// The die root is kind "gpu" with an `absolute` layout (design space, e.g. 1600 × 1000).
+// Containers (gpc, tpc, sm, smsp) are `zoomable: true` and need a `layout`.
+// Leaf units (tensor-core, l2, hbm …) use `repeat` to draw N identical cells cheaply.
+// Ids must be URL-safe and stable: they become explorer URLs (/variant/gpu/gpc-3/tpc-4).
+import { Die, type DieInput } from "@/data/schema";
+
+const data: DieInput = {
+  id: "mychip",
+  name: "MYCHIP",
+  architecture: "my-family",
+  root: {
+    id: "gpu",
+    kind: "gpu",
+    label: "MYCHIP",
+    zoomable: true,
+    layout: { type: "absolute", size: { w: 1600, h: 1000 }, boxes: { /* "gpc-0": { x, y, w, h }, … */ } },
+    children: [
+      // { id: "gpc-0", kind: "gpc", label: "GPC 0", zoomable: true, layout: { type: "grid", cols: 3 }, children: [ … ] },
+    ],
+  },
+  metrics: [],
+  facts: {},
+  // Level 0 (the server). Each GPU slot is a child of kind "gpu"; links connect child ids.
+  nodeTemplates: [],
+};
+
+export const myChip = Die.parse(data);

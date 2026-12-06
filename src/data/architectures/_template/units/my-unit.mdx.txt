@@ -1,0 +1,5 @@
+export const summary = "One sentence: what this unit does.";
+export const sources = [{ id: "my-whitepaper", locator: "Figure 3" }];
+
+Two to four sentences for ML and inference engineers: why this unit matters for real
+workloads. Precise, plain, no hype.

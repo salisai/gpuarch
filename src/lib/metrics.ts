@@ -1,0 +1,316 @@
+/**
+ * Per-unit metrics derived from the variant's datasheet totals (ARCHITECTURE §3.2).
+ *
+ * Source of truth = NVIDIA's per-GPU figures. Per-unit values are GPU total × (enabled
+ * units in the subtree / enabled units in the GPU), so they always add up to the datasheet.
+ * GPU totals are never recomputed from per-clock rates × clocks.
+ */
+import type { Metric, SourceRef } from "@/data/schema";
+import type { ResolvedNode, ResolvedTree } from "@/lib/build-tree";
+import { formatMetric, formatNumber } from "@/lib/format";
+import { DEFAULT_PRECISION, getPrecision, hasSparse, type PrecisionInfo, type Sparsity } from "@/lib/precision";
+
+export interface MetricGroup {
+  title: string;
+  metrics: Metric[];
+}
+
+export interface UnitMetrics {
+  /** Peak compute for the selected (or the unit's native) precision. */
+  headline: Metric | null;
+  /** Precision the headline refers to (may differ from the selection for CUDA cores). */
+  precision: PrecisionInfo | null;
+  sparsity: Sparsity;
+  share: { text: string; fraction: number } | null;
+  groups: MetricGroup[];
+  notes: string[];
+}
+
+const fmt = formatMetric;
+
+function totalMetric(tree: ResolvedTree, key: string): Metric | undefined {
+  return tree.variant.totals.find((m) => m.key === key);
+}
+
+function derived(key: string, label: string, value: number | null, unit: Metric["unit"], formula: string, sources: SourceRef[] = [], note?: string): Metric {
+  if (value === null) return { key, label, value: null, unit, provenance: "unpublished", sources: [], note };
+  return { key, label, value, unit, provenance: "derived", formula, sources, note };
+}
+
+/** Peak for one GPU at a precision/sparsity: datasheet (sparse / non-tensor) or derived (dense = sparse ÷ 2). */
+export function gpuPeak(tree: ResolvedTree, precisionId: string, sparsity: Sparsity): Metric | null {
+  const p = getPrecision(precisionId);
+  if (!p) return null;
+  const plain = totalMetric(tree, `peak.${p.id}`);
+  if (plain) return plain;
+  const sparse = totalMetric(tree, `peak.${p.id}.sparse`);
+  if (!sparse) return null;
+  if (sparsity === "sparse") return { ...sparse, label: `${p.label} Tensor (sparse)` };
+  return derived(
+    `peak.${p.id}.dense`,
+    `${p.label} Tensor (dense)`,
+    sparse.value === null ? null : sparse.value / 2,
+    sparse.unit,
+    `${fmt(sparse.value, sparse.unit)} (with sparsity) ÷ 2`,
+    sparse.sources,
+  );
+}
+
+/** Per-SM peak: GPU total ÷ enabled SMs. */
+export function smPeak(tree: ResolvedTree, precisionId: string, sparsity: Sparsity): Metric | null {
+  const gpu = gpuPeak(tree, precisionId, sparsity);
+  if (!gpu) return null;
+  const n = tree.enabledSms;
+  return derived(
+    `${gpu.key}.sm`,
+    `${gpu.label} per SM`,
+    gpu.value === null ? null : gpu.value / n,
+    gpu.unit,
+    `${fmt(gpu.value, gpu.unit)} ÷ ${n} SMs`,
+    gpu.sources,
+  );
+}
+
+function effectivePrecision(node: ResolvedNode, selected: string): PrecisionInfo | null {
+  const sel = getPrecision(selected) ?? getPrecision(DEFAULT_PRECISION) ?? null;
+  switch (node.kind) {
+    case "fp32-core":
+      return getPrecision("fp32") ?? null;
+    case "fp64-core":
+      return getPrecision("fp64") ?? null;
+    case "tensor-core":
+      return sel && sel.engine === "tensor" ? sel : (getPrecision(DEFAULT_PRECISION) ?? null);
+    case "node":
+    case "gpu":
+    case "gpc":
+    case "tpc":
+    case "sm":
+    case "smsp":
+      return sel;
+    default:
+      return null;
+  }
+}
+
+/** A per-SM count from the die data (e.g. "count.fp32" = 128). */
+export function perSmCount(tree: ResolvedTree, key: string): number | null {
+  const sm = firstOfKind(tree.gpu, "sm");
+  const m = sm?.metrics.find((x) => x.key === key);
+  return m?.value ?? null;
+}
+
+function firstOfKind(n: ResolvedNode, kind: ResolvedNode["kind"]): ResolvedNode | undefined {
+  if (n.kind === kind) return n;
+  for (const c of n.children) {
+    const hit = firstOfKind(c, kind);
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
+/** Peak compute of one unit at a precision. Null when the unit does not compute it. */
+export function unitPeak(tree: ResolvedTree, node: ResolvedNode, precisionId: string, sparsity: Sparsity): Metric | null {
+  const p = effectivePrecision(node, precisionId);
+  if (!p) return null;
+  const sparse = sparsity === "sparse" && hasSparse(tree.variant, p.id) ? "sparse" : "dense";
+  const gpu = gpuPeak(tree, p.id, sparse);
+  const sm = smPeak(tree, p.id, sparse);
+  if (!gpu || !sm || sm.value === null || gpu.value === null) return gpu;
+
+  switch (node.kind) {
+    case "node": {
+      const g = tree.variant.node.gpus;
+      return derived(`${gpu.key}.node`, `${gpu.label} · ${g} GPUs`, gpu.value * g, gpu.unit, `${fmt(gpu.value, gpu.unit)} × ${g} GPUs`, gpu.sources);
+    }
+    case "gpu":
+      return gpu;
+    case "gpc":
+    case "tpc": {
+      const k = node.sms.enabled;
+      return derived(`${gpu.key}.${node.kind}`, `${gpu.label}`, sm.value * k, gpu.unit, `${fmt(sm.value, sm.unit)} per SM × ${k} enabled SMs`, gpu.sources);
+    }
+    case "sm":
+      return node.enabled ? sm : derived(sm.key, sm.label, 0, sm.unit, "Fused off: 0 SMs active");
+    case "smsp":
+      return derived(`${gpu.key}.smsp`, `${gpu.label} per SMSP`, sm.value / 4, gpu.unit, `${fmt(sm.value, sm.unit)} per SM ÷ 4 SMSPs`, gpu.sources);
+    case "tensor-core":
+      return derived(`${gpu.key}.tc`, `${gpu.label} per Tensor Core`, sm.value / 4, gpu.unit, `${fmt(sm.value, sm.unit)} per SM ÷ 4 Tensor Cores`, gpu.sources);
+    case "fp32-core":
+    case "fp64-core": {
+      const key = node.kind === "fp32-core" ? "count.fp32" : "count.fp64";
+      const cores = perSmCount(tree, key);
+      if (!cores) return null;
+      return derived(`${gpu.key}.core`, `${gpu.label} per core`, sm.value / cores, gpu.unit, `${fmt(sm.value, sm.unit)} per SM ÷ ${cores} cores`, gpu.sources);
+    }
+    default:
+      return null;
+  }
+}
+
+function share(tree: ResolvedTree, node: ResolvedNode): UnitMetrics["share"] {
+  const total = tree.enabledSms;
+  const pct = (k: number) => formatNumber((k / total) * 100);
+  switch (node.kind) {
+    case "gpc":
+    case "tpc":
+      return { text: `${node.sms.enabled} of ${total} SMs · ${pct(node.sms.enabled)} % of GPU compute`, fraction: node.sms.enabled / total };
+    case "sm":
+      return node.enabled
+        ? { text: `1 of ${total} SMs · ${pct(1)} % of GPU compute`, fraction: 1 / total }
+        : { text: `Fused off · 0 of ${total} SMs`, fraction: 0 };
+    case "smsp":
+      return { text: `1 of ${total * 4} SMSPs · ${pct(0.25)} % of GPU compute`, fraction: 0.25 / total };
+    case "tensor-core":
+      return { text: `1 of ${total * 4} Tensor Cores · ${pct(0.25)} % of GPU Tensor compute`, fraction: 0.25 / total };
+    default:
+      return null;
+  }
+}
+
+/** Variant-level metric groups for the GPU and node levels. */
+function gpuGroups(tree: ResolvedTree): MetricGroup[] {
+  const pick = (keys: string[]) => keys.map((k) => totalMetric(tree, k)).filter((m): m is Metric => !!m);
+  const fp32 = totalMetric(tree, "peak.fp32");
+  const cores = perSmCount(tree, "count.fp32");
+  const tcs = perSmCount(tree, "count.tensor");
+  const groups: MetricGroup[] = [
+    { title: "Memory", metrics: pick(["capacity.hbm", "bandwidth.hbm", "count.hbm", "width.memory", "capacity.l2"]) },
+    { title: "Compute units", metrics: [
+      ...pick(["count.sms"]),
+      derived("count.fp32.gpu", "FP32 CUDA cores", cores === null ? null : tree.enabledSms * cores, "count", `${tree.enabledSms} SMs × ${cores ?? "?"}`),
+      derived("count.tensor.gpu", "Tensor Cores", tcs === null ? null : tree.enabledSms * tcs, "count", `${tree.enabledSms} SMs × ${tcs ?? "?"}`),
+    ] },
+    { title: "Interconnect", metrics: pick(["bandwidth.nvlink", "bandwidth.pcie"]) },
+    { title: "Power and clocks", metrics: pick(["power.tdp", "clock.boost"]) },
+    { title: "Engines", metrics: pick(["count.nvdec", "count.nvjpg", "count.mig"]) },
+  ];
+  if (fp32?.value != null) {
+    const perClk = tree.architecture.metrics.find((m) => m.key === "perclk.fp32");
+    if (perClk?.value) {
+      groups[3]?.metrics.push(
+        derived("clock.implied.fp32", "Implied FP32 clock", fp32.value / (tree.enabledSms * perClk.value), "hz", `${fmt(fp32.value, "flops")} ÷ (${tree.enabledSms} SMs × ${perClk.value} FLOP/clk)`),
+      );
+    }
+  }
+  return groups.filter((g) => g.metrics.length > 0);
+}
+
+function nodeGroups(tree: ResolvedTree): MetricGroup[] {
+  const g = tree.variant.node.gpus;
+  const mem = totalMetric(tree, "capacity.hbm");
+  const bw = totalMetric(tree, "bandwidth.hbm");
+  const nv = totalMetric(tree, "bandwidth.nvlink");
+  const out: Metric[] = [];
+  if (mem?.value) out.push(derived("node.hbm", "Total GPU memory", mem.value * g, "bytes", `${fmt(mem.value, "bytes")} × ${g} GPUs`, mem.sources));
+  if (bw?.value) out.push(derived("node.bw", "Aggregate memory bandwidth", bw.value * g, "bytes_per_s", `${fmt(bw.value, "bytes_per_s")} × ${g} GPUs`, bw.sources));
+  if (nv?.value && tree.template.id === "hgx-8-nvswitch") {
+    out.push(derived("node.nvlink", "Aggregate NVLink bandwidth", nv.value * g, "bytes_per_s", `${fmt(nv.value, "bytes_per_s")} × ${g} GPUs`, nv.sources));
+  }
+  const groups: MetricGroup[] = [
+    { title: "Node totals", metrics: out },
+    { title: "Fabric", metrics: tree.template.metrics },
+  ];
+  if (tree.template.extras) groups.push({ title: tree.template.extras.title, metrics: tree.template.extras.metrics });
+  return groups.filter((x) => x.metrics.length > 0);
+}
+
+function memoryGroups(tree: ResolvedTree, node: ResolvedNode): MetricGroup[] {
+  const v = tree.variant;
+  const bw = totalMetric(tree, "bandwidth.hbm");
+  const cap = totalMetric(tree, "capacity.hbm");
+  if (node.kind === "hbm") {
+    if (!node.enabled) return [];
+    const n = v.enabled.hbmSites.length;
+    return [{ title: "This stack", metrics: [
+      derived("hbm.bw", "Bandwidth per stack", bw?.value != null ? bw.value / n : null, "bytes_per_s", `${fmt(bw?.value ?? null, "bytes_per_s")} ÷ ${n} active stacks`, bw?.sources),
+      derived("hbm.cap", "Capacity per stack", cap?.value != null ? cap.value / n : null, "bytes", `${fmt(cap?.value ?? null, "bytes")} ÷ ${n} active stacks`, cap?.sources),
+    ] }];
+  }
+  if (node.kind === "memory-controller") {
+    if (!node.enabled) return [{ title: "This controller", metrics: node.metrics }];
+    const n = v.enabled.memoryControllers.length;
+    return [{ title: "This controller", metrics: [
+      ...node.metrics,
+      derived("mc.bw", "Bandwidth share", bw?.value != null ? bw.value / n : null, "bytes_per_s", `${fmt(bw?.value ?? null, "bytes_per_s")} ÷ ${n} active controllers`, bw?.sources),
+    ] }];
+  }
+  if (node.kind === "l2") {
+    const l2 = totalMetric(tree, "capacity.l2");
+    return [{ title: "L2 cache", metrics: [
+      ...(l2 ? [l2] : []),
+      derived("l2.partition", "This partition", l2?.value != null ? l2.value / 2 : null, "bytes", `${fmt(l2?.value ?? null, "bytes")} ÷ 2 partitions`, l2?.sources, l2?.value == null ? "Not stated in the NVIDIA sources we could verify." : undefined),
+      ...tree.die.metrics.filter((m) => m.key === "die.l2"),
+    ] }];
+  }
+  return [];
+}
+
+/** Everything the detail panel shows for one unit. */
+export function unitMetrics(tree: ResolvedTree, node: ResolvedNode, precisionId: string, sparsity: Sparsity): UnitMetrics {
+  const precision = effectivePrecision(node, precisionId);
+  const sp: Sparsity = precision && sparsity === "sparse" && hasSparse(tree.variant, precision.id) ? "sparse" : "dense";
+  const headline = node.enabled || node.kind === "sm" ? unitPeak(tree, node, precisionId, sparsity) : null;
+  const notes: string[] = [];
+  const groups: MetricGroup[] = [];
+
+  if (precision && precisionId !== precision.id && node.kind === "tensor-core") {
+    notes.push(`${getPrecision(precisionId)?.label ?? precisionId} runs on the CUDA cores, so this card shows ${precision.label} instead.`);
+  }
+  if (sparsity === "sparse" && precision && !hasSparse(tree.variant, precision.id)) {
+    notes.push(`NVIDIA lists no "with sparsity" figure for ${precision.label}; the dense value is shown.`);
+  }
+
+  switch (node.kind) {
+    case "node":
+      groups.push(...nodeGroups(tree));
+      break;
+    case "gpu":
+      groups.push(...gpuGroups(tree));
+      groups.push({ title: `${tree.die.name} die`, metrics: tree.die.metrics });
+      break;
+    case "sm": {
+      groups.push({ title: "Inside one SM", metrics: node.metrics });
+      groups.push({ title: "Per-clock rates (per SM)", metrics: tree.architecture.metrics });
+      notes.push(
+        "NVIDIA's Tensor Core peaks are quoted at a lower clock than the boost clock used for FP32, so GPU totals are never recomputed from per-clock rates. Every per-unit number here divides the datasheet total instead.",
+      );
+      break;
+    }
+    case "hbm":
+    case "memory-controller":
+    case "l2":
+      groups.push(...memoryGroups(tree, node));
+      break;
+    case "nvlink": {
+      const nv = totalMetric(tree, "bandwidth.nvlink");
+      groups.push({ title: "NVLink", metrics: [...node.metrics, ...(nv ? [nv] : [])] });
+      break;
+    }
+    case "pcie": {
+      const pc = totalMetric(tree, "bandwidth.pcie");
+      groups.push({ title: "Host interface", metrics: pc ? [pc] : [] });
+      break;
+    }
+    case "media": {
+      const m = totalMetric(tree, node.id === "nvjpg" ? "count.nvjpg" : "count.nvdec");
+      groups.push({ title: "Engines", metrics: m ? [m] : [] });
+      break;
+    }
+    case "gigathread": {
+      const m = totalMetric(tree, "count.mig");
+      groups.push({ title: "Partitioning", metrics: m ? [m] : [] });
+      break;
+    }
+    default:
+      if (node.metrics.length > 0) groups.push({ title: "Facts", metrics: node.metrics });
+  }
+
+  return {
+    headline,
+    precision,
+    sparsity: sp,
+    share: share(tree, node),
+    groups: groups.filter((g) => g.metrics.length > 0),
+    notes,
+  };
+}

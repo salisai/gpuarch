@@ -1,0 +1,31 @@
+// Copy to variants/<product>.ts. See ../../hopper/variants/h100-sxm.ts for a complete example.
+import { Variant, type VariantInput } from "@/data/schema";
+import { cite } from "@/data/sources";
+
+const data: VariantInput = {
+  id: "my-product", // URL segment: /my-product/gpu/…
+  name: "My Product",
+  shortName: "MP", // shown in the variant switcher
+  architecture: "my-family",
+  die: "mychip",
+  status: "draft", // switch to "live" once the data is complete and reviewed
+  enabled: {
+    sms: [], // full SM paths, e.g. "gpc-0/tpc-0/sm-0"
+    hbmSites: [],
+    memoryControllers: [],
+    l2MB: null,
+  },
+  node: { template: "my-node-template", gpus: 8 },
+  // NVIDIA's printed per-GPU figures. Tensor Core precisions use `peak.<p>.sparse`
+  // when the datasheet quotes them "with sparsity"; dense values are derived automatically.
+  totals: [
+    // { key: "peak.fp32", label: "FP32", value: 19.5e12, unit: "flops", provenance: "datasheet", sources: [cite("my-datasheet")] },
+    // { key: "count.sms", label: "SMs enabled", value: 108, unit: "count", provenance: "whitepaper", sources: [cite("my-whitepaper")] },
+  ],
+  facts: {},
+  sources: [],
+  notes: [],
+};
+
+export const myProduct = Variant.parse(data);
+void cite;
