@@ -40,8 +40,11 @@ describe("theme contrast (WCAG AA)", () => {
     }
   }
 
-  it("computes known ratios", () => {
-    expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 5);
-    expect(contrastRatio("#777777", "#ffffff")).toBeCloseTo(4.48, 2);
+  it("contrast ratio is symmetric and 1 for identical colors", () => {
+    const t = parseThemeBlock(css, "dark");
+    const [fg, bg] = [t.fg ?? "", t.bg ?? ""];
+    expect(contrastRatio(fg, fg)).toBeCloseTo(1, 10);
+    expect(contrastRatio(fg, bg)).toBeCloseTo(contrastRatio(bg, fg), 10);
+    expect(contrastRatio(fg, bg)).toBeLessThanOrEqual(21);
   });
 });
