@@ -175,6 +175,28 @@ html.theme-fading * {
     stroke-width var(--motion-hover) var(--motion-hover-ease);
 }
 
+/* Unit states (DESIGN_SYSTEM §2.2). The ring only shows for keyboard focus. */
+.unit-focus-ring {
+  opacity: 0;
+}
+.unit:focus {
+  outline: none;
+}
+.unit:focus-visible .unit-focus-ring {
+  opacity: 1;
+}
+.unit[role="button"]:hover > .unit-shape,
+.unit[role="button"]:focus-visible > .unit-shape {
+  stroke: var(--unit-hover);
+  filter: brightness(1.12);
+}
+.unit-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

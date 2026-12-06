@@ -1,0 +1,155 @@
+"use client";
+
+import { animate, useMotionValue, type AnimationPlaybackControls, type MotionValue } from "motion/react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+import { motionConfig, motionTokens } from "@/config/motion";
+import type { Rect } from "@/lib/layout";
+
+/**
+ * The camera is a world-space view rect (cx, cy = centre; z = world units per screen px).
+ * The SVG maps it to the screen through `viewBox`, so the first paint needs no JS and
+ * deep links render already framed. One transform (the viewBox) is animated; nothing else.
+ */
+export interface CameraState {
+  cx: number;
+  cy: number;
+  /** World units per CSS pixel (inverse of scale). */
+  z: number;
+}
+
+export interface Viewport {
+  w: number;
+  h: number;
+}
+
+export interface Insets {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+
+export const ZERO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
+
+/** Camera that fits `rect` with padding into the visible part of the viewport. */
+export function fitCamera(rect: Rect, vp: Viewport, insets: Insets = ZERO_INSETS, padding = motionConfig.cameraPadding): CameraState {
+  const availW = Math.max(1, vp.w - insets.left - insets.right);
+  const availH = Math.max(1, vp.h - insets.top - insets.bottom);
+  const w = rect.w * (1 + 2 * padding);
+  const h = rect.h * (1 + 2 * padding);
+  const z = Math.max(w / availW, h / availH);
+  // Shift the centre so the rect sits in the middle of the *visible* area.
+  const dx = ((insets.right - insets.left) / 2) * z;
+  const dy = ((insets.bottom - insets.top) / 2) * z;
+  return { cx: rect.x + rect.w / 2 + dx, cy: rect.y + rect.h / 2 + dy, z };
+}
+
+export function viewBoxOf(c: CameraState, vp: Viewport): string {
+  const w = vp.w * c.z;
+  const h = vp.h * c.z;
+  return `${c.cx - w / 2} ${c.cy - h / 2} ${w} ${h}`;
+}
+
+/** Interpolate in log-zoom space so the target moves at a steady pace on screen. */
+export function interpolateCamera(a: CameraState, b: CameraState, t: number): CameraState {
+  const z = a.z * Math.pow(b.z / a.z, t);
+  const ratio = Math.abs(1 - a.z / b.z) < 1e-6 ? t : (1 - a.z / z) / (1 - a.z / b.z);
+  const u = Number.isFinite(ratio) ? ratio : t;
+  return { cx: a.cx + (b.cx - a.cx) * u, cy: a.cy + (b.cy - a.cy) * u, z };
+}
+
+export interface CameraApi {
+  /** Current camera; `scale` (px per world unit) = 1 / z. */
+  cx: MotionValue<number>;
+  cy: MotionValue<number>;
+  z: MotionValue<number>;
+  viewport: Viewport;
+  /** Fit a rect; `instant` skips the animation (first paint, reduced motion). */
+  fitTo: (rect: Rect, opts?: { instant?: boolean; insets?: Insets; onComplete?: () => void }) => void;
+  /** Set the camera directly (gestures). Marks the view as manually moved. */
+  setCamera: (c: CameraState) => void;
+  get: () => CameraState;
+  manual: boolean;
+  clearManual: () => void;
+  animating: boolean;
+}
+
+export function useCamera(containerRef: React.RefObject<HTMLElement | null>, initial: CameraState, reducedMotion: boolean): CameraApi {
+  const cx = useMotionValue(initial.cx);
+  const cy = useMotionValue(initial.cy);
+  const z = useMotionValue(initial.z);
+  const [viewport, setViewport] = useState<Viewport>({ w: 0, h: 0 });
+  const [manual, setManual] = useState(false);
+  const [animating, setAnimating] = useState(false);
+  const controls = useRef<AnimationPlaybackControls | null>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => {
+      const r = el.getBoundingClientRect();
+      setViewport((v) => (v.w === r.width && v.h === r.height ? v : { w: r.width, h: r.height }));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [containerRef]);
+
+  const get = useCallback((): CameraState => ({ cx: cx.get(), cy: cy.get(), z: z.get() }), [cx, cy, z]);
+
+  const set = useCallback(
+    (c: CameraState) => {
+      cx.set(c.cx);
+      cy.set(c.cy);
+      z.set(c.z);
+    },
+    [cx, cy, z],
+  );
+
+  const fitTo = useCallback<CameraApi["fitTo"]>(
+    (rect, opts = {}) => {
+      if (viewport.w === 0) return;
+      const target = fitCamera(rect, viewport, opts.insets);
+      controls.current?.stop();
+      setManual(false);
+      if (opts.instant || reducedMotion) {
+        set(target);
+        setAnimating(false);
+        opts.onComplete?.();
+        return;
+      }
+      const from = get();
+      const progress = { t: 0 };
+      setAnimating(true);
+      controls.current = animate(0, 1, {
+        ...(reducedMotion ? motionTokens.cameraReduced : motionTokens.camera),
+        onUpdate: (t) => {
+          progress.t = t;
+          set(interpolateCamera(from, target, t));
+        },
+        onComplete: () => {
+          setAnimating(false);
+          opts.onComplete?.();
+        },
+      });
+    },
+    [viewport, reducedMotion, get, set],
+  );
+
+  const setCamera = useCallback(
+    (c: CameraState) => {
+      controls.current?.stop();
+      setAnimating(false);
+      set(c);
+      setManual(true);
+    },
+    [set],
+  );
+
+  return useMemo(
+    () => ({ cx, cy, z, viewport, fitTo, setCamera, get, manual, clearManual: () => setManual(false), animating }),
+    [cx, cy, z, viewport, fitTo, setCamera, get, manual, animating],
+  );
+}
