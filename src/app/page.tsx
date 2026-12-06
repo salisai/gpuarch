@@ -107,7 +107,7 @@ export default function HomePage() {
         </ol>
         <p className="mt-4 text-small text-fg-muted">
           Numbers carry a badge (Datasheet, Whitepaper, Derived, Measured or Not published). Derived values show their formula.{" "}
-          <Link href="/about" className="text-data-text hover:underline">
+          <Link href="/about" className="text-data-text underline underline-offset-2">
             Read the methodology
           </Link>
           .

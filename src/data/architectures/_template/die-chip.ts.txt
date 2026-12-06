@@ -4,7 +4,8 @@
 // Containers (gpc, tpc, sm, smsp) are `zoomable: true` and need a `layout`.
 // Leaf units (tensor-core, l2, hbm …) use `repeat` to draw N identical cells cheaply.
 // Ids must be URL-safe and stable: they become explorer URLs (/variant/gpu/gpc-3/tpc-4).
-import { Die, type DieInput } from "@/data/schema";
+import { defineDie } from "@/data/define";
+import type { DieInput } from "@/data/schema";
 
 const data: DieInput = {
   id: "mychip",
@@ -26,4 +27,4 @@ const data: DieInput = {
   nodeTemplates: [],
 };
 
-export const myChip = Die.parse(data);
+export const myChip = defineDie(data);

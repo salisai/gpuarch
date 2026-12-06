@@ -1,5 +1,6 @@
 import { enabledSms, range } from "@/data/architectures/hopper/variants/enabled";
-import { Variant, type VariantInput } from "@/data/schema";
+import { defineVariant } from "@/data/define";
+import type { Variant, VariantInput } from "@/data/schema";
 import { cite } from "@/data/sources";
 
 const sheet = [cite("h100-product-page", "Product Specifications"), cite("h100-datasheet")];
@@ -59,4 +60,4 @@ const data: VariantInput = {
   ],
 };
 
-export const h100Sxm: Variant = Variant.parse(data);
+export const h100Sxm: Variant = defineVariant(data);

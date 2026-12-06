@@ -27,7 +27,7 @@ export default function ComparePage() {
           {trees.map((t, i) => (
             <span key={t.variant.id}>
               {i > 0 && " · "}
-              <Link className="text-data-text hover:underline" href={`/${t.variant.id}/gpu`}>
+              <Link className="text-data-text underline underline-offset-2" href={`/${t.variant.id}/gpu`}>
                 {t.variant.name}
               </Link>
             </span>

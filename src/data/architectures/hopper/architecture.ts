@@ -1,4 +1,5 @@
-import { Architecture, type ArchitectureInput } from "@/data/schema";
+import { defineArchitecture } from "@/data/define";
+import type { Architecture, ArchitectureInput } from "@/data/schema";
 import { cite } from "@/data/sources";
 
 const unpublishedTensorRate = (key: string, label: string) => ({
@@ -128,4 +129,4 @@ const hopper: ArchitectureInput = {
   sources: [cite("hopper-in-depth"), cite("hopper-whitepaper"), cite("cuda-guide-cc90")],
 };
 
-export const hopperArchitecture: Architecture = Architecture.parse(hopper);
+export const hopperArchitecture: Architecture = defineArchitecture(hopper);

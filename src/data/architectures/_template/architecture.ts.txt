@@ -1,5 +1,6 @@
 // Copy to architecture.ts. See ../hopper/architecture.ts for a complete example.
-import { Architecture, type ArchitectureInput } from "@/data/schema";
+import { defineArchitecture } from "@/data/define";
+import type { ArchitectureInput } from "@/data/schema";
 import { cite } from "@/data/sources";
 
 const data: ArchitectureInput = {
@@ -20,5 +21,5 @@ const data: ArchitectureInput = {
   sources: [],
 };
 
-export const myArchitecture = Architecture.parse(data);
+export const myArchitecture = defineArchitecture(data);
 void cite;

@@ -9,7 +9,11 @@ import type { Rect } from "@/lib/layout";
 /**
  * The camera is a world-space view rect (cx, cy = centre; z = world units per screen px).
  * The SVG maps it to the screen through `viewBox`, so the first paint needs no JS and
- * deep links render already framed. One transform (the viewBox) is animated; nothing else.
+ * deep links render already framed.
+ *
+ * Animated moves are "flights": the canvas renders once at the flight's reference camera
+ * (`flight`) and the move itself is a composited CSS transform, so no SVG layout or React
+ * render happens per frame. Gestures write the camera directly (viewBox path).
  */
 export interface CameraState {
   cx: number;
@@ -76,6 +80,12 @@ export interface CameraApi {
   manual: boolean;
   clearManual: () => void;
   animating: boolean;
+  /**
+   * Reference camera of the running flight (the more zoomed-in end of it), or null when the
+   * camera is still or moved by gestures. The canvas draws at this camera and animates a
+   * CSS transform; rendering at the zoomed-in end means the transform only ever scales down.
+   */
+  flight: MotionValue<CameraState | null>;
 }
 
 export function useCamera(containerRef: React.RefObject<HTMLElement | null>, initial: CameraState, reducedMotion: boolean): CameraApi {
@@ -86,6 +96,7 @@ export function useCamera(containerRef: React.RefObject<HTMLElement | null>, ini
   const [manual, setManual] = useState(false);
   const [animating, setAnimating] = useState(false);
   const controls = useRef<AnimationPlaybackControls | null>(null);
+  const flight = useMotionValue<CameraState | null>(null);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -118,6 +129,7 @@ export function useCamera(containerRef: React.RefObject<HTMLElement | null>, ini
       controls.current?.stop();
       setManual(false);
       if (opts.instant || reducedMotion) {
+        flight.set(null);
         set(target);
         setAnimating(false);
         opts.onComplete?.();
@@ -133,30 +145,36 @@ export function useCamera(containerRef: React.RefObject<HTMLElement | null>, ini
         opts.onComplete?.();
       };
       setAnimating(true);
+      flight.set(target.z <= from.z ? target : from);
       controls.current = animate(0, 1, {
         ...motionTokens.camera,
         onUpdate: (t) => {
           set(interpolateCamera(from, target, t));
           if (t >= ARRIVED_AT) arrive();
         },
-        onComplete: arrive,
+        onComplete: () => {
+          set(target);
+          flight.set(null);
+          arrive();
+        },
       });
     },
-    [viewport, reducedMotion, get, set],
+    [viewport, reducedMotion, get, set, flight],
   );
 
   const setCamera = useCallback(
     (c: CameraState) => {
       controls.current?.stop();
       setAnimating(false);
+      flight.set(null);
       set(c);
       setManual(true);
     },
-    [set],
+    [set, flight],
   );
 
   return useMemo(
-    () => ({ cx, cy, z, viewport, fitTo, setCamera, get, manual, clearManual: () => setManual(false), animating }),
-    [cx, cy, z, viewport, fitTo, setCamera, get, manual, animating],
+    () => ({ cx, cy, z, viewport, fitTo, setCamera, get, manual, clearManual: () => setManual(false), animating, flight }),
+    [cx, cy, z, viewport, fitTo, setCamera, get, manual, animating, flight],
   );
 }

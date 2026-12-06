@@ -7,7 +7,7 @@ import { CanvasDefs } from "@/components/explorer/CanvasDefs";
 import { zoomBucket } from "@/components/explorer/labels";
 import { Links } from "@/components/explorer/Links";
 import { UnitNode } from "@/components/explorer/UnitNode";
-import type { CameraApi } from "@/components/explorer/useCamera";
+import type { CameraApi, CameraState } from "@/components/explorer/useCamera";
 import { viewBoxOf } from "@/components/explorer/useCamera";
 import { motionConfig, motionTokens } from "@/config/motion";
 import type { ResolvedNode, ResolvedTree } from "@/lib/build-tree";
@@ -50,25 +50,59 @@ export const Canvas = forwardRef<SVGSVGElement, CanvasProps>(function Canvas(
   const [scale, setScale] = useState<number | null>(() => zoomBucket(1 / camera.z.get()));
   const { viewport } = camera;
 
-  // Apply the camera to the viewBox directly (no React render per frame).
-  const applyViewBox = () => {
+  /**
+   * Apply the camera without a React render. Still or gesture-driven: write the viewBox.
+   * During a flight: draw once at the flight's reference camera and move the whole SVG with a
+   * composited transform (ARCHITECTURE §5: animate one transform, never the layout).
+   */
+  const flying = useRef<CameraState | null>(null);
+  const apply = () => {
     const svg = svgRef.current;
     if (!svg || viewport.w === 0) return;
-    svg.setAttribute("viewBox", viewBoxOf(camera.get(), viewport));
+    const c = camera.get();
+    const f = camera.flight.get();
+    if (f) {
+      if (flying.current !== f) {
+        flying.current = f;
+        svg.setAttribute("viewBox", viewBoxOf(f, viewport));
+        svg.style.overflow = "visible";
+        svg.style.transformOrigin = "0 0";
+        svg.style.willChange = "transform";
+      }
+      // A world point at screen s_f under the flight camera must appear at s_c under the current one.
+      const k = f.z / c.z;
+      const tx = (f.cx - (viewport.w * f.z) / 2 - (c.cx - (viewport.w * c.z) / 2)) / c.z;
+      const ty = (f.cy - (viewport.h * f.z) / 2 - (c.cy - (viewport.h * c.z) / 2)) / c.z;
+      svg.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`;
+      return;
+    }
+    if (flying.current) {
+      flying.current = null;
+      svg.style.transform = "";
+      svg.style.overflow = "";
+      svg.style.willChange = "";
+    }
+    svg.setAttribute("viewBox", viewBoxOf(c, viewport));
   };
-  const updateScale = (z: number) => {
-    const next = zoomBucket(1 / z);
+  // Labels lay out for the flight's reference camera while flying (no re-render per frame),
+  // and for the live camera, in ~9 % steps, otherwise.
+  const updateScale = () => {
+    const next = zoomBucket(1 / (camera.flight.get() ?? camera.get()).z);
     setScale((s) => (s === next ? s : next));
   };
-  useMotionValueEvent(camera.cx, "change", applyViewBox);
-  useMotionValueEvent(camera.cy, "change", applyViewBox);
-  useMotionValueEvent(camera.z, "change", (z) => {
-    applyViewBox();
-    updateScale(z);
+  useMotionValueEvent(camera.cx, "change", apply);
+  useMotionValueEvent(camera.cy, "change", apply);
+  useMotionValueEvent(camera.z, "change", () => {
+    apply();
+    if (!camera.flight.get()) updateScale();
+  });
+  useMotionValueEvent(camera.flight, "change", () => {
+    apply();
+    updateScale();
   });
   useEffect(() => {
-    applyViewBox();
-    if (viewport.w > 0) updateScale(camera.z.get());
+    apply();
+    if (viewport.w > 0) updateScale();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [viewport.w, viewport.h]);
 

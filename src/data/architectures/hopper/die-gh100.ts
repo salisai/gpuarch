@@ -1,4 +1,5 @@
-import { Die, type DieInput, type DieNodeInput, type MetricInput, type NodeTemplateInput } from "@/data/schema";
+import { defineDie } from "@/data/define";
+import type { Die, DieInput, DieNodeInput, MetricInput, NodeTemplateInput } from "@/data/schema";
 import { cite } from "@/data/sources";
 
 /*
@@ -400,7 +401,7 @@ const gh100: DieInput = {
   nodeTemplates: [hgx, bridged],
 };
 
-export const gh100Die: Die = Die.parse(gh100);
+export const gh100Die: Die = defineDie(gh100);
 
 /** Exposed for the layout engine and tests. */
 export const nodeGeometry = { slotW: SLOT_W, slotH: SLOT_H, width: NODE_W, height: NODE_H } as const;

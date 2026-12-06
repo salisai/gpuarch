@@ -14,7 +14,7 @@ const SHORTCUTS: { keys: string[]; action: string }[] = [
   { keys: ["?"], action: "Show this dialog" },
 ];
 
-export function ShortcutsDialog() {
+export default function ShortcutsDialog() {
   const open = useExplorer((s) => s.shortcutsOpen);
   const setOpen = useExplorer((s) => s.setShortcutsOpen);
   return (

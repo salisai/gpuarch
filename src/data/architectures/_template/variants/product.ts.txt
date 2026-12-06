@@ -1,5 +1,6 @@
 // Copy to variants/<product>.ts. See ../../hopper/variants/h100-sxm.ts for a complete example.
-import { Variant, type VariantInput } from "@/data/schema";
+import { defineVariant } from "@/data/define";
+import type { VariantInput } from "@/data/schema";
 import { cite } from "@/data/sources";
 
 const data: VariantInput = {
@@ -27,5 +28,5 @@ const data: VariantInput = {
   notes: [],
 };
 
-export const myProduct = Variant.parse(data);
+export const myProduct = defineVariant(data);
 void cite;

@@ -28,7 +28,7 @@
   --border-strong: #353a42;     /* emphasized outlines, dividers */
   --fg: #eceef1;                /* primary text */
   --fg-muted: #a1a8b3;          /* secondary text */
-  --fg-subtle: #6b7381;         /* tertiary text, disabled labels */
+  --fg-subtle: #828a98;         /* tertiary text, disabled labels (AA on every surface) */
 
   /* Canvas details */
   --grid-dot: #1a1d22;          /* background dot grid */
@@ -63,7 +63,7 @@
   --border-strong: #bfc6cf;
   --fg: #0d1117;
   --fg-muted: #4b5563;
-  --fg-subtle: #6b7280;
+  --fg-subtle: #606775;
 
   --grid-dot: #e3e6ea;
   --hatch: #c9ced6;

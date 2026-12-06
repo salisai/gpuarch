@@ -1,9 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useGesture } from "@use-gesture/react";
 import { useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { PrecisionSelect } from "@/components/controls/PrecisionSelect";
 import { SparsityToggle } from "@/components/controls/SparsityToggle";
@@ -14,7 +15,6 @@ import { describeUnit } from "@/lib/describe";
 import { Legend } from "@/components/explorer/Legend";
 import { Minimap } from "@/components/explorer/Minimap";
 import { QuerySync } from "@/components/explorer/QuerySync";
-import { ShortcutsDialog } from "@/components/explorer/ShortcutsDialog";
 import { ScreenReaderTree } from "@/components/explorer/ScreenReaderTree";
 import { fitCamera, useCamera, type Insets, ZERO_INSETS } from "@/components/explorer/useCamera";
 import { ZoomControls } from "@/components/explorer/ZoomControls";
@@ -26,6 +26,8 @@ import { DEFAULT_PRECISION, DEFAULT_SPARSITY, hasSparse, getPrecision, type Spar
 import { renderWindow } from "@/lib/render-window";
 import { useExplorer } from "@/store/explorer";
 import { usePreferences } from "@/store/preferences";
+
+const ShortcutsDialog = dynamic(() => import("@/components/explorer/ShortcutsDialog"), { ssr: false });
 
 export interface ExplorerProps {
   variantId: string;
@@ -172,6 +174,14 @@ export function Explorer({ variantId, routePath, renderPanel, bottomInset = 0 }:
 
   const onActivate = useCallback(
     (node: ResolvedNode) => {
+      const touch = lastPointerType.current === "touch";
+      const isChild = node.parent === focusPath;
+      const childId = node.path.startsWith("@") ? node.path.slice(1) : node.id;
+      // Touch: the first tap on a zoomable child selects it, a second tap zooms (PRODUCT §3.4).
+      if (touch && isChild && node.zoomable && node.enabled && unit !== childId) {
+        select(node, false);
+        return;
+      }
       // GPU slots in the node view: remember which one, then zoom into the die.
       if (node.target) {
         const idx = Number(node.id.replace(/^\D+/, ""));
@@ -180,13 +190,6 @@ export function Explorer({ variantId, routePath, renderPanel, bottomInset = 0 }:
         return;
       }
       if (node.zoomable && node.enabled) {
-        const touch = lastPointerType.current === "touch";
-        const isChild = node.parent === focusPath;
-        // Touch: first tap selects, a second tap zooms (PRODUCT §3.4).
-        if (touch && isChild && unit !== node.id) {
-          select(node, false);
-          return;
-        }
         router.push(href(node.path), { scroll: false });
         return;
       }
@@ -329,11 +332,25 @@ export function Explorer({ variantId, routePath, renderPanel, bottomInset = 0 }:
     (unitId: string | null) => router.replace(href(focusPath, unitId), { scroll: false }),
     [router, href, focusPath],
   );
-  const panel = renderPanel({ tree, focusPath, unit, precision, sparsity, zoomTo, zoomOut, select: selectUnit });
+  // Marks the explorer as interactive (hydrated and measured); used by e2e tests.
+  const ready = camera.viewport.w > 0;
+
+  // The shortcuts dialog is code-split: mount it the first time it opens, then keep it (exit animation).
+  const shortcutsOpen = useExplorer((s) => s.shortcutsOpen);
+  const [shortcutsUsed, setShortcutsUsed] = useState(false);
+  if (shortcutsOpen && !shortcutsUsed) setShortcutsUsed(true);
+
+  // The panel follows a deferred copy of the state: the click commits the camera move first,
+  // and the panel content re-renders in a low-priority pass (it cross-fades anyway).
+  const panelApi = useMemo(
+    () => ({ tree, focusPath, unit, precision, sparsity, zoomTo, zoomOut, select: selectUnit }),
+    [tree, focusPath, unit, precision, sparsity, zoomTo, zoomOut, selectUnit],
+  );
+  const panel = renderPanel(useDeferredValue(panelApi));
   const dieWorld = geo.rects.get("gpu") ?? geo.world;
 
   return (
-    <div className="flex min-h-0 flex-1">
+    <div className="flex min-h-0 flex-1" data-explorer-ready={ready}>
       <Suspense fallback={null}>
         <QuerySync />
       </Suspense>
@@ -415,7 +432,7 @@ export function Explorer({ variantId, routePath, renderPanel, bottomInset = 0 }:
         <KeyBridge svgRef={svgRef} onKeyDown={onSvgKeyDown} />
       </div>
       {panel}
-      <ShortcutsDialog />
+      {shortcutsUsed && <ShortcutsDialog />}
     </div>
   );
 }

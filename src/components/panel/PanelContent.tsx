@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, ChevronRight, ZoomIn } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 
 import { crumbLabel, describeUnit, kindName } from "@/lib/describe";
 import { displayLabel } from "@/components/explorer/UnitNode";
@@ -55,7 +55,7 @@ function Section({ title, children, className }: { title: string; children: Reac
   );
 }
 
-export function PanelContent({ tree, focusPath, unit, docs, precision, sparsity, zoomTo, select }: PanelContentProps) {
+function PanelContentImpl({ tree, focusPath, unit, docs, precision, sparsity, zoomTo, select }: PanelContentProps) {
   const reduced = useReducedMotion() ?? false;
   const node = panelTarget(tree, focusPath, unit);
   const isFocus = node.path === focusPath;
@@ -217,3 +217,6 @@ export function PanelContent({ tree, focusPath, unit, docs, precision, sparsity,
     </AnimatePresence>
   );
 }
+
+/** Memoized: the explorer feeds it a deferred value, so the camera starts moving before the panel re-renders. */
+export const PanelContent = memo(PanelContentImpl);

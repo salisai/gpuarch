@@ -58,9 +58,9 @@ export default async function SpecsPage(props: Props) {
           </Button>
         </div>
       </PageHeader>
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_280px]">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
         <SpecTable sections={specSections([tree])} columns={[v.name]} />
-        <aside className="space-y-8 text-small">
+        <aside className="min-w-0 space-y-8 text-small">
           <section className="space-y-2">
             <h2 className="text-h3">At a glance</h2>
             <dl className="divide-y divide-border border-y border-border">
