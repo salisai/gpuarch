@@ -185,3 +185,10 @@ html.theme-fading * {
     scroll-behavior: auto !important;
   }
 }
+
+/* Theme toggle icon morph: rotate 90° + crossfade */
+.theme-icon {
+  transition:
+    opacity var(--motion-fade) var(--motion-hover-ease),
+    transform var(--motion-fade) var(--motion-hover-ease);
+}
