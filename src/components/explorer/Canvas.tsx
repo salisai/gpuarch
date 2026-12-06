@@ -151,7 +151,7 @@ export const Canvas = forwardRef<SVGSVGElement, CanvasProps>(function Canvas(
               key={item.key}
               initial={entering && !reducedMotion ? { opacity: 0, y: enterOffset } : false}
               animate={{ opacity, y: 0, transition: { ...(entering ? motionTokens.childrenEnter : motionTokens.fade), delay } }}
-              exit={{ opacity: 0, transition: reducedMotion ? { duration: 0 } : motionTokens.childrenExit }}
+              exit={{ opacity: 0, transition: reducedMotion ? motionTokens.cameraReduced : motionTokens.childrenExit }}
             >
               <UnitNode
                 node={item.node}

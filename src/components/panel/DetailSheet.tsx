@@ -53,7 +53,7 @@ export function DetailSheet({ title, children }: { title: string; children: Reac
         SHEET_SNAPS.forEach((_, i) => {
           if (Math.abs(offsetFor(i) - projected) < Math.abs(offsetFor(best) - projected)) best = i;
         });
-        if (best === snap) void animate(y, offsetFor(best), reduced ? { duration: 0 } : motionTokens.sheet);
+        if (best === snap) void animate(y, offsetFor(best), reduced ? motionTokens.cameraReduced : motionTokens.sheet);
         setSnap(best);
       }
       return start;

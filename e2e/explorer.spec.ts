@@ -24,13 +24,14 @@ test.describe("explorer", () => {
     // The panel describes the SMSP, with a provenance badge on its numbers.
     await expect(page.locator("#panel-title")).toHaveText("SMSP 2");
 
-    for (const [, path] of [...steps].reverse().slice(1)) {
+    for (const [, path, trail] of [...steps].reverse().slice(1)) {
       await page.keyboard.press("Escape");
       await expectPath(page, path);
+      await expect.poll(() => crumbs(page)).toEqual(trail);
     }
     await page.keyboard.press("Escape");
     await expectPath(page, "/h100-sxm");
-    expect(await crumbs(page)).toEqual(["H100 SXM5"]);
+    await expect.poll(() => crumbs(page)).toEqual(["H100 SXM5"]);
   });
 
   test("switching to PCIe shows 114 enabled SMs and keeps the path", async ({ page }) => {

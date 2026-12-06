@@ -47,8 +47,8 @@ export function Hero({ blocks, size, label }: { blocks: HeroBlock[]; size: { w: 
         animate={animateDrift ? { scale: [1, motionConfig.heroDrift.scale] } : { scale: 1 }}
         transition={
           animateDrift
-            ? { duration: motionConfig.heroDrift.duration, repeat: Infinity, repeatType: "reverse", ease: "easeInOut", delay: motionConfig.heroDrawIn.duration }
-            : { duration: 0 }
+            ? { duration: motionConfig.heroDrift.duration, repeat: Infinity, repeatType: "reverse", ease: motionConfig.heroDrift.ease, delay: motionConfig.heroDrawIn.duration }
+            : motionTokens.cameraReduced
         }
       >
         <motion.rect

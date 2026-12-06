@@ -28,7 +28,7 @@ export const motionConfig = {
   /** Wheel zoom sensitivity. */
   wheelZoomFactor: 0.0015,
   /** Landing hero drift: scale 1 → 1.04 over 12 s, yoyo. */
-  heroDrift: { scale: 1.04, duration: 12 },
+  heroDrift: { scale: 1.04, duration: 12, ease: "easeInOut" },
   heroDrawIn: { duration: 1.2, ease: [0.65, 0, 0.35, 1] },
   heroStagger: 0.06,
   /** 3D hero orbit, radians per second. */

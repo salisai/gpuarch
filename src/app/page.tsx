@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArchGallery } from "@/components/landing/ArchGallery";
 import { Hero, type HeroBlock } from "@/components/landing/Hero";
 import { JsonLd } from "@/components/page/JsonLd";
+import { ProvenanceBadge } from "@/components/panel/ProvenanceBadge";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { getVariant } from "@/data/registry";
@@ -48,6 +49,12 @@ export default function HomePage() {
   const size = layout?.type === "absolute" ? layout.size : { w: 1600, h: 1000 };
   const fp16 = gpuPeak(tree, "fp16", "dense");
   const bw = tree.variant.totals.find((m) => m.key === "bandwidth.hbm");
+  const sms = tree.variant.totals.find((m) => m.key === "count.sms");
+  const stats = [
+    { label: "Enabled SMs", metric: sms },
+    { label: "FP16 dense", metric: fp16 },
+    { label: "HBM bandwidth", metric: bw },
+  ];
 
   return (
     <main>
@@ -72,18 +79,17 @@ export default function HomePage() {
               </Button>
             </div>
             <dl className="grid max-w-md grid-cols-3 gap-px border border-border bg-border text-small">
-              <div className="bg-surface-1 p-3">
-                <dt className="text-xs text-fg-subtle">Enabled SMs</dt>
-                <dd className="num font-mono text-fg">{tree.enabledSms}</dd>
-              </div>
-              <div className="bg-surface-1 p-3">
-                <dt className="text-xs text-fg-subtle">FP16 dense</dt>
-                <dd className="num font-mono text-fg">{fp16 ? formatMetric(fp16.value, fp16.unit) : "—"}</dd>
-              </div>
-              <div className="bg-surface-1 p-3">
-                <dt className="text-xs text-fg-subtle">HBM bandwidth</dt>
-                <dd className="num font-mono text-fg">{bw ? formatMetric(bw.value, bw.unit) : "—"}</dd>
-              </div>
+              {stats.map(({ label, metric }) => (
+                <div key={label} className="bg-surface-1 p-3">
+                  <dt className="text-xs text-fg-subtle">{label}</dt>
+                  <dd className="num font-mono text-fg">{metric ? formatMetric(metric.value, metric.unit) : "—"}</dd>
+                  {metric && (
+                    <dd className="mt-1.5">
+                      <ProvenanceBadge metric={metric} />
+                    </dd>
+                  )}
+                </div>
+              ))}
             </dl>
           </div>
           <Link href={`/${siteConfig.defaultVariant}/gpu`} aria-label={`Open the ${tree.die.name} die in the explorer`} className="block">
