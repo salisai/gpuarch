@@ -1,0 +1,6 @@
+export const summary =
+  "A 256 KB block of on-chip SRAM per SM, split between L1 data cache and programmer-managed shared memory (up to 228 KB).";
+
+export const sources = ["hopper-in-depth", "cuda-guide-cc90"];
+
+Shared memory is where tiled kernels stage the data that Tensor Cores reuse many times, turning HBM bandwidth into on-chip bandwidth. FlashAttention, GEMMs and most fast kernels are designed around how much fits here. On Hopper, thread block clusters can also read each other's shared memory directly.

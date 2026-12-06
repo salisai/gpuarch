@@ -1,0 +1,6 @@
+export const summary =
+  "An SM sub-partition (SMSP) is a quarter of an SM with its own warp scheduler, register file, CUDA cores and Tensor Core.";
+
+export const sources = ["hopper-in-depth", "hopper-whitepaper"];
+
+Each warp lives on one sub-partition, and each sub-partition issues one warp instruction per clock. Keeping all four busy needs enough resident warps to hide memory and pipeline latency, which is why occupancy and instruction-level parallelism matter even for Tensor Core kernels.

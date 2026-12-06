@@ -42,5 +42,7 @@ export function cssMotionVars(): Record<string, string> {
     "--motion-hover-ease": "ease-out",
     "--motion-theme-fade": `${motionConfig.themeFadeMs}ms`,
     "--motion-fade": `${motionTokens.fade.duration * 1000}ms`,
+    "--motion-variant": `${motionTokens.variantSwap.duration * 1000}ms`,
+    "--motion-variant-ease": `cubic-bezier(${motionTokens.variantSwap.ease.join(", ")})`,
   };
 }

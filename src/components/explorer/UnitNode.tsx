@@ -133,8 +133,17 @@ function UnitNodeImpl({ node, rect, role, scale, selected, interactive, thumbnai
         strokeOpacity={simplified ? 0.7 : 1}
         vectorEffect="non-scaling-stroke"
       />
-      {!enabled && role !== "frame" && (
-        <rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} fill="url(#hatch)" pointerEvents="none" />
+      {role !== "frame" && (
+        <rect
+          className="unit-hatch"
+          x={rect.x}
+          y={rect.y}
+          width={rect.w}
+          height={rect.h}
+          fill="url(#hatch)"
+          opacity={enabled ? 0 : 1}
+          pointerEvents="none"
+        />
       )}
       {thumbnail && (
         <use href="#die-thumb" x={rect.x} y={rect.y} width={rect.w} height={rect.h} pointerEvents="none" />

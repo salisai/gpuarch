@@ -16,3 +16,16 @@ export function getMainNav(defaultVariant: string, variantIds: readonly string[]
     { href: "/about", label: "About", match: (p) => p.startsWith("/about") },
   ];
 }
+
+/** Pages offered by the command palette (plain data so it can cross the server/client boundary). */
+export function getPaletteLinks(variants: readonly { id: string; name: string }[]): { label: string; href: string; keywords?: string[] }[] {
+  return [
+    { label: "Home", href: "/" },
+    { label: "Architectures", href: "/architectures" },
+    { label: "Compare variants", href: "/compare", keywords: ["sxm", "pcie", "nvl"] },
+    { label: "Glossary", href: "/glossary", keywords: ["terms", "definitions"] },
+    { label: "About and methodology", href: "/about", keywords: ["sources", "derived"] },
+    { label: "Contribute an architecture", href: "/contribute" },
+    ...variants.map((v) => ({ label: `${v.name} spec table`, href: `/${v.id}/specs`, keywords: ["specs", "datasheet"] })),
+  ];
+}

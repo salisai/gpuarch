@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { crumbLabel, kindName } from "@/components/explorer/describe";
+import { kindName } from "@/lib/describe";
 import { liveVariantIds } from "@/data/registry";
 import { buildTree, zoomablePaths, type ResolvedNode, type ResolvedTree } from "@/lib/build-tree";
 import { explorerHref, pathToSegments, segmentsToPath } from "@/lib/paths";
@@ -23,7 +23,7 @@ async function resolve(props: Props): Promise<{ tree: ResolvedTree; node: Resolv
   if (!liveVariantIds.includes(variant)) notFound();
   const tree = buildTree(variant);
   const node = tree.index.get(segmentsToPath(path));
-  if (!node || !node.zoomable && node.path !== "") notFound();
+  if (!node || (!node.zoomable && node.path !== "")) notFound();
   return { tree, node };
 }
 
@@ -43,17 +43,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   };
 }
 
+/** The explorer and its panel live in the (explorer) layout; the page adds metadata only. */
 export default async function ExplorerPage(props: Props) {
-  const { tree, node } = await resolve(props);
-  return (
-    <div className="p-6">
-      <p className="label-mono text-fg-subtle">{kindName(node.kind)}</p>
-      <h1 className="mt-1 text-h2">{crumbLabel(tree, node)}</h1>
-      <ul className="mt-4 space-y-1 text-small text-fg-muted">
-        {node.children.map((c) => (
-          <li key={c.path}>{c.label}</li>
-        ))}
-      </ul>
-    </div>
-  );
+  await resolve(props);
+  return null;
 }

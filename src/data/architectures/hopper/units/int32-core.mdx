@@ -1,0 +1,6 @@
+export const summary =
+  "INT32 cores execute integer instructions: address arithmetic, indexing, loop counters and bit manipulation.";
+
+export const sources = ["hopper-in-depth"];
+
+Every load needs an address, and many kernels spend a surprising number of instructions computing them. Hopper's TMA moves much of that address math for tile copies into hardware, freeing these cores and the issue slots for useful work.

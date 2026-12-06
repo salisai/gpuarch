@@ -1,0 +1,6 @@
+export const summary =
+  "A stack of High Bandwidth Memory DRAM dies placed next to the GPU die on the same package.";
+
+export const sources = ["hopper-in-depth", "h100-product-page"];
+
+HBM capacity decides which models fit on one GPU, and HBM bandwidth decides how fast memory-bound work runs. Generating one token of an LLM reads every weight once, so decode speed is roughly bandwidth divided by model size. Some products leave one of the six HBM sites inactive.

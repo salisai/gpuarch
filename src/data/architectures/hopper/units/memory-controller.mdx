@@ -1,0 +1,6 @@
+export const summary =
+  "Memory controllers schedule reads and writes to the HBM stacks; GH100 has twelve 512-bit controllers, two per stack site.";
+
+export const sources = ["hopper-whitepaper"];
+
+Global memory addresses are interleaved across all controllers so that ordinary access patterns use the full bandwidth. Disabled stacks take their controllers with them, which is why products with five active stacks have a 5,120-bit interface.

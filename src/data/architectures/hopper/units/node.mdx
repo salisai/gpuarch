@@ -1,0 +1,6 @@
+export const summary =
+  "A server node holds eight H100 GPUs and the links that connect them to each other and to the host CPUs.";
+
+export const sources = ["hopper-in-depth", "dgx-h100-guide", "h100-product-page"];
+
+Large models do not fit on one GPU, so training and inference split work across GPUs that constantly exchange activations, gradients and KV-cache. How the GPUs are wired decides how fast that exchange is. On HGX boards every GPU reaches every other GPU through NVSwitch at full NVLink speed; on PCIe servers only bridged pairs share NVLink and everything else crosses PCIe.

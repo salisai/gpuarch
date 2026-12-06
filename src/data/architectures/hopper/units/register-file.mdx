@@ -1,0 +1,6 @@
+export const summary =
+  "The register file is the fastest storage on the GPU: 64 KB per sub-partition, 256 KB per SM, private to each thread.";
+
+export const sources = ["cuda-guide-cc90", "hopper-whitepaper"];
+
+Registers are shared by all resident threads, so a kernel that uses more registers per thread allows fewer warps to be resident. Tensor Core kernels keep their accumulators in registers, which is why tile sizes in GEMM and attention kernels are often limited by register pressure.

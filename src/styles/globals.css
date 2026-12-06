@@ -175,6 +175,16 @@ html.theme-fading * {
     stroke-width var(--motion-hover) var(--motion-hover-ease);
 }
 
+/* Variant switch: units crossfade into / out of the fused-off hatch. */
+.unit-hatch {
+  transition: opacity var(--motion-variant) var(--motion-variant-ease);
+}
+.unit[data-enabled="false"] > .unit-shape {
+  transition:
+    fill var(--motion-variant) var(--motion-variant-ease),
+    stroke var(--motion-variant) var(--motion-variant-ease);
+}
+
 /* Unit states (DESIGN_SYSTEM §2.2). The ring only shows for keyboard focus. */
 .unit-focus-ring {
   opacity: 0;
@@ -213,4 +223,14 @@ html.theme-fading * {
   transition:
     opacity var(--motion-fade) var(--motion-hover-ease),
     transform var(--motion-fade) var(--motion-hover-ease);
+}
+
+/* Long-form unit text (MDX) inside the panel. */
+.prose-panel p + p {
+  margin-top: 0.75em;
+}
+.prose-panel a {
+  color: var(--data-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

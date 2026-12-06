@@ -1,0 +1,6 @@
+export const summary =
+  "The fourth-generation Tensor Core multiplies small matrix tiles in one operation, in FP64, TF32, BF16, FP16, FP8 and INT8.";
+
+export const sources = ["hopper-in-depth", "h100-product-page"];
+
+Nearly all of the H100's headline FLOPS come from Tensor Cores, so a model only gets close to peak when its heavy work is expressed as matrix multiplies on supported types. FP8 doubles throughput over FP16 and halves the bytes moved per value, which is why the Transformer Engine uses it for training and why FP8 inference is attractive.

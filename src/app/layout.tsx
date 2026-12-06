@@ -4,13 +4,15 @@ import { GeistSans } from "geist/font/sans";
 import type { CSSProperties, ReactNode } from "react";
 
 import "@/styles/globals.css";
+import { CommandPalette } from "@/components/controls/CommandPalette";
+import { getPaletteLinks } from "@/components/shell/nav";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Footer } from "@/components/shell/Footer";
 import { TopBar } from "@/components/shell/TopBar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cssMotionVars } from "@/config/motion";
 import { siteConfig } from "@/config/site";
-import { liveVariantIds } from "@/data/registry";
+import { liveVariantIds, liveVariants } from "@/data/registry";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -52,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
               {children}
             </div>
             <Footer />
+            <CommandPalette pages={getPaletteLinks(liveVariants.map((v) => ({ id: v.id, name: v.name })))} />
           </TooltipProvider>
         </ThemeProvider>
       </body>

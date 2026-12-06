@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { crumbLabel, describeUnit } from "@/components/explorer/describe";
+import { crumbLabel, describeUnit } from "@/lib/describe";
 import type { ResolvedNode, ResolvedTree } from "@/lib/build-tree";
 import { pathChain } from "@/lib/paths";
 

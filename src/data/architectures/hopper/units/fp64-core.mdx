@@ -1,0 +1,6 @@
+export const summary =
+  "FP64 cores execute double-precision floating-point instructions for scientific and engineering workloads.";
+
+export const sources = ["hopper-in-depth", "h100-product-page"];
+
+ML rarely uses FP64, but simulation and HPC codes do. Hopper also runs FP64 matrix math on its Tensor Cores, which is why the FP64 Tensor Core figure is twice the plain FP64 figure.

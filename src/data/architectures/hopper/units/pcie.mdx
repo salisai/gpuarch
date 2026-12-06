@@ -1,0 +1,6 @@
+export const summary =
+  "The PCIe Gen5 x16 interface connects the GPU to the host CPU, and through the host to network cards, storage and other GPUs.";
+
+export const sources = ["h100-product-page", "hopper-in-depth"];
+
+Data loading, host-to-device copies and, on PCIe servers, traffic between GPUs that are not NVLink-bridged all cross PCIe. At 128 GB/s it is far slower than NVLink, so frameworks try to keep heavy GPU-to-GPU traffic off it.

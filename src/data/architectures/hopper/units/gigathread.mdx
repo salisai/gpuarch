@@ -1,0 +1,6 @@
+export const summary =
+  "The GigaThread Engine distributes thread blocks to SMs and manages Multi-Instance GPU (MIG) partitions.";
+
+export const sources = ["hopper-in-depth", "h100-product-page"];
+
+It decides where each block of a kernel runs and, on Hopper, places whole thread block clusters on one GPC. With MIG it splits one H100 into up to seven isolated GPU instances, which is useful for serving many small models on one card.

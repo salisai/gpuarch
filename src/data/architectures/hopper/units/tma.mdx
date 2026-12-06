@@ -1,0 +1,6 @@
+export const summary =
+  "The Tensor Memory Accelerator copies whole multi-dimensional tiles between global memory and shared memory asynchronously, using hardware address generation.";
+
+export const sources = ["hopper-in-depth"];
+
+Before Hopper, warps spent instructions computing addresses for every load. With TMA, a single thread issues a tile copy and the rest of the warps keep the Tensor Cores busy. This is a core reason kernels like FlashAttention-3 reach high utilization on H100.

@@ -2,12 +2,15 @@
 
 import { useGesture } from "@use-gesture/react";
 import { useReducedMotion } from "motion/react";
-import { useRouter, useSelectedLayoutSegments } from "next/navigation";
-import { Suspense, useCallback, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
+import { PrecisionSelect } from "@/components/controls/PrecisionSelect";
+import { SparsityToggle } from "@/components/controls/SparsityToggle";
+import { VariantSwitcher } from "@/components/controls/VariantSwitcher";
 import { Breadcrumb } from "@/components/explorer/Breadcrumb";
 import { Canvas } from "@/components/explorer/Canvas";
-import { describeUnit } from "@/components/explorer/describe";
+import { describeUnit } from "@/lib/describe";
 import { Legend } from "@/components/explorer/Legend";
 import { Minimap } from "@/components/explorer/Minimap";
 import { QuerySync } from "@/components/explorer/QuerySync";
@@ -16,18 +19,18 @@ import { ScreenReaderTree } from "@/components/explorer/ScreenReaderTree";
 import { fitCamera, useCamera, type Insets, ZERO_INSETS } from "@/components/explorer/useCamera";
 import { ZoomControls } from "@/components/explorer/ZoomControls";
 import { motionConfig } from "@/config/motion";
-import { buildTree, type ResolvedNode } from "@/lib/build-tree";
+import { buildTree, nearestEnabled, type ResolvedNode } from "@/lib/build-tree";
 import { dieLocalRects, worldGeometry, type Rect } from "@/lib/layout";
-import { NODE_PATH, explorerHref, parentPath, segmentsToPath } from "@/lib/paths";
-import { DEFAULT_PRECISION, DEFAULT_SPARSITY } from "@/lib/precision";
+import { NODE_PATH, explorerHref, parentPath } from "@/lib/paths";
+import { DEFAULT_PRECISION, DEFAULT_SPARSITY, hasSparse, getPrecision, type Sparsity } from "@/lib/precision";
 import { renderWindow } from "@/lib/render-window";
 import { useExplorer } from "@/store/explorer";
 import { usePreferences } from "@/store/preferences";
 
 export interface ExplorerProps {
   variantId: string;
-  /** Overlays rendered in the canvas top bar (variant switcher, precision …). */
-  toolbar?: ReactNode;
+  /** Tree path from the URL (segments after the variant). */
+  routePath: string;
   /** The detail panel (desktop) / sheet (mobile), given the explorer's state. */
   renderPanel: (api: ExplorerPanelApi) => ReactNode;
   /** Bottom inset (px) reserved by the mobile sheet's lowest snap point. */
@@ -35,9 +38,15 @@ export interface ExplorerProps {
 }
 
 export interface ExplorerPanelApi {
+  tree: ReturnType<typeof buildTree>;
   focusPath: string;
+  unit: string | null;
+  precision: string;
+  sparsity: Sparsity;
   zoomTo: (path: string) => void;
   zoomOut: (() => void) | null;
+  /** Select a child of the focus (?unit=), or clear the selection with null. */
+  select: (unitId: string | null) => void;
 }
 
 function padded(r: Rect, pad = motionConfig.cameraPadding): Rect {
@@ -62,10 +71,8 @@ function nearestInDirection(from: Rect, candidates: { path: string; rect: Rect }
   return best?.path ?? null;
 }
 
-export function Explorer({ variantId, toolbar, renderPanel, bottomInset = 0 }: ExplorerProps) {
+export function Explorer({ variantId, routePath, renderPanel, bottomInset = 0 }: ExplorerProps) {
   const router = useRouter();
-  const segments = useSelectedLayoutSegments();
-  const routePath = segmentsToPath(segments.filter((s) => !s.startsWith("(")));
   const tree = useMemo(() => buildTree(variantId), [variantId]);
   const focusPath = tree.index.has(routePath) ? routePath : NODE_PATH;
 
@@ -83,7 +90,17 @@ export function Explorer({ variantId, toolbar, renderPanel, bottomInset = 0 }: E
 
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const insets: Insets = useMemo(() => ({ ...ZERO_INSETS, bottom: bottomInset }), [bottomInset]);
+  // The top overlay (breadcrumb + controls) wraps on narrow screens; keep the focus below it.
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const [topInset, setTopInset] = useState(0);
+  useEffect(() => {
+    const el = overlayRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setTopInset(Math.round(el.getBoundingClientRect().height)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const insets: Insets = useMemo(() => ({ ...ZERO_INSETS, top: topInset, bottom: bottomInset }), [topInset, bottomInset]);
   const initialView = useMemo(() => padded(focusRect), [focusRect]);
   // The server has no viewport; start from a neutral camera centred on the focus.
   const camera = useCamera(containerRef, fitCamera(focusRect, { w: 1440, h: 900 }), reducedMotion);
@@ -119,13 +136,18 @@ export function Explorer({ variantId, toolbar, renderPanel, bottomInset = 0 }: E
     [camera.fitTo, focusRect, insets, items],
   );
 
+  // Animate only when the user navigates (new focus or variant); layout changes (resize,
+  // panel/sheet, wrapping toolbar) re-frame instantly so the camera never flies in from a stale fit.
+  const lastFit = useRef<{ focusPath: string; geo: typeof geo } | null>(null);
   useEffect(() => {
     if (camera.viewport.w === 0) return;
-    fitFocus(firstFit.current);
+    const prev = lastFit.current;
+    const navigated = prev !== null && (prev.focusPath !== focusPath || prev.geo !== geo);
+    fitFocus(firstFit.current || !navigated);
     firstFit.current = false;
-    // Re-fit when the focus or the viewport changes.
+    lastFit.current = { focusPath, geo };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focusPath, camera.viewport.w, camera.viewport.h, geo, insets.bottom]);
+  }, [focusPath, camera.viewport.w, camera.viewport.h, geo, insets.top, insets.bottom]);
 
   /* ------------------------------ navigation ------------------------------- */
   const zoomTo = useCallback((path: string) => router.push(href(path), { scroll: false }), [router, href]);
@@ -195,7 +217,7 @@ export function Explorer({ variantId, toolbar, renderPanel, bottomInset = 0 }: E
     },
     [camera, clampZ],
   );
-  const zoomBy = (factor: number) => zoomAround(factor, camera.viewport.w / 2, (camera.viewport.h - insets.bottom) / 2);
+  const zoomBy = (factor: number) => zoomAround(factor, camera.viewport.w / 2, (camera.viewport.h + insets.top - insets.bottom) / 2);
 
   /* ------------------------------- keyboard -------------------------------- */
   useEffect(() => {
@@ -283,7 +305,31 @@ export function Explorer({ variantId, toolbar, renderPanel, bottomInset = 0 }: E
 
   const panTo = (wx: number, wy: number) => camera.setCamera({ ...camera.get(), cx: wx, cy: wy });
 
-  const panel = renderPanel({ focusPath, zoomTo, zoomOut });
+  /* ------------------------------- controls -------------------------------- */
+  const setPrecision = usePreferences((s) => s.setPrecision);
+  const setSparsity = usePreferences((s) => s.setSparsity);
+  const replaceQuery = (next: { precision: string; sparsity: Sparsity }) =>
+    router.replace(
+      explorerHref(variantId, focusPath, {
+        unit,
+        precision: next.precision !== DEFAULT_PRECISION ? next.precision : null,
+        sparsity: next.sparsity !== DEFAULT_SPARSITY ? next.sparsity : null,
+      }),
+      { scroll: false },
+    );
+  const onVariant = (id: string) => {
+    if (id === variantId) return;
+    // Keep the path; if that unit is fused off in the new variant, zoom out to its nearest enabled ancestor.
+    const target = nearestEnabled(buildTree(id), focusPath);
+    router.push(explorerHref(id, target, { ...query, unit: target === focusPath ? unit : null }), { scroll: false });
+  };
+  const sparseAvailable = hasSparse(tree.variant, precision) && getPrecision(precision)?.engine === "tensor";
+
+  const selectUnit = useCallback(
+    (unitId: string | null) => router.replace(href(focusPath, unitId), { scroll: false }),
+    [router, href, focusPath],
+  );
+  const panel = renderPanel({ tree, focusPath, unit, precision, sparsity, zoomTo, zoomOut, select: selectUnit });
   const dieWorld = geo.rects.get("gpu") ?? geo.world;
 
   return (
@@ -320,9 +366,27 @@ export function Explorer({ variantId, toolbar, renderPanel, bottomInset = 0 }: E
         </div>
         <ScreenReaderTree tree={tree} focusPath={focusPath} href={href} />
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start gap-2 p-2 sm:p-3">
+        <div ref={overlayRef} className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start gap-2 p-2 sm:p-3">
           <Breadcrumb tree={tree} focusPath={focusPath} query={query} className="rounded-sm border border-border bg-surface-1/95 px-1 shadow-float" />
-          <div className="pointer-events-auto ml-auto flex items-center gap-2">{toolbar}</div>
+          <div className="pointer-events-auto ml-auto flex flex-wrap items-center justify-end gap-2">
+            <VariantSwitcher variantId={variantId} architecture={tree.architecture.id} onChange={onVariant} />
+            <PrecisionSelect
+              variant={tree.variant}
+              value={precision}
+              onChange={(p) => {
+                setPrecision(p);
+                replaceQuery({ precision: p, sparsity });
+              }}
+            />
+            <SparsityToggle
+              value={sparsity}
+              available={sparseAvailable}
+              onChange={(sp) => {
+                setSparsity(sp);
+                replaceQuery({ precision, sparsity: sp });
+              }}
+            />
+          </div>
         </div>
 
         <div

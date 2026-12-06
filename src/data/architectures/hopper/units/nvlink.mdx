@@ -1,0 +1,6 @@
+export const summary =
+  "NVLink is NVIDIA's GPU-to-GPU link; H100 has eighteen fourth-generation links.";
+
+export const sources = ["hopper-in-depth", "h100-product-page"];
+
+Tensor-parallel and expert-parallel workloads exchange data between GPUs inside every layer, so their speed depends directly on NVLink bandwidth. NVLink is several times faster than PCIe, which is why multi-GPU inference of large models is usually limited to GPUs that share it.

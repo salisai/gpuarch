@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 
-import { crumbLabel } from "@/components/explorer/describe";
+import { crumbLabel } from "@/lib/describe";
 import { motionTokens } from "@/config/motion";
 import type { ResolvedTree } from "@/lib/build-tree";
 import { explorerHref, pathChain } from "@/lib/paths";

@@ -1,6 +1,7 @@
 import { Star } from "lucide-react";
 import Link from "next/link";
 
+import { CommandButton } from "@/components/controls/CommandPalette";
 import { ThemeToggle } from "@/components/controls/ThemeToggle";
 import { MobileNav, NavLinks } from "@/components/shell/NavLinks";
 import { siteConfig } from "@/config/site";
@@ -29,6 +30,7 @@ export async function TopBar({ variantIds }: TopBarProps) {
         </Link>
         <NavLinks defaultVariant={siteConfig.defaultVariant} variantIds={variantIds} />
         <div className="ml-auto flex items-center gap-1">
+          <CommandButton />
           <a
             href={siteConfig.repo.url}
             target="_blank"

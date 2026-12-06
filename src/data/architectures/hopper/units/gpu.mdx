@@ -1,0 +1,6 @@
+export const summary =
+  "The GH100 die: eight Graphics Processing Clusters of Streaming Multiprocessors, a shared L2 cache, HBM memory controllers and the links to other GPUs and the host.";
+
+export const sources = ["hopper-in-depth", "hopper-whitepaper", "h100-product-page"];
+
+Almost every performance question about a kernel comes down to two numbers on this level: peak Tensor Core throughput and HBM bandwidth. Their ratio tells you how many operations a kernel must do per byte loaded to be compute-bound rather than memory-bound, which is why large matrix multiplies run near peak while decoding a single token is limited by memory.

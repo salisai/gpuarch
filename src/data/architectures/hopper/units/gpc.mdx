@@ -1,0 +1,6 @@
+export const summary =
+  "A Graphics Processing Cluster groups nine Texture Processing Clusters (eighteen SM slots) that share scheduling and a slice of the on-chip network.";
+
+export const sources = ["hopper-in-depth", "cuda-guide-cc90"];
+
+On Hopper the GPC is also the boundary for thread block clusters: all blocks of a cluster are scheduled onto SMs of the same GPC, which is what lets them read each other's shared memory directly. When you pick a cluster size, you are choosing how many SMs inside one GPC cooperate on a tile.

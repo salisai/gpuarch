@@ -1,0 +1,6 @@
+export const summary =
+  "Special function units compute transcendental functions such as reciprocal, square root, sine, cosine and exponent.";
+
+export const sources = ["hopper-whitepaper"];
+
+Softmax and many activation functions call exponentials for every element. In attention kernels on fast Tensor Cores, the exponent throughput of these units can become a bottleneck, which kernels like FlashAttention-3 work around by overlapping softmax with matrix multiplies. NVIDIA does not publish the SFU count for Hopper.

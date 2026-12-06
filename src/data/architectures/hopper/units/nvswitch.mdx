@@ -1,0 +1,6 @@
+export const summary =
+  "NVSwitch is a switch chip that connects every GPU on an HGX board to every other GPU over NVLink.";
+
+export const sources = ["hopper-in-depth", "dgx-h100-guide"];
+
+Without a switch, GPUs can only talk at full speed to directly linked neighbours. With NVSwitch, any GPU reaches any other at full NVLink bandwidth, so collective operations such as all-reduce do not depend on GPU placement. Third-generation NVSwitch can also perform some reductions inside the switch.

@@ -1,0 +1,6 @@
+export const summary =
+  "The L2 cache is shared by every SM and sits between them and HBM, split into two partitions.";
+
+export const sources = ["hopper-in-depth", "hopper-whitepaper"];
+
+Data reused across thread blocks, such as weights shared by many tiles or a KV-cache that fits, can be served from L2 instead of HBM. Kernel launch order and tile rasterization strategies exist largely to improve L2 hit rates.
