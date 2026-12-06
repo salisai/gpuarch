@@ -1,0 +1,37 @@
+name: Add an architecture or variant
+description: Propose (or volunteer to add) a new GPU architecture or product variant.
+title: "[arch] "
+labels: ["architecture", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping! Adding an architecture only needs data files: see CONTRIBUTING.md → "Add an architecture".
+        Every number must come from a public, citable source (datasheet, whitepaper, vendor docs).
+  - type: input
+    id: architecture
+    attributes:
+      label: Architecture / chip
+      placeholder: "Ampere / GA100"
+    validations:
+      required: true
+  - type: input
+    id: variants
+    attributes:
+      label: Product variants
+      placeholder: "A100 SXM4 40 GB, A100 SXM4 80 GB, A100 PCIe"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links to datasheets, whitepapers or official docs you will use.
+    validations:
+      required: true
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to open the pull request for this myself.

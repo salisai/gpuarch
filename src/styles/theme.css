@@ -1,0 +1,141 @@
+/* ==========================================================================
+   src/styles/theme.css
+   THE ONLY FILE THAT CONTAINS COLOR VALUES.
+   - Edit the "BASE PALETTE" blocks to re-theme (dark + light).
+   - "SEMANTIC TOKENS" are derived. Change them only to remap meaning.
+   - The theme is set by next-themes as <html data-theme="dark|light">.
+   ========================================================================== */
+
+/* ---------------- BASE PALETTE: DARK (default) ---------------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Hues: the only two chromatic colors in the product */
+  --hue-accent: #84cc3a;        /* compute (Tensor/CUDA cores, active focus) */
+  --hue-data: #6e9bc5;          /* memory, caches, interconnect */
+
+  /* Text-safe versions of the hues (AA contrast on --bg) */
+  --accent-text: #9bdb57;
+  --data-text: #8db4d9;
+
+  /* Neutrals: graphite scale */
+  --bg: #0a0b0d;                /* page + canvas */
+  --surface-1: #101215;         /* panels, top bar */
+  --surface-2: #16191d;         /* unit containers (GPC/TPC/SM) */
+  --surface-3: #1d2126;         /* hovered containers, control units */
+  --border: #252930;            /* default 1px outlines */
+  --border-strong: #353a42;     /* emphasized outlines, dividers */
+  --fg: #eceef1;                /* primary text */
+  --fg-muted: #a1a8b3;          /* secondary text */
+  --fg-subtle: #6b7381;         /* tertiary text, disabled labels */
+
+  /* Canvas details */
+  --grid-dot: #1a1d22;          /* background dot grid */
+  --hatch: #2c3139;             /* fused-off hatch lines */
+  --scrim: rgb(0 0 0 / 0.55);   /* behind mobile sheet / dialogs */
+
+  /* Elevation (floating panels only) */
+  --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.04), 0 12px 32px rgb(0 0 0 / 0.5);
+
+  /* Mix strengths (tune intensity per theme) */
+  --mix-strong: 30%;
+  --mix-medium: 18%;
+  --mix-soft: 10%;
+  --mix-faint: 6%;
+}
+
+/* ---------------- BASE PALETTE: LIGHT ---------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --hue-accent: #4d9a1f;
+  --hue-data: #3f6e99;
+
+  --accent-text: #357016;
+  --data-text: #2d5a85;
+
+  --bg: #f6f7f9;
+  --surface-1: #ffffff;
+  --surface-2: #f0f2f5;
+  --surface-3: #e5e8ec;
+  --border: #d9dde3;
+  --border-strong: #bfc6cf;
+  --fg: #0d1117;
+  --fg-muted: #4b5563;
+  --fg-subtle: #6b7280;
+
+  --grid-dot: #e3e6ea;
+  --hatch: #c9ced6;
+  --scrim: rgb(13 17 23 / 0.35);
+
+  --shadow-float: 0 0 0 1px rgb(13 17 23 / 0.06), 0 12px 32px rgb(13 17 23 / 0.12);
+
+  /* Light backgrounds need slightly stronger tints for the same perceived intensity */
+  --mix-strong: 34%;
+  --mix-medium: 22%;
+  --mix-soft: 13%;
+  --mix-faint: 8%;
+}
+
+/* ---------------- SEMANTIC TOKENS (derived) ---------------- */
+:root {
+  /* UI */
+  --focus-ring: var(--hue-accent);
+  --selection-bg: color-mix(in oklab, var(--hue-accent) var(--mix-medium), transparent);
+  --interactive-hover: var(--surface-3);
+
+  /* Containers: GPU die, GPC, TPC, SM, SMSP */
+  --unit-container-fill: var(--surface-2);
+  --unit-container-stroke: var(--border-strong);
+  --unit-container-hover-stroke: color-mix(in oklab, var(--hue-accent) 60%, var(--border-strong));
+  --unit-container-active-stroke: var(--hue-accent);
+
+  /* Compute: one hue (accent), four intensities */
+  --unit-tensor-fill: color-mix(in oklab, var(--hue-accent) var(--mix-strong), transparent);
+  --unit-tensor-stroke: var(--hue-accent);
+  --unit-fp32-fill: color-mix(in oklab, var(--hue-accent) var(--mix-medium), transparent);
+  --unit-fp32-stroke: color-mix(in oklab, var(--hue-accent) 75%, var(--surface-2));
+  --unit-fp64-fill: color-mix(in oklab, var(--hue-accent) var(--mix-soft), transparent);
+  --unit-fp64-stroke: color-mix(in oklab, var(--hue-accent) 55%, var(--surface-2));
+  --unit-int32-fill: color-mix(in oklab, var(--hue-accent) var(--mix-faint), transparent);
+  --unit-int32-stroke: color-mix(in oklab, var(--hue-accent) 40%, var(--surface-2));
+
+  /* Control and fixed-function units: neutral */
+  --unit-control-fill: var(--surface-3);
+  --unit-control-stroke: var(--border-strong);
+
+  /* Memory hierarchy: one hue (data), four intensities */
+  --unit-memory-fill: color-mix(in oklab, var(--hue-data) var(--mix-strong), transparent);   /* HBM */
+  --unit-memory-stroke: var(--hue-data);
+  --unit-cache-fill: color-mix(in oklab, var(--hue-data) var(--mix-medium), transparent);    /* L2, L1/SMEM */
+  --unit-cache-stroke: color-mix(in oklab, var(--hue-data) 75%, var(--surface-2));
+  --unit-register-fill: color-mix(in oklab, var(--hue-data) var(--mix-soft), transparent);  /* register file */
+  --unit-register-stroke: color-mix(in oklab, var(--hue-data) 55%, var(--surface-2));
+  --unit-icache-fill: color-mix(in oklab, var(--hue-data) var(--mix-faint), transparent);   /* instruction caches */
+  --unit-icache-stroke: color-mix(in oklab, var(--hue-data) 40%, var(--surface-2));
+
+  /* Interconnect */
+  --unit-link-stroke: var(--hue-data);                         /* NVLink, PCIe, crossbar lines */
+  --unit-link-fill: color-mix(in oklab, var(--hue-data) var(--mix-soft), transparent);
+  --unit-switch-fill: color-mix(in oklab, var(--hue-data) var(--mix-medium), transparent); /* NVSwitch */
+  --unit-switch-stroke: var(--hue-data);
+
+  /* Disabled / fused-off */
+  --unit-disabled-fill: var(--surface-1);
+  --unit-disabled-stroke: var(--border);
+  --unit-disabled-hatch: var(--hatch);
+  --unit-disabled-text: var(--fg-subtle);
+
+  /* Provenance badges (neutral + the two hues only) */
+  --badge-datasheet-fg: var(--accent-text);
+  --badge-datasheet-bg: color-mix(in oklab, var(--hue-accent) var(--mix-faint), transparent);
+  --badge-whitepaper-fg: var(--accent-text);
+  --badge-whitepaper-bg: color-mix(in oklab, var(--hue-accent) var(--mix-faint), transparent);
+  --badge-derived-fg: var(--data-text);
+  --badge-derived-bg: color-mix(in oklab, var(--hue-data) var(--mix-faint), transparent);
+  --badge-measured-fg: var(--data-text);
+  --badge-measured-bg: color-mix(in oklab, var(--hue-data) var(--mix-faint), transparent);
+  --badge-unpublished-fg: var(--fg-subtle);
+  --badge-unpublished-bg: var(--surface-3);
+}

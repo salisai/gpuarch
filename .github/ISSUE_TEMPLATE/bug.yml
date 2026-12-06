@@ -1,0 +1,31 @@
+name: Bug report
+description: Something looks or behaves wrong.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open /h100-sxm/gpu
+        2. Click GPC 3
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser, OS and screen size
+      placeholder: "Chrome 140, macOS, 1440×900, dark theme"
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or recording

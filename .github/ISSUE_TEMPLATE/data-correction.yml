@@ -1,0 +1,35 @@
+name: Data correction
+description: A number is wrong, outdated or missing a source.
+title: "[data] "
+labels: ["data"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where is it?
+      description: Paste the explorer URL (e.g. /h100-sxm/gpu/gpc-3?unit=l2) and name the metric.
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: Value shown
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: Correct value
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A public, citable source (URL + page/table/figure). Corrections without a source cannot be merged.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
