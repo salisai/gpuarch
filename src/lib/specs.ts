@@ -1,0 +1,58 @@
+/**
+ * Spec-table rows for one or several variants: peak compute per precision (dense = derived,
+ * sparse = datasheet) followed by the GPU-level metric groups the panel shows.
+ */
+import type { Metric } from "@/data/schema";
+import type { ResolvedTree } from "@/lib/build-tree";
+import { gpuPeak, unitMetrics } from "@/lib/metrics";
+import { DEFAULT_PRECISION, availablePrecisions, hasSparse } from "@/lib/precision";
+
+export interface SpecRow {
+  key: string;
+  label: string;
+  /** One cell per tree, in the order the trees were given; null when a variant lacks the row. */
+  cells: (Metric | null)[];
+}
+
+export interface SpecSection {
+  title: string;
+  rows: SpecRow[];
+}
+
+function sectionsFor(tree: ResolvedTree): { title: string; metrics: { key: string; label: string; metric: Metric }[] }[] {
+  const compute: { key: string; label: string; metric: Metric }[] = [];
+  for (const p of availablePrecisions(tree.variant)) {
+    const dense = gpuPeak(tree, p.id, "dense");
+    const name = p.engine === "tensor" ? `${p.label.replace(/ TC$/, "")} Tensor Core` : p.label;
+    if (dense) compute.push({ key: `peak.${p.id}.dense`, label: name, metric: dense });
+    if (hasSparse(tree.variant, p.id)) {
+      const sparse = gpuPeak(tree, p.id, "sparse");
+      if (sparse) compute.push({ key: `peak.${p.id}.sparse`, label: `${name}, with 2:4 sparsity`, metric: sparse });
+    }
+  }
+  const rest = unitMetrics(tree, tree.gpu, DEFAULT_PRECISION, "dense").groups.map((g) => ({
+    title: g.title,
+    metrics: g.metrics.map((m) => ({ key: m.key, label: m.label, metric: m })),
+  }));
+  return [{ title: "Peak compute (per GPU)", metrics: compute }, ...rest];
+}
+
+export function specSections(trees: readonly ResolvedTree[]): SpecSection[] {
+  const per = trees.map(sectionsFor);
+  const titles: string[] = [];
+  for (const s of per.flat()) if (!titles.includes(s.title)) titles.push(s.title);
+  return titles.map((title) => {
+    const keys: { key: string; label: string }[] = [];
+    for (const secs of per)
+      for (const m of secs.find((s) => s.title === title)?.metrics ?? [])
+        if (!keys.some((k) => k.key === m.key)) keys.push({ key: m.key, label: m.label });
+    return {
+      title,
+      rows: keys.map(({ key, label }) => ({
+        key,
+        label,
+        cells: per.map((secs) => secs.find((s) => s.title === title)?.metrics.find((m) => m.key === key)?.metric ?? null),
+      })),
+    };
+  });
+}

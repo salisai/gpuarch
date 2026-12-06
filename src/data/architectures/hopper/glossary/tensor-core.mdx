@@ -1,0 +1,8 @@
+export const title = "Tensor Core";
+export const summary =
+  "A Tensor Core is a unit that multiplies and accumulates small matrix tiles in a single operation.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "tensor-core"};
+export const related = ["fp8", "tf32", "bf16", "structured-sparsity", "transformer-engine"];
+export const sources = ["hopper-in-depth", "h100-product-page"];
+
+Hopper's fourth-generation Tensor Cores support FP64, TF32, BF16, FP16, FP8 and INT8, with 2:4 structured sparsity for the lower precisions. Each SM has four, one per sub-partition. They supply almost all of the H100's peak FLOPS, so fast ML kernels are written to keep them busy.

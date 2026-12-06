@@ -1,0 +1,8 @@
+export const title = "Register file";
+export const summary =
+  "The register file is the per-SM pool of the fastest storage, divided among all resident threads.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "register-file"};
+export const related = ["warp", "shared-memory", "sm"];
+export const sources = ["cuda-guide-cc90"];
+
+A Hopper SM has 65,536 32-bit registers (256 KB), 64 KB per sub-partition, and a thread can use up to 255. Using more registers per thread reduces how many warps can be resident at once, a trade-off every high-performance kernel tunes.

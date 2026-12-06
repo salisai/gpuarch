@@ -1,0 +1,8 @@
+export const title = "Transformer Engine";
+export const summary =
+  "The Transformer Engine is NVIDIA's combination of Hopper Tensor Cores and software that picks FP8 or 16-bit precision per layer.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "tensor-core"};
+export const related = ["fp8", "tensor-core"];
+export const sources = ["hopper-in-depth"];
+
+It tracks the range of values in each tensor and rescales them so FP8 can be used where it is safe, which speeds up training and inference of transformer models.

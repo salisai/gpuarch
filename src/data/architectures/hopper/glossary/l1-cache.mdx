@@ -1,0 +1,8 @@
+export const title = "L1 cache";
+export const summary =
+  "The L1 data cache is the per-SM cache for global and local memory accesses.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0", "unit": "l1-smem"};
+export const related = ["shared-memory", "l2-cache"];
+export const sources = ["hopper-in-depth", "cuda-guide-cc90"];
+
+On Hopper it is the same 256 KB SRAM array as shared memory; whatever the program does not reserve as shared memory is used as L1 cache.

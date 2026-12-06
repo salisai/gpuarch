@@ -1,0 +1,8 @@
+export const title = "Warp";
+export const summary =
+  "A warp is a group of 32 threads that execute the same instruction together.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "scheduler"};
+export const related = ["warp-scheduler", "smsp", "register-file"];
+export const sources = ["cuda-guide-cc90"];
+
+Warps are the unit of scheduling on NVIDIA GPUs. When threads of a warp take different branches, the branches execute one after another with the inactive threads masked off. A Hopper SM can hold up to 64 resident warps (2,048 threads).

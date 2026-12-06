@@ -1,0 +1,8 @@
+export const title = "Fused-off units and yield harvesting";
+export const summary =
+  "Fused-off units are parts of a chip that are disabled at the factory, usually because some unit on that die is defective.";
+export const explore = {"path": "gpu/gpc-0/tpc-8", "unit": null};
+export const related = ["tpc", "sm", "gpc"];
+export const sources = ["hopper-whitepaper", "hopper-in-depth"];
+
+Selling chips with a few units disabled lets more dies be used, which is called yield harvesting. The GH100 die has 144 SMs; H100 products enable 132 or 114. The exact disabled units vary from chip to chip; the explorer shows an illustrative, deterministic layout.

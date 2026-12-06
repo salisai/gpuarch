@@ -1,0 +1,8 @@
+export const title = "SMSP (SM sub-partition)";
+export const summary =
+  "An SMSP is one quarter of an SM, with its own warp scheduler, dispatch unit, register file, CUDA cores and Tensor Core.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": null};
+export const related = ["sm", "warp-scheduler", "warp"];
+export const sources = ["hopper-whitepaper", "hopper-in-depth"];
+
+Warps are assigned to a sub-partition and issue from its scheduler, one warp instruction per clock. Splitting the SM into four sub-partitions keeps each scheduler simple while letting four warps issue every clock.

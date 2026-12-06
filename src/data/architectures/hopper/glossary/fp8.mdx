@@ -1,0 +1,8 @@
+export const title = "FP8";
+export const summary =
+  "FP8 is an 8-bit floating-point format, supported by Hopper Tensor Cores in two encodings: E4M3 and E5M2.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "tensor-core"};
+export const related = ["transformer-engine", "bf16", "tensor-core"];
+export const sources = ["hopper-in-depth"];
+
+FP8 doubles Tensor Core throughput compared with FP16 and halves memory traffic. E4M3 has more precision, E5M2 more range; the Transformer Engine manages scaling so models can train and infer in FP8 with little accuracy loss.

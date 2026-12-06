@@ -1,0 +1,8 @@
+export const title = "TPC (Texture Processing Cluster)";
+export const summary =
+  "A TPC is a pair of SMs. On GH100, nine TPCs form a GPC.";
+export const explore = {"path": "gpu/gpc-0/tpc-0", "unit": null};
+export const related = ["sm", "gpc", "fused-off"];
+export const sources = ["hopper-whitepaper"];
+
+The name comes from the texture units in each SM. For compute work the TPC is mostly a physical grouping, but it is also a unit of yield harvesting: products ship with whole TPCs disabled.

@@ -71,3 +71,6 @@ export function getSource(id: string): Source | undefined {
 export function cite(id: SourceId, locator?: string): SourceRef {
   return locator ? { id, locator } : { id };
 }
+
+/** Every source, in declaration order (About page, sitemap of citations). */
+export const allSources: Source[] = Object.values(sources as Record<string, Source>);

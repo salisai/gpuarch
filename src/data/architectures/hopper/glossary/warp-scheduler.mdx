@@ -1,0 +1,8 @@
+export const title = "Warp scheduler";
+export const summary =
+  "The warp scheduler picks a ready warp each clock and issues its next instruction.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "scheduler"};
+export const related = ["warp", "smsp"];
+export const sources = ["hopper-whitepaper", "hopper-in-depth"];
+
+Each SMSP has one scheduler. GPUs hide memory latency by switching between many resident warps rather than waiting, so a kernel needs enough ready warps (occupancy) or enough independent instructions per warp to keep the schedulers issuing.

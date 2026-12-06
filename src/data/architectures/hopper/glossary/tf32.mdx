@@ -1,0 +1,8 @@
+export const title = "TF32";
+export const summary =
+  "TF32 is a Tensor Core math mode that takes FP32 inputs and multiplies them with a 10-bit mantissa, accumulating in FP32.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "tensor-core"};
+export const related = ["fp8", "bf16", "tensor-core"];
+export const sources = ["hopper-in-depth"];
+
+It gives FP32 code Tensor Core speed without changing data formats, and is the default for FP32 matrix multiplies in many frameworks.

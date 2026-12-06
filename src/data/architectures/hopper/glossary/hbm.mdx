@@ -1,0 +1,8 @@
+export const title = "HBM (High Bandwidth Memory)";
+export const summary =
+  "HBM is stacked DRAM placed next to the GPU die on the same package, connected by a very wide interface.";
+export const explore = {"path": "gpu", "unit": "hbm-0"};
+export const related = ["hbm3", "memory-bandwidth", "l2-cache"];
+export const sources = ["h100-product-page", "hopper-in-depth"];
+
+GH100 has six HBM sites. Products enable five or six stacks; for example the H100 SXM5 has 80 GB at 3.35 TB/s. HBM capacity decides which models fit on one GPU and its bandwidth bounds memory-bound work such as LLM decoding.

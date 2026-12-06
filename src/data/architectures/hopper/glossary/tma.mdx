@@ -1,0 +1,8 @@
+export const title = "TMA (Tensor Memory Accelerator)";
+export const summary =
+  "The Tensor Memory Accelerator is a Hopper unit that copies multi-dimensional tiles between global and shared memory asynchronously.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0", "unit": "tma"};
+export const related = ["shared-memory", "distributed-shared-memory"];
+export const sources = ["hopper-in-depth"];
+
+One thread describes a tile and TMA generates every address in hardware, so the other warps stay free for math. TMA is a key ingredient of Hopper-optimized kernels such as FlashAttention-3 and CUTLASS 3 GEMMs.

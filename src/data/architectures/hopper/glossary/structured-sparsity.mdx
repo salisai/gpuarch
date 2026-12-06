@@ -1,0 +1,8 @@
+export const title = "Structured sparsity (2:4)";
+export const summary =
+  "2:4 structured sparsity is a pattern where at most two of every four consecutive weights are non-zero, which Tensor Cores can skip.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "tensor-core"};
+export const related = ["tensor-core", "tflops"];
+export const sources = ["hopper-in-depth", "h100-product-page"];
+
+NVIDIA's headline Tensor Core figures are "with sparsity" and are twice the dense rate. Real models only get that speed-up if their weights are pruned to the 2:4 pattern, so this site shows dense numbers by default.

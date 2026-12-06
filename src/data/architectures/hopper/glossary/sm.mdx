@@ -1,0 +1,8 @@
+export const title = "SM (Streaming Multiprocessor)";
+export const summary =
+  "The Streaming Multiprocessor is the GPU's basic compute unit: it runs thread blocks using its CUDA cores, Tensor Cores, registers and shared memory.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0", "unit": null};
+export const related = ["smsp", "tpc", "gpc", "shared-memory"];
+export const sources = ["hopper-in-depth", "cuda-guide-cc90"];
+
+A kernel launch is split into thread blocks, and the GigaThread Engine assigns each block to one SM, where it stays until it finishes. A full GH100 die has 144 SMs; the H100 SXM5 and NVL enable 132 and the H100 PCIe enables 114. Each Hopper SM is divided into four sub-partitions (SMSPs) and shares 256 KB of L1 cache and shared memory among them.

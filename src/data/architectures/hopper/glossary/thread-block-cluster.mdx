@@ -1,0 +1,8 @@
+export const title = "Thread block cluster";
+export const summary =
+  "A thread block cluster is a group of thread blocks that Hopper guarantees to run at the same time on SMs of one GPC.";
+export const explore = {"path": "gpu/gpc-0", "unit": null};
+export const related = ["distributed-shared-memory", "gpc", "sm"];
+export const sources = ["hopper-in-depth", "cuda-guide-cc90"];
+
+Blocks in a cluster can synchronize with each other and access each other's shared memory. A portable cluster has up to 8 blocks; up to 16 is possible with an opt-in.

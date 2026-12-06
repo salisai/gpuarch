@@ -1,0 +1,8 @@
+export const title = "Memory bandwidth";
+export const summary =
+  "Memory bandwidth is how many bytes per second the GPU can read from or write to its memory.";
+export const explore = {"path": "gpu", "unit": "hbm-0"};
+export const related = ["hbm", "roofline", "l2-cache"];
+export const sources = ["h100-product-page"];
+
+It is the limit for any kernel that does few operations per byte. A useful estimate for LLM inference: generating one token reads every weight once, so for a single sequence, tokens per second per GPU is at most bandwidth divided by the model's size in bytes.

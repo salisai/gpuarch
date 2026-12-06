@@ -1,0 +1,8 @@
+export const title = "CUDA core";
+export const summary =
+  "\"CUDA core\" is NVIDIA's name for a single-precision (FP32) arithmetic lane in an SM.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "fp32"};
+export const related = ["sm", "tensor-core", "tflops"];
+export const sources = ["hopper-in-depth"];
+
+Each Hopper SM has 128 FP32 CUDA cores, 32 per sub-partition, plus separate INT32 and FP64 units. A warp's 32 threads execute a floating-point instruction across these lanes. Matrix math goes to the Tensor Cores instead.

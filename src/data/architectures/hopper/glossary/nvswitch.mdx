@@ -1,0 +1,8 @@
+export const title = "NVSwitch";
+export const summary =
+  "NVSwitch is a switch chip that connects many GPUs over NVLink so that every GPU can reach every other at full speed.";
+export const explore = {"path": "", "unit": "nvswitch-0"};
+export const related = ["nvlink", "pcie-gen5"];
+export const sources = ["dgx-h100-guide", "hopper-in-depth"];
+
+An HGX H100 8-GPU board uses four third-generation NVSwitch chips. Without a switch, PCIe-card servers only share NVLink within bridged pairs.

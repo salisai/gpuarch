@@ -1,0 +1,8 @@
+export const title = "BF16";
+export const summary =
+  "BF16 (bfloat16) is a 16-bit floating-point format with the same 8-bit exponent as FP32 and a 7-bit mantissa.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "tensor-core"};
+export const related = ["fp8", "tf32", "tensor-core"];
+export const sources = ["hopper-in-depth", "h100-product-page"];
+
+Its FP32-like range makes it the standard format for training large models without loss scaling. On H100, BF16 and FP16 have the same Tensor Core throughput.

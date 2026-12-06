@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { JsonLd } from "@/components/page/JsonLd";
+import { siteConfig } from "@/config/site";
 import { kindName } from "@/lib/describe";
 import { liveVariantIds } from "@/data/registry";
 import { buildTree, zoomablePaths, type ResolvedNode, type ResolvedTree } from "@/lib/build-tree";
@@ -40,11 +42,27 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title,
     description: `${title}: ${kindName(node.kind)} in NVIDIA ${tree.variant.name}, explained with cited metrics.`,
     alternates: { canonical: explorerHref(tree.variant.id, node.path) },
+    openGraph: {
+      title,
+      images: [{ url: `/og/${tree.variant.id}${node.path ? `/${node.path}` : ""}`, width: 1200, height: 630, alt: `Schematic of ${title}` }],
+    },
   };
 }
 
 /** The explorer and its panel live in the (explorer) layout; the page adds metadata only. */
 export default async function ExplorerPage(props: Props) {
-  await resolve(props);
-  return null;
+  const { tree, node } = await resolve(props);
+  const title = titleOf(tree, node);
+  return (
+    <JsonLd
+      data={{
+        "@type": "TechArticle",
+        headline: title,
+        description: `${kindName(node.kind)} in NVIDIA ${tree.variant.name}.`,
+        url: `${siteConfig.url}${explorerHref(tree.variant.id, node.path)}`,
+        about: { "@type": "Thing", name: tree.variant.name },
+        isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.url },
+      }}
+    />
+  );
 }

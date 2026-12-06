@@ -1,0 +1,8 @@
+export const title = "L2 cache";
+export const summary =
+  "The L2 cache is the large on-chip cache shared by all SMs, between them and HBM.";
+export const explore = {"path": "gpu", "unit": "l2-0"};
+export const related = ["hbm", "memory-bandwidth", "l1-cache"];
+export const sources = ["hopper-in-depth", "hopper-whitepaper"];
+
+The full GH100 die has 60 MB of L2 in two partitions; H100 SXM5 and PCIe enable 50 MB. Reuse across thread blocks, for example of weights or a KV-cache, is served from L2 instead of HBM when it fits.

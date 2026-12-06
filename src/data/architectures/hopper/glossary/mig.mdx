@@ -1,0 +1,8 @@
+export const title = "MIG (Multi-Instance GPU)";
+export const summary =
+  "Multi-Instance GPU partitions one GPU into up to seven isolated instances, each with its own SMs, memory and bandwidth.";
+export const explore = {"path": "gpu", "unit": "gigathread"};
+export const related = ["sm", "hbm"];
+export const sources = ["h100-product-page", "hopper-in-depth"];
+
+MIG lets one H100 serve several small models or users with hardware isolation. Hopper's second-generation MIG adds confidential computing support per instance.

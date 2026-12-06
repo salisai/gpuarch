@@ -1,0 +1,8 @@
+export const title = "Roofline";
+export const summary =
+  "The roofline model bounds a kernel's speed by whichever is lower: peak compute, or memory bandwidth times arithmetic intensity (operations per byte moved).";
+export const explore = {"path": "gpu", "unit": null};
+export const related = ["tflops", "memory-bandwidth"];
+export const sources = ["h100-product-page"];
+
+Divide a GPU's peak TFLOPS by its memory bandwidth to find the ridge point. Kernels with fewer operations per byte than that are memory-bound and no faster Tensor Core will help them. The explorer's metrics give both numbers for every precision.

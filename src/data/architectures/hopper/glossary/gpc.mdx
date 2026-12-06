@@ -1,0 +1,8 @@
+export const title = "GPC (Graphics Processing Cluster)";
+export const summary =
+  "A GPC is a group of TPCs (nine on GH100, so eighteen SM slots) that shares scheduling resources.";
+export const explore = {"path": "gpu/gpc-0", "unit": null};
+export const related = ["tpc", "thread-block-cluster", "distributed-shared-memory"];
+export const sources = ["hopper-in-depth", "cuda-guide-cc90"];
+
+GH100 has eight GPCs. On Hopper, the GPC is the scope of a thread block cluster: all blocks of a cluster run on SMs of the same GPC, which lets them share data through distributed shared memory.

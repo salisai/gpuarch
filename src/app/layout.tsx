@@ -12,6 +12,7 @@ import { TopBar } from "@/components/shell/TopBar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cssMotionVars } from "@/config/motion";
 import { siteConfig } from "@/config/site";
+import { glossary } from "@/data/glossary";
 import { liveVariantIds, liveVariants } from "@/data/registry";
 
 export const metadata: Metadata = {
@@ -54,7 +55,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
               {children}
             </div>
             <Footer />
-            <CommandPalette pages={getPaletteLinks(liveVariants.map((v) => ({ id: v.id, name: v.name })))} />
+            <CommandPalette
+              pages={[
+                ...getPaletteLinks(liveVariants.map((v) => ({ id: v.id, name: v.name }))),
+                ...glossary.map((g) => ({ label: `Glossary: ${g.title}`, href: `/glossary/${g.slug}`, keywords: [g.slug] })),
+              ]}
+            />
           </TooltipProvider>
         </ThemeProvider>
       </body>

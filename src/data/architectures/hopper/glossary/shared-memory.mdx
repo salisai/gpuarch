@@ -1,0 +1,8 @@
+export const title = "Shared memory";
+export const summary =
+  "Shared memory is fast on-chip memory that all threads of a block can read and write, managed explicitly by the program.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0", "unit": "l1-smem"};
+export const related = ["l1-cache", "tma", "distributed-shared-memory"];
+export const sources = ["cuda-guide-cc90", "hopper-in-depth"];
+
+On Hopper it shares a 256 KB array per SM with the L1 cache; up to 228 KB per SM (227 KB per block) can be shared memory. Tiled kernels load data from HBM into shared memory once and reuse it many times, which is how matrix multiplies and attention reach high Tensor Core utilization.

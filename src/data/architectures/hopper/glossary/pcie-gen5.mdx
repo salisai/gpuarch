@@ -1,0 +1,8 @@
+export const title = "PCIe Gen5";
+export const summary =
+  "PCI Express 5.0 is the host interface that connects the GPU to the CPU, network cards and storage.";
+export const explore = {"path": "gpu", "unit": "pcie"};
+export const related = ["nvlink", "nvswitch"];
+export const sources = ["h100-product-page"];
+
+H100 uses PCIe Gen5 x16, 128 GB/s of total bandwidth. On PCIe servers, GPUs that are not NVLink-bridged exchange data over PCIe, which is much slower than NVLink.

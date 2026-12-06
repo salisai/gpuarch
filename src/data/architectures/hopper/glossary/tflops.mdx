@@ -1,0 +1,8 @@
+export const title = "TFLOPS";
+export const summary =
+  "TFLOPS means trillions (10¹²) of floating-point operations per second; one fused multiply-add counts as two operations.";
+export const explore = {"path": "gpu", "unit": null};
+export const related = ["roofline", "structured-sparsity", "tensor-core"];
+export const sources = ["h100-product-page"];
+
+Datasheet TFLOPS are peaks: every unit busy every clock. Real kernels reach a fraction of that, and sparse figures assume 2:4 sparse weights. Integer throughput is quoted in TOPS.

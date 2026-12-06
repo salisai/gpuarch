@@ -1,0 +1,8 @@
+export const title = "Distributed shared memory";
+export const summary =
+  "Distributed shared memory (DSMEM) lets a thread block read and write the shared memory of other blocks in its cluster.";
+export const explore = {"path": "gpu/gpc-0", "unit": null};
+export const related = ["thread-block-cluster", "shared-memory"];
+export const sources = ["hopper-in-depth"];
+
+Hopper connects the SMs of a GPC with an SM-to-SM network, so blocks can exchange data without a round trip through L2 or HBM.
