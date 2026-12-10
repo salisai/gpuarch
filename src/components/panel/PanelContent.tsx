@@ -55,7 +55,16 @@ function Section({ title, children, className }: { title: string; children: Reac
   );
 }
 
-function PanelContentImpl({ tree, focusPath, unit, docs, precision, sparsity, zoomTo, select }: PanelContentProps) {
+function PanelContentImpl({
+  tree,
+  focusPath,
+  unit,
+  docs,
+  precision,
+  sparsity,
+  zoomTo,
+  select,
+}: PanelContentProps) {
   const reduced = useReducedMotion() ?? false;
   const node = panelTarget(tree, focusPath, unit);
   const isFocus = node.path === focusPath;
@@ -97,11 +106,17 @@ function PanelContentImpl({ tree, focusPath, unit, docs, precision, sparsity, zo
         <header className="space-y-2">
           <p className="label-mono text-fg-subtle">
             {kindName(node.kind)}
-            {!node.enabled && <span className="ml-2 text-fg-muted">· {node.kind === "hbm" || node.kind === "memory-controller" ? "Inactive" : "Fused off"}</span>}
+            {!node.enabled && (
+              <span className="ml-2 text-fg-muted">
+                · {node.kind === "hbm" || node.kind === "memory-controller" ? "Inactive" : "Fused off"}
+              </span>
+            )}
           </p>
-          <motion.h2 layoutId={reduced ? undefined : "panel-title"} id="panel-title" className="text-h2">
+          {/* No layoutId here: the article already cross-fades, and a shared-layout title makes Motion
+              measure the page on every commit, which forces a full SVG layout in the middle of a zoom. */}
+          <h2 id="panel-title" className="text-h2">
             {title}
-          </motion.h2>
+          </h2>
           {doc && <p className="text-body text-fg-muted">{doc.summary}</p>}
           {canZoom && (
             <Button variant="secondary" onClick={() => zoomTo(zoomTarget)} className="mt-1">
@@ -118,14 +133,21 @@ function PanelContentImpl({ tree, focusPath, unit, docs, precision, sparsity, zo
         )}
 
         {(m.headline || m.share) && (
-          <section aria-label="Peak compute" className="space-y-3 rounded-sm border border-border bg-surface-2 p-4">
+          <section
+            aria-label="Peak compute"
+            className="space-y-3 rounded-sm border border-border bg-surface-2 p-4"
+          >
             {m.headline && (
               <div className="space-y-1">
                 <p className="text-xs text-fg-muted">
                   Peak {precisionLabel} · {m.sparsity === "sparse" ? "with 2:4 structured sparsity" : "dense"}
                 </p>
                 <div className="flex items-center justify-between gap-3">
-                  <MetricValue value={m.headline.value} unit={m.headline.unit} className="text-metric text-fg" />
+                  <MetricValue
+                    value={m.headline.value}
+                    unit={m.headline.unit}
+                    className="text-metric text-fg"
+                  />
                   <ProvenanceBadge metric={m.headline} />
                 </div>
               </div>
@@ -137,7 +159,9 @@ function PanelContentImpl({ tree, focusPath, unit, docs, precision, sparsity, zo
                   <motion.div
                     className="h-full bg-accent"
                     initial={false}
-                    animate={{ width: `${Math.max(m.share.fraction * 100, m.share.fraction > 0 ? 0.6 : 0)}%` }}
+                    animate={{
+                      width: `${Math.max(m.share.fraction * 100, m.share.fraction > 0 ? 0.6 : 0)}%`,
+                    }}
                     transition={motionTokens.number}
                   />
                 </div>
@@ -181,7 +205,11 @@ function PanelContentImpl({ tree, focusPath, unit, docs, precision, sparsity, zo
                       )}
                     >
                       <span className="truncate">{displayLabel(c).label}</span>
-                      <ChevronRight className="size-4 shrink-0 opacity-50 group-hover:opacity-100" strokeWidth={1.5} aria-hidden />
+                      <ChevronRight
+                        className="size-4 shrink-0 opacity-50 group-hover:opacity-100"
+                        strokeWidth={1.5}
+                        aria-hidden
+                      />
                     </button>
                   </li>
                 );
@@ -201,10 +229,17 @@ function PanelContentImpl({ tree, focusPath, unit, docs, precision, sparsity, zo
             <ul className="space-y-1.5 text-small">
               {[...cited].map(([id, s]) => (
                 <li key={id}>
-                  <a href={s.url} target="_blank" rel="noreferrer" className="group inline-flex items-start gap-1 text-data-text hover:underline">
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-start gap-1 text-data-text hover:underline"
+                  >
                     <span>
                       {s.title}
-                      {s.locators.size > 0 && <span className="text-fg-subtle"> ({[...s.locators].join(", ")})</span>}
+                      {s.locators.size > 0 && (
+                        <span className="text-fg-subtle"> ({[...s.locators].join(", ")})</span>
+                      )}
                     </span>
                     <ArrowUpRight className="mt-0.5 size-3.5 shrink-0" strokeWidth={1.5} aria-hidden />
                   </a>

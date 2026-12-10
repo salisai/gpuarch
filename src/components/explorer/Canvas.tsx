@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent } from "motion/react";
-import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
+import { forwardRef, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
 import { CanvasDefs } from "@/components/explorer/CanvasDefs";
 import { zoomBucket } from "@/components/explorer/labels";
@@ -9,7 +9,7 @@ import { Links } from "@/components/explorer/Links";
 import { UnitNode } from "@/components/explorer/UnitNode";
 import type { CameraApi, CameraState } from "@/components/explorer/useCamera";
 import { viewBoxOf } from "@/components/explorer/useCamera";
-import { motionConfig, motionTokens } from "@/config/motion";
+import { cameraTiming, motionConfig, motionTokens } from "@/config/motion";
 import type { ResolvedNode, ResolvedTree } from "@/lib/build-tree";
 import type { Rect, WorldGeometry } from "@/lib/layout";
 import { NODE_PATH } from "@/lib/paths";
@@ -46,6 +46,9 @@ export const Canvas = forwardRef<SVGSVGElement, CanvasProps>(function Canvas(
   ref,
 ) {
   const svgRef = useRef<SVGSVGElement | null>(null);
+  // React sets the viewBox once (first paint / no-JS). After that only the camera writes it: a
+  // React-owned viewBox would jump to the new focus on commit, a frame before the flight starts.
+  const [staticViewBox] = useState(() => `${initialView.x} ${initialView.y} ${initialView.w} ${initialView.h}`);
   // Start from the camera the server assumed so labels are in the static HTML too.
   const [scale, setScale] = useState<number | null>(() => zoomBucket(1 / camera.z.get()));
   const { viewport } = camera;
@@ -85,7 +88,8 @@ export const Canvas = forwardRef<SVGSVGElement, CanvasProps>(function Canvas(
     svg.setAttribute("viewBox", viewBoxOf(c, viewport));
   };
   // Labels lay out for the flight's reference camera while flying (no re-render per frame),
-  // and for the live camera, in ~9 % steps, otherwise.
+  // and for the live camera, in ~9 % steps, otherwise. The re-layout touches every unit, so the
+  // units read a deferred copy: React time-slices it and the camera keeps its frames.
   const updateScale = () => {
     const next = zoomBucket(1 / (camera.flight.get() ?? camera.get()).z);
     setScale((s) => (s === next ? s : next));
@@ -116,8 +120,14 @@ export const Canvas = forwardRef<SVGSVGElement, CanvasProps>(function Canvas(
   }, [items]);
 
   const sorted = useMemo(() => [...items].sort((a, b) => LAYER[a.role] - LAYER[b.role]), [items]);
-  const labelScale = scale ?? 0;
-  const enterOffset = motionConfig.childrenEnterOffsetPx / (scale ?? 1);
+  const deferredScale = useDeferredValue(scale);
+  const labelScale = deferredScale ?? 0;
+  const enterOffset = motionConfig.childrenEnterOffsetPx / (deferredScale ?? 1);
+  // Children enter at a fixed fraction of the flight, so short hops and long jumps both feel in sync.
+  const flight = camera.flightDuration();
+  const enterDelay = flight > 0 ? flight * cameraTiming.childrenEnterAt : motionTokens.childrenEnterDelay;
+  const maxOrder = Math.max(1, ...items.map((i) => i.order));
+  const stagger = Math.min(motionTokens.childrenStagger, cameraTiming.childrenStaggerMax / maxOrder);
   const showLinks = focusPath === NODE_PATH;
   const dieLayout = tree.gpu.layout;
   const dieSize = dieLayout?.type === "absolute" ? dieLayout.size : { w: 1600, h: 1000 };
@@ -132,7 +142,7 @@ export const Canvas = forwardRef<SVGSVGElement, CanvasProps>(function Canvas(
       role="application"
       aria-label={`${tree.variant.name} explorer. Use Tab and the arrow keys to move between units, Enter to zoom in, Escape to zoom out, and ? for all shortcuts.`}
       aria-roledescription="zoomable schematic"
-      viewBox={`${initialView.x} ${initialView.y} ${initialView.w} ${initialView.h}`}
+      viewBox={staticViewBox}
       preserveAspectRatio="xMidYMid meet"
       className="absolute inset-0 block size-full touch-none select-none"
       onClick={(e) => {
@@ -144,12 +154,14 @@ export const Canvas = forwardRef<SVGSVGElement, CanvasProps>(function Canvas(
         {sorted.map((item) => {
           const isNew = !firstPaint.current && !prev.has(item.key);
           const entering = isNew && (item.role === "child" || item.role === "grandchild");
-          const delay = entering && !reducedMotion ? motionTokens.childrenEnterDelay + item.order * motionTokens.childrenStagger : 0;
+          const delay = entering && !reducedMotion ? enterDelay + item.order * stagger : 0;
           const opacity = DIM[item.role] ?? 1;
+          // New context (the parent's siblings when zooming out) fades in instead of popping.
+          const initial = reducedMotion || !isNew ? false : entering ? { opacity: 0, y: enterOffset } : { opacity: 0 };
           return (
             <motion.g
               key={item.key}
-              initial={entering && !reducedMotion ? { opacity: 0, y: enterOffset } : false}
+              initial={initial}
               animate={{ opacity, y: 0, transition: { ...(entering ? motionTokens.childrenEnter : motionTokens.fade), delay } }}
               exit={{ opacity: 0, transition: reducedMotion ? motionTokens.cameraReduced : motionTokens.childrenExit }}
             >

@@ -1,11 +1,12 @@
 // src/config/motion.ts — the ONLY place motion values are defined
 export const motionTokens = {
-  camera: { type: "spring", visualDuration: 0.7, bounce: 0 }, // zoom in/out
+  /** Zoom in/out. `visualDuration` is the base for a one-level hop; see `cameraTiming` for longer jumps. */
+  camera: { type: "spring", visualDuration: 0.4, bounce: 0 },
   cameraReduced: { duration: 0 }, // prefers-reduced-motion
-  childrenEnter: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
-  childrenStagger: 0.022, // seconds between siblings
-  childrenEnterDelay: 0.28, // start when the camera is ~40% in
-  childrenExit: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+  childrenEnter: { duration: 0.26, ease: [0.22, 1, 0.36, 1] },
+  childrenStagger: 0.014, // seconds between siblings
+  childrenEnterDelay: 0.14, // fallback when no flight is running (e.g. browser back before the camera starts)
+  childrenExit: { duration: 0.12, ease: [0.4, 0, 1, 1] },
   fade: { duration: 0.2, ease: "easeOut" },
   hover: { duration: 0.12, ease: "easeOut" },
   panel: { type: "spring", visualDuration: 0.35, bounce: 0 },
@@ -13,6 +14,22 @@ export const motionTokens = {
   number: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }, // count-up on variant/precision change
   variantSwap: { duration: 0.45, ease: [0.65, 0, 0.35, 1] }, // units enabling/disabling
   themeReveal: { durationMs: 550, easing: "cubic-bezier(0.65, 0, 0.35, 1)" },
+} as const;
+
+/**
+ * Distance-aware camera timing: a flight lasts `camera.visualDuration + perDecade × |log10(zoom ratio)|`,
+ * clamped to [camera.visualDuration, max]. One level (~4× zoom) takes ~0.47 s; a palette jump from the
+ * server node to an SMSP (~3 decades) takes ~0.75 s instead of rushing through 6 levels in the same time.
+ */
+export const cameraTiming = {
+  perDecade: 0.12,
+  /** Extra time per 1 000 screen px of pan at constant zoom (sibling hops). */
+  perKPx: 0.08,
+  max: 0.78,
+  /** Children start entering at this fraction of the flight (~40 % of the way in, visually). */
+  childrenEnterAt: 0.32,
+  /** The whole stagger never takes longer than this, however many siblings a level has. */
+  childrenStaggerMax: 0.14,
 } as const;
 
 /** Supporting values that are not transitions but still belong to motion. */

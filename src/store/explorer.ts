@@ -14,6 +14,12 @@ interface ExplorerState {
   setQuerySynced: () => void;
   setShortcutsOpen: (open: boolean) => void;
   setPaletteOpen: (open: boolean) => void;
+  /**
+   * Set by the mounted explorer: zooms to an explorer href optimistically (camera first, URL
+   * after). Returns false when the href is not a level of the current variant.
+   */
+  navigator: ((href: string) => boolean) | null;
+  setNavigator: (fn: ((href: string) => boolean) | null) => void;
 }
 
 export const useExplorer = create<ExplorerState>()((set) => ({
@@ -25,4 +31,6 @@ export const useExplorer = create<ExplorerState>()((set) => ({
   setQuerySynced: () => set({ querySynced: true }),
   setShortcutsOpen: (shortcutsOpen) => set({ shortcutsOpen }),
   setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
+  navigator: null,
+  setNavigator: (navigator) => set({ navigator }),
 }));

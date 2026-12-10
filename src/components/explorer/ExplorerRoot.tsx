@@ -1,6 +1,5 @@
 "use client";
 
-import { LayoutGroup } from "motion/react";
 import { useSelectedLayoutSegments } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -46,12 +45,7 @@ export function ExplorerRoot({ docs, children }: ExplorerRootProps) {
         routePath={routePath}
         bottomInset={isDesktop ? 0 : Math.round(vh * SHEET_SNAPS[0])}
         renderPanel={(api) => {
-          // Separate layout namespaces: the side panel's and the sheet's titles must not morph into each other.
-          const content = (
-            <LayoutGroup id={isDesktop ? "panel" : "sheet"}>
-              <PanelContent {...api} docs={docs[api.tree.architecture.id] ?? {}} />
-            </LayoutGroup>
-          );
+          const content = <PanelContent {...api} docs={docs[api.tree.architecture.id] ?? {}} />;
           if (isDesktop) return <DetailPanel>{content}</DetailPanel>;
           const target = panelTarget(api.tree, api.focusPath, api.unit);
           return <DetailSheet title={crumbLabel(api.tree, target)}>{content}</DetailSheet>;

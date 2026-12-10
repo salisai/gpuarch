@@ -26,6 +26,8 @@ export default function CommandPaletteDialog({ pages }: { pages: PageLink[] }) {
   const go = (href: string) => {
     setOpen(false);
     setQuery("");
+    // Inside the explorer, zoom straight away; anything else is a normal route change.
+    if (useExplorer.getState().navigator?.(href)) return;
     router.push(href, { scroll: false });
   };
 

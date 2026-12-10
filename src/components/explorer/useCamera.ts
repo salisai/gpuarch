@@ -3,7 +3,7 @@
 import { animate, useMotionValue, type AnimationPlaybackControls, type MotionValue } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { motionConfig, motionTokens } from "@/config/motion";
+import { cameraTiming, motionConfig, motionTokens } from "@/config/motion";
 import type { Rect } from "@/lib/layout";
 
 /**
@@ -40,7 +40,7 @@ const ARRIVED_AT = 0.995;
 export const ZERO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
 
 /** Camera that fits `rect` with padding into the visible part of the viewport. */
-export function fitCamera(rect: Rect, vp: Viewport, insets: Insets = ZERO_INSETS, padding = motionConfig.cameraPadding): CameraState {
+export function fitCamera(rect: Rect, vp: Viewport, insets: Insets = ZERO_INSETS, padding: number = motionConfig.cameraPadding): CameraState {
   const availW = Math.max(1, vp.w - insets.left - insets.right);
   const availH = Math.max(1, vp.h - insets.top - insets.bottom);
   const w = rect.w * (1 + 2 * padding);
@@ -66,6 +66,19 @@ export function interpolateCamera(a: CameraState, b: CameraState, t: number): Ca
   return { cx: a.cx + (b.cx - a.cx) * u, cy: a.cy + (b.cy - a.cy) * u, z };
 }
 
+/**
+ * Flight length in seconds: longer for bigger zoom ratios and longer pans, so a one-level hop is
+ * snappy and a five-level palette jump still reads as one continuous move.
+ */
+export function flightSeconds(a: CameraState, b: CameraState): number {
+  const decades = Math.abs(Math.log10(b.z / a.z));
+  // Pan measured in screen px at the more zoomed-out end (what the eye tracks).
+  const panPx = Math.hypot(b.cx - a.cx, b.cy - a.cy) / Math.max(a.z, b.z);
+  const base = motionTokens.camera.visualDuration;
+  const t = base + cameraTiming.perDecade * decades + cameraTiming.perKPx * (panPx / 1000);
+  return Math.min(cameraTiming.max, Math.max(base, t));
+}
+
 export interface CameraApi {
   /** Current camera; `scale` (px per world unit) = 1 / z. */
   cx: MotionValue<number>;
@@ -86,6 +99,8 @@ export interface CameraApi {
    * CSS transform; rendering at the zoomed-in end means the transform only ever scales down.
    */
   flight: MotionValue<CameraState | null>;
+  /** Length (s) of the current or most recent flight; 0 after an instant fit. */
+  flightDuration: () => number;
 }
 
 export function useCamera(containerRef: React.RefObject<HTMLElement | null>, initial: CameraState, reducedMotion: boolean): CameraApi {
@@ -97,6 +112,7 @@ export function useCamera(containerRef: React.RefObject<HTMLElement | null>, ini
   const [animating, setAnimating] = useState(false);
   const controls = useRef<AnimationPlaybackControls | null>(null);
   const flight = useMotionValue<CameraState | null>(null);
+  const duration = useRef(0);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -129,6 +145,7 @@ export function useCamera(containerRef: React.RefObject<HTMLElement | null>, ini
       controls.current?.stop();
       setManual(false);
       if (opts.instant || reducedMotion) {
+        duration.current = 0;
         flight.set(null);
         set(target);
         setAnimating(false);
@@ -145,9 +162,11 @@ export function useCamera(containerRef: React.RefObject<HTMLElement | null>, ini
         opts.onComplete?.();
       };
       setAnimating(true);
+      duration.current = flightSeconds(from, target);
       flight.set(target.z <= from.z ? target : from);
       controls.current = animate(0, 1, {
         ...motionTokens.camera,
+        visualDuration: duration.current,
         onUpdate: (t) => {
           set(interpolateCamera(from, target, t));
           if (t >= ARRIVED_AT) arrive();
@@ -173,8 +192,10 @@ export function useCamera(containerRef: React.RefObject<HTMLElement | null>, ini
     [set, flight],
   );
 
+  const flightDuration = useCallback(() => duration.current, []);
+
   return useMemo(
-    () => ({ cx, cy, z, viewport, fitTo, setCamera, get, manual, clearManual: () => setManual(false), animating, flight }),
-    [cx, cy, z, viewport, fitTo, setCamera, get, manual, animating, flight],
+    () => ({ cx, cy, z, viewport, fitTo, setCamera, get, manual, clearManual: () => setManual(false), animating, flight, flightDuration }),
+    [cx, cy, z, viewport, fitTo, setCamera, get, manual, animating, flight, flightDuration],
   );
 }
