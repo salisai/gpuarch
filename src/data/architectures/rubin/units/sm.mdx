@@ -1,0 +1,6 @@
+export const summary =
+  "The Streaming Multiprocessor runs warps of 32 threads and holds Rubin's Tensor Cores; each of the 224 SMs has four.";
+
+export const sources = ["rubin-gpu-blog", "rubin-platform-blog"];
+
+NVIDIA has not published a Rubin SM diagram, so this view shows only what is stated or follows from it: four Tensor Cores (896 ÷ 224), plus the CUDA cores, Tensor Memory Accelerator, register file and L1/shared memory that every recent NVIDIA SM has. Their counts and sizes are marked not published. Per-SM peaks shown here are the GPU totals divided by 224.

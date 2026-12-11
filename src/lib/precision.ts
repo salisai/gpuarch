@@ -25,6 +25,7 @@ export const PRECISIONS: readonly PrecisionInfo[] = [
   { id: "bf16", label: "BF16", engine: "tensor", unit: "flops" },
   { id: "fp16", label: "FP16", engine: "tensor", unit: "flops" },
   { id: "fp8", label: "FP8", engine: "tensor", unit: "flops" },
+  { id: "fp4", label: "NVFP4", engine: "tensor", unit: "flops" },
   { id: "int8", label: "INT8", engine: "tensor", unit: "ops" },
 ];
 

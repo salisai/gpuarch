@@ -1,0 +1,8 @@
+export const title = "NVLink-C2C";
+export const summary =
+  "NVLink-C2C is NVIDIA's coherent chip-to-chip link between a CPU and its GPUs; on Vera Rubin it runs at 1.8 TB/s per superchip.";
+export const explore = {"path": "", "unit": "cpu-0"};
+export const related = ["nvlink"];
+export const sources = ["rubin-gpu-blog", "vera-rubin-nvl72-page"];
+
+Coherence means the GPU can access CPU memory with ordinary loads and stores, so the CPU's LPDDR5X acts as a large second tier behind HBM.

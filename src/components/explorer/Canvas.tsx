@@ -131,6 +131,10 @@ export const Canvas = forwardRef<SVGSVGElement, CanvasProps>(function Canvas(
   const showLinks = focusPath === NODE_PATH;
   const dieLayout = tree.gpu.layout;
   const dieSize = dieLayout?.type === "absolute" ? dieLayout.size : { w: 1600, h: 1000 };
+  const linksBehind = tree.template.linksBehind === true;
+  const links = <Links links={tree.links} rects={geo.rects} pathOf={(id) => `@${id}`} scale={labelScale || 1} dimmed={false} />;
+  // Links drawn "behind" still sit above the focused container's own fill, just under its children.
+  const linksAt = showLinks && linksBehind ? sorted.findIndex((i) => LAYER[i.role] > LAYER.focus) : -1;
 
   return (
     <svg
@@ -151,14 +155,14 @@ export const Canvas = forwardRef<SVGSVGElement, CanvasProps>(function Canvas(
     >
       <CanvasDefs scale={labelScale || 1} gpu={tree.gpu} dieRects={dieRects} dieSize={dieSize} />
       <AnimatePresence initial={false}>
-        {sorted.map((item) => {
+        {sorted.flatMap((item, idx) => {
           const isNew = !firstPaint.current && !prev.has(item.key);
           const entering = isNew && (item.role === "child" || item.role === "grandchild");
           const delay = entering && !reducedMotion ? enterDelay + item.order * stagger : 0;
           const opacity = DIM[item.role] ?? 1;
           // New context (the parent's siblings when zooming out) fades in instead of popping.
           const initial = reducedMotion || !isNew ? false : entering ? { opacity: 0, y: enterOffset } : { opacity: 0 };
-          return (
+          const el = (
             <motion.g
               key={item.key}
               initial={initial}
@@ -179,17 +183,10 @@ export const Canvas = forwardRef<SVGSVGElement, CanvasProps>(function Canvas(
               />
             </motion.g>
           );
+          return idx === linksAt ? [<g key="links-behind">{links}</g>, el] : [el];
         })}
       </AnimatePresence>
-      {showLinks && (
-        <Links
-          links={tree.links}
-          rects={geo.rects}
-          pathOf={(id) => `@${id}`}
-          scale={labelScale || 1}
-          dimmed={false}
-        />
-      )}
+      {showLinks && !linksBehind && links}
     </svg>
   );
 });

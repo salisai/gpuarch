@@ -1,0 +1,6 @@
+export const summary =
+  "Each SM's L1 data cache and shared memory share one on-chip SRAM; its Rubin size is not published.";
+
+export const sources = ["rubin-gpu-blog"];
+
+Shared memory is where kernels stage tiles for the Tensor Cores, so its size limits tile shapes and pipeline depth. NVIDIA has not given Rubin's L1/shared-memory capacity, so it is shown as not published.

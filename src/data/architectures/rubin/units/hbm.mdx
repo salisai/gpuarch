@@ -1,0 +1,6 @@
+export const summary =
+  "HBM4 is stacked DRAM beside the GPU dies; Rubin has 288 GB in 12-Hi stacks at up to 22 TB/s.";
+
+export const sources = ["rubin-gpu-blog", "vera-rubin-nvl72-page", "wccftech-rubin"];
+
+Decode in LLM inference reads every weight and the KV-cache once per generated token, so its speed is set by memory bandwidth more than by FLOPS. NVIDIA states the 12-Hi stack height but not the stack count; eight stacks of 36 GB is derived from the eight HBM controllers and matches third-party reports. NVIDIA's NVL72 spec table quotes 19.2 TB/s per GPU for an at-scale AI factory with DSX MaxLPS.

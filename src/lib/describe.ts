@@ -50,6 +50,8 @@ const KIND_NAMES: Record<ResolvedNode["kind"], string> = {
   "infinity-fabric": "Infinity Fabric",
   ace: "Asynchronous compute engine",
   "scalar-unit": "Scalar unit",
+  die: "Compute die",
+  cpu: "CPU",
 };
 
 /** Kind badge text, in the architecture's own words when it overrides one. */

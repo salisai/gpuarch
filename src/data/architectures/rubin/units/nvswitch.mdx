@@ -1,0 +1,6 @@
+export const summary =
+  "An NVLink 6 switch tray holds four NVSwitch ASICs with 72 NVLink 6 ports each; nine trays connect all 72 GPUs.";
+
+export const sources = ["dgx-vr-guide", "rubin-platform-blog", "vr-tuning-guide"];
+
+The switches turn 72 GPUs into one NVLink domain with uniform all-to-all bandwidth, and can run in-network reductions (SHARP) so collectives move less data. NVIDIA quotes up to 28.8 TB/s per switch tray. How each GPU's links spread across the 36 ASICs is not published.

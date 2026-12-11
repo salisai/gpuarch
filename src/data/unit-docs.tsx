@@ -6,6 +6,7 @@ import { ampereUnitDocs } from "@/data/architectures/ampere/units";
 import { cdna3UnitDocs } from "@/data/architectures/cdna3/units";
 import { hopperUnitDocs } from "@/data/architectures/hopper/units";
 import { hopperH200UnitDocs } from "@/data/architectures/hopper-h200/units";
+import { rubinUnitDocs } from "@/data/architectures/rubin/units";
 import { getSource } from "@/data/sources";
 import type { UnitDocModule } from "@/data/unit-docs-types";
 
@@ -15,6 +16,7 @@ const unitDocsByArchitecture: Record<string, Record<string, UnitDocModule>> = {
   "hopper-h200": hopperH200UnitDocs,
   ampere: ampereUnitDocs,
   cdna3: cdna3UnitDocs,
+  rubin: rubinUnitDocs,
 };
 
 export interface UnitDoc {

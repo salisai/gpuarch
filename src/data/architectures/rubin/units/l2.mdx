@@ -1,0 +1,6 @@
+export const summary =
+  "The L2 cache sits between the SMs and HBM and is shared by the whole GPU; NVIDIA's diagram shows four blocks, two per die.";
+
+export const sources = ["rubin-gpu-blog"];
+
+L2 absorbs repeated reads of weights and KV-cache tiles before they reach HBM. NVIDIA has not published Rubin's L2 capacity. Each die's L2 blocks sit beside its own HBM controllers, so where data lives can affect whether a request crosses the die-to-die link.

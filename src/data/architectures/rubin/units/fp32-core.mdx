@@ -1,0 +1,6 @@
+export const summary =
+  "CUDA cores execute ordinary per-thread FP32 and integer arithmetic; NVIDIA has not published how many a Rubin SM has.";
+
+export const sources = ["rubin-platform-blog", "vera-rubin-nvl72-page"];
+
+Rubin's native FP32 rate is 130 TFLOPS per GPU, about 0.58 TFLOPS per SM. Everything that is not a matrix multiply, such as activations, normalization, softmax and index math, runs here or in special-function units, so these cores bound the non-GEMM parts of a kernel.

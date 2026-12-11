@@ -1,0 +1,6 @@
+export const summary =
+  "NVLink-C2C is the coherent chip-to-chip link from a Vera CPU to its two Rubin GPUs, 1.8 TB/s per superchip.";
+
+export const sources = ["rubin-gpu-blog", "vera-rubin-nvl72-page"];
+
+Coherence lets GPU kernels read and write the CPU's LPDDR5X directly, so up to 1.5 TB of CPU memory per Vera can act as an overflow tier for KV-cache or optimizer state without explicit copies.

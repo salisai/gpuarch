@@ -1,0 +1,8 @@
+export const title = "HBM4";
+export const summary =
+  "HBM4 is the generation of High Bandwidth Memory after HBM3e, with twice the interface width; Rubin uses 288 GB of it at up to 22 TB/s.";
+export const explore = {"path": "gpu", "unit": "hbm-0"};
+export const related = ["hbm", "hbm3e", "memory-bandwidth"];
+export const sources = ["rubin-gpu-blog"];
+
+A wider interface lets each stack deliver more bandwidth without much higher signaling rates. Rubin uses 12-Hi stacks (twelve DRAM dies each). For LLM decoding, which streams all weights once per token, bandwidth sets the speed limit.

@@ -1,0 +1,6 @@
+export const summary =
+  "The Tensor Memory Accelerator copies multi-dimensional tiles between global and shared memory asynchronously, using hardware address generation.";
+
+export const sources = ["rubin-gpu-blog"];
+
+NVIDIA describes an enhanced TMA on Rubin but does not give a count per SM. TMA lets one thread launch a whole tile copy while the other warps keep the Tensor Cores busy, which is how kernels overlap memory and math on recent NVIDIA GPUs.

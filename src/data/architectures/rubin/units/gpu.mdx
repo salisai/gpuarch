@@ -1,0 +1,6 @@
+export const summary =
+  "A Rubin GPU is two reticle-limited compute dies in one package, with 224 SMs, 288 GB of HBM4 and NVLink 6, presented to software as a single GPU.";
+
+export const sources = ["rubin-gpu-blog", "rubin-platform-blog"];
+
+NVIDIA's diagram places four GPCs, two L2 blocks and four HBM controllers on each die, with NVLink-C2C on one die and NVLink 6 plus PCIe Gen6 on the other. The two halves are joined by NV-HBI, so kernels do not need to know which die an SM sits on. The HBM4 stacks drawn above and below the dies are a schematic: NVIDIA shows eight HBM controller blocks but no package floorplan.

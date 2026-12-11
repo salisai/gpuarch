@@ -1,0 +1,8 @@
+export const title = "NVFP4";
+export const summary =
+  "NVFP4 is NVIDIA's 4-bit floating-point format with fine-grained block scaling, run natively by Blackwell and Rubin Tensor Cores.";
+export const explore = {"path": "gpu/die-0/gpc-0/sm-0", "unit": "tensor-core"};
+export const related = ["fp8", "transformer-engine", "tensor-core"];
+export const sources = ["rubin-platform-blog", "vera-rubin-nvl72-page"];
+
+Each small block of values shares a scale factor, which keeps 4-bit numbers usable for weights and activations. Half the bits of FP8 means half the memory traffic and twice the math rate per byte. On Rubin, NVIDIA quotes 35 PFLOPS NVFP4 dense for training and 50 PFLOPS for inference per GPU.

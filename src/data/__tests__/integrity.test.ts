@@ -33,7 +33,7 @@ describe("data integrity", () => {
   it("has unique variant ids: three live H100 variants, the A100 SXM4 80GB and the MI300X", () => {
     const ids = variants.map((v) => v.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(liveVariants.map((v) => v.id)).toEqual(["h100-sxm", "h100-pcie", "h100-nvl", "h200-sxm", "h200-nvl", "a100-sxm4-80gb", "mi300x"]);
+    expect(liveVariants.map((v) => v.id)).toEqual(["h100-sxm", "h100-pcie", "h100-nvl", "h200-sxm", "h200-nvl", "a100-sxm4-80gb", "mi300x", "rubin-nvl72"]);
   });
 
   it.each([

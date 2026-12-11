@@ -1,0 +1,6 @@
+export const summary =
+  "NVLink 6 connects each Rubin GPU to the rack's NVLink switches at 3.6 TB/s, twice NVLink 5.";
+
+export const sources = ["rubin-gpu-blog", "rubin-platform-blog", "rubin-press"];
+
+Every GPU in the NVL72 rack reaches every other at this rate through the switch trays, so all-reduce and all-to-all collectives for tensor and expert parallelism stay inside NVLink. NVIDIA does not state the number of links per GPU. The NVL72 spec table quotes 3 TB/s per GPU for an at-scale AI factory with DSX MaxLPS.

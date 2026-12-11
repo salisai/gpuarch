@@ -1,0 +1,8 @@
+export const title = "NVL72";
+export const summary =
+  "NVL72 is NVIDIA's rack-scale system in which 72 GPUs share one NVLink domain through the rack's NVLink switch trays.";
+export const explore = {"path": "", "unit": null};
+export const related = ["nvlink", "nvswitch"];
+export const sources = ["vera-rubin-nvl72-page", "dgx-vr-guide"];
+
+In Vera Rubin NVL72, 18 compute trays (2 Vera CPUs and 4 Rubin GPUs each) and 9 NVLink 6 switch trays form one system, so model-parallel groups of up to 72 GPUs talk over NVLink at 3.6 TB/s per GPU instead of over the network.

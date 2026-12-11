@@ -76,6 +76,9 @@ export const unitStyles: Record<UnitKind, UnitStyle> = {
   "infinity-fabric": leaf("link", "interconnect", DATA),
   ace: control,
   "scalar-unit": control,
+  // Multi-die packages and host CPUs.
+  die: container,
+  cpu: control,
 };
 
 export const disabledStyle = {

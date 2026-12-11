@@ -1,0 +1,6 @@
+export const summary =
+  "Rubin's Tensor Cores execute matrix multiply-accumulate in formats from FP64 emulation down to NVFP4, driven by the third-generation Transformer Engine.";
+
+export const sources = ["rubin-platform-blog", "vera-rubin-nvl72-page"];
+
+NVFP4 stores 4-bit floating-point values with fine-grained block scaling, which halves memory traffic versus FP8 and doubles math rate per byte. NVIDIA quotes 35 PFLOPS NVFP4 dense (training) and 50 PFLOPS for inference per GPU; the inference figure uses the Transformer Engine's adaptive compression and is listed as sparse. FP32 and FP64 matrix work can also run through Tensor Core emulation (400 and 200 TFLOPS), separate from the native CUDA-core rates.

@@ -99,6 +99,7 @@ function effectivePrecision(node: ResolvedNode, selected: string): PrecisionInfo
     case "iod":
     case "xcd":
     case "cu":
+    case "die":
       return sel;
     default:
       return null;

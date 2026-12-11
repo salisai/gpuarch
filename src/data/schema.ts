@@ -57,6 +57,8 @@ export const UnitKind = z.enum([
   "gigathread", "media",
   // AMD CDNA: I/O die, accelerator complex die, compute unit and their internals.
   "iod", "xcd", "cu", "simd", "matrix-core", "lds", "l1", "infinity-cache", "infinity-fabric", "ace", "scalar-unit",
+  // Multi-die packages (NVIDIA Rubin: two compute dies) and host CPUs drawn in a node view.
+  "die", "cpu",
 ]);
 export type UnitKind = z.infer<typeof UnitKind>;
 
@@ -158,6 +160,8 @@ export const NodeTemplate = z.object({
   /** Root of the template tree (kind "node"). GPU slots are children of kind "gpu". */
   root: DieNode,
   links: z.array(NodeLink),
+  /** Draw the links beneath the units, so dense fabrics (a 72-GPU rack) read as a bus instead of crossing other units. */
+  linksBehind: z.boolean().optional(),
   /** Template-level facts (switch count, DGX extras …). */
   metrics: z.array(Metric).default([]),
   /** Optional expandable section, e.g. "DGX H100 system". */

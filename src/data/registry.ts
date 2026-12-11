@@ -17,12 +17,15 @@ import { hopperH200Architecture } from "@/data/architectures/hopper-h200/archite
 import { gh100H200Die } from "@/data/architectures/hopper-h200/die-gh100-h200";
 import { h200Nvl } from "@/data/architectures/hopper-h200/variants/h200-nvl";
 import { h200Sxm } from "@/data/architectures/hopper-h200/variants/h200-sxm";
+import { rubinArchitecture } from "@/data/architectures/rubin/architecture";
+import { rubinDie } from "@/data/architectures/rubin/die-rubin";
+import { rubinNvl72 } from "@/data/architectures/rubin/variants/rubin-nvl72";
 import type { Architecture, Die, NodeTemplate, Variant } from "@/data/schema";
 
-export const architectures: readonly Architecture[] = [hopperArchitecture, hopperH200Architecture, ampereArchitecture, cdna3Architecture];
-export const dies: readonly Die[] = [gh100Die, gh100H200Die, ga100Die, mi300xDie];
+export const architectures: readonly Architecture[] = [rubinArchitecture, hopperArchitecture, hopperH200Architecture, ampereArchitecture, cdna3Architecture];
+export const dies: readonly Die[] = [gh100Die, gh100H200Die, ga100Die, mi300xDie, rubinDie];
 /** Order = order in the variant switcher (which lists the variants of one architecture). */
-export const variants: readonly Variant[] = [h100Sxm, h100Pcie, h100Nvl, h200Sxm, h200Nvl, a100Sxm4, mi300x];
+export const variants: readonly Variant[] = [h100Sxm, h100Pcie, h100Nvl, h200Sxm, h200Nvl, a100Sxm4, mi300x, rubinNvl72];
 
 /** Architectures we want next; shown as "Contribute this" cards. */
 export const plannedArchitectures = [

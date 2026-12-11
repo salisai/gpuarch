@@ -1,0 +1,6 @@
+export const summary =
+  "A Graphics Processing Cluster groups SMs that share scheduling and a slice of the on-chip network; Rubin has eight, four per die.";
+
+export const sources = ["rubin-gpu-blog", "wccftech-rubin"];
+
+Illustrative: NVIDIA has not published how many SMs each Rubin GPC holds. We draw 30 or 26, a third-party reading of NVIDIA's block diagram that adds up to 224, and NVIDIA has not said which GPCs are the larger ones. As on Hopper and Blackwell, thread block clusters are scheduled within a GPC, so the GPC bounds how many SMs can share distributed shared memory.

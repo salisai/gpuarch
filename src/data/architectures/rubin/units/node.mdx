@@ -1,0 +1,6 @@
+export const summary =
+  "Vera Rubin NVL72 is one liquid-cooled rack of 72 Rubin GPUs and 36 Vera CPUs, all joined into a single NVLink 6 domain.";
+
+export const sources = ["vera-rubin-nvl72-page", "dgx-vr-guide", "vr-tuning-guide"];
+
+The rack is the unit you program against: any GPU can load from or store to any other GPU's memory at 3.6 TB/s through the switch trays, so tensor-, expert- and pipeline-parallel groups of up to 72 GPUs never leave NVLink. Traffic that leaves the rack goes over ConnectX-9 SuperNICs (scale-out) instead. This schematic groups the 18 compute trays into two banks and the 9 switch trays alongside; it is not the physical rack elevation.

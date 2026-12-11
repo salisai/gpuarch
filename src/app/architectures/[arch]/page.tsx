@@ -47,7 +47,7 @@ export default async function ArchitecturePage(props: Props) {
   return (
     <PageBody wide>
       <JsonLd data={{ "@type": "TechArticle", headline: `${a.vendor} ${a.name} architecture`, description: a.summary }} />
-      <PageHeader eyebrow={`${a.vendor} · ${a.year} · compute capability ${a.computeCapability}`} title={a.name} lead={a.summary}>
+      <PageHeader eyebrow={[a.vendor, a.year, a.computeCapability ? `compute capability ${a.computeCapability}` : null].filter(Boolean).join(" · ")} title={a.name} lead={a.summary}>
         {first && (
           <div className="flex flex-wrap gap-2 pt-2">
             {trees.map((t, i) => (

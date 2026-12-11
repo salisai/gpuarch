@@ -14,7 +14,7 @@ GPU Atlas is an open-source, interactive explainer of GPU architectures. Click t
 
 - **Zoom from the rack to the Tensor Core:** node (8 GPUs + interconnect) → GPU die (GH100 / GA100) → GPC → TPC → SM → SM sub-partition → unit detail. On AMD MI300X: node → package → I/O die → XCD → Compute Unit → unit detail (SIMDs, Matrix Cores, LDS …). Every level has its own URL, so deep links open straight at that level.
 - **Real, cited metrics:** peak FLOPS per precision (dense and 2:4 sparse), bandwidth, capacity and counts. Every number carries a provenance badge (`Datasheet` · `Whitepaper` · `Derived` · `Measured` · `Not published`), and derived values show their formula.
-- **Three architectures, five products:** H100 SXM5, PCIe and NVL (Hopper), A100 SXM4 80GB (Ampere, on an HGX A100 board with six NVSwitches) and AMD Instinct MI300X (CDNA 3, eight GPUs fully connected by Infinity Fabric). Switching keeps your place. Fused-off units hatch in or out and numbers count to their new values. The node view shows why NVSwitch (SXM5, A100) differs from NVLink-bridged pairs (PCIe/NVL) and from a switchless, fully connected mesh (MI300X).
+- **Five gallery entries, eight products:** Vera Rubin NVL72 (Rubin: a 72-GPU, 36-CPU rack in one NVLink 6 domain, each GPU two compute dies with 224 SMs; the SMs-per-GPC split is illustrative and marked so), H100 SXM5, PCIe and NVL (Hopper), H200 SXM and NVL (Hopper with 141 GB of HBM3e, on an HGX H200 board or 4-way NVLink-bridged PCIe cards), A100 SXM4 80GB (Ampere, on an HGX A100 board with six NVSwitches) and AMD Instinct MI300X (CDNA 3, eight GPUs fully connected by Infinity Fabric). Switching keeps your place. Fused-off units hatch in or out and numbers count to their new values. The node view shows why NVSwitch (SXM5, H200 SXM, A100) differs from NVLink-bridged pairs (H100 PCIe/NVL), 4-way bridges (H200 NVL) from a switchless, fully connected mesh (MI300X), and how a whole rack shares one switched domain (Vera Rubin NVL72).
 - **Dark and light themes:** both first-class, with a circular reveal on toggle.
 - **Mobile:** tap to select, tap again to zoom, pinch and pan, plus a bottom sheet with snap points.
 - **Accessible:** full keyboard navigation (`Enter`, `Esc`, arrows, `?`, `Ctrl/⌘ K`), a screen-reader mirror of the hierarchy, `prefers-reduced-motion` support and WCAG AA contrast (tested).
@@ -88,7 +88,7 @@ Pages revalidate once a day so the GitHub star count in the top bar stays fresh.
 
 ## Disclaimer
 
-Independent educational project. Not affiliated with or endorsed by NVIDIA or AMD. NVIDIA, Hopper, H100, Ampere and A100 are trademarks of NVIDIA Corporation. AMD, Instinct, CDNA, Infinity Cache and Infinity Fabric are trademarks of Advanced Micro Devices, Inc.
+Independent educational project. Not affiliated with or endorsed by NVIDIA or AMD. NVIDIA, Hopper, H100, H200, Ampere, A100, Rubin, Vera, NVLink and NVFP4 are trademarks of NVIDIA Corporation. AMD, Instinct, CDNA, Infinity Cache and Infinity Fabric are trademarks of Advanced Micro Devices, Inc.
 
 ## License
 

@@ -1,0 +1,6 @@
+export const summary =
+  "The register file holds each thread's private variables and is the fastest storage in the SM; its Rubin size is not published.";
+
+export const sources = ["rubin-gpu-blog"];
+
+Register use per thread limits how many warps can be resident on an SM, and so how well the SM hides latency. NVIDIA has not yet published Rubin's compute capability tables, which is where per-SM register and occupancy limits usually appear.

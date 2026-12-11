@@ -1,0 +1,6 @@
+export const summary =
+  "Vera is NVIDIA's data-center CPU: 88 custom Arm-compatible Olympus cores with up to 1.5 TB of LPDDR5X, linked to two Rubin GPUs over NVLink-C2C.";
+
+export const sources = ["vera-rubin-nvl72-page", "rubin-platform-blog", "vr-tuning-guide"];
+
+The CPU runs the host side of training and inference: data loading, tokenization, scheduling and orchestration. In each compute tray two Vera CPUs each pair with two Rubin GPUs; NVIDIA calls the pair a superchip. Click a GPU slot to open the Rubin GPU; the CPU itself is not modeled below this level.

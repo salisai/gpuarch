@@ -1,0 +1,6 @@
+export const summary =
+  "One of the two reticle-limited compute dies in a Rubin GPU: four GPCs with their SMs, two L2 cache blocks, a GigaThread Engine, MIG control, NV-DEC and four HBM controllers.";
+
+export const sources = ["rubin-gpu-blog", "rubin-platform-blog"];
+
+A single die is limited by the reticle, the largest area a lithography scanner can expose at once. Rubin gets past that limit by putting two dies side by side and joining them with NV-HBI. For performance work this matters mainly through locality: data an SM reads from the other die's L2 or HBM crosses the die-to-die link, which NVIDIA has not characterized publicly.
