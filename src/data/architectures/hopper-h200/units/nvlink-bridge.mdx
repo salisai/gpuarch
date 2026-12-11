@@ -1,0 +1,6 @@
+export const summary =
+  "A rigid NVLink bridge on top of H200 NVL PCIe cards; one 2-slot or 4-slot bridge joins two or four cards at 900 GB/s per GPU.";
+
+export const sources = ["h200-nvl-product-brief", "h200-datasheet"];
+
+PCIe servers have no NVSwitch, so the bridge is the only NVLink path between cards. H100 NVL needed three bridges per pair and stopped at two cards; H200 NVL uses one wide bridge per card and reaches four. A 4-way bridged group can run tensor parallelism across four GPUs over NVLink, while traffic between groups still crosses PCIe through the host. NVIDIA recommends bridging cards that sit under the same CPU.

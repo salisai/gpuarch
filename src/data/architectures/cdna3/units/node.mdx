@@ -1,0 +1,6 @@
+export const summary =
+  "Eight MI300X GPUs on one AMD universal baseboard, each wired directly to the other seven over Infinity Fabric.";
+
+export const sources = ["mi300x-platform-datasheet", "cdna3-whitepaper", "rocm-mi300-microarch"];
+
+There is no switch chip. Each GPU spends seven of its x16 Infinity Fabric links on a direct connection to every peer, so any pair exchanges data at 128 GB/s and one GPU can talk to all seven at once at 896 GB/s. Compare NVIDIA's HGX boards, where every GPU reaches every other through NVSwitch at its full NVLink bandwidth: on MI300X, a collective that funnels traffic between just two GPUs is limited to a single link, so all-to-all communication patterns use the fabric best.

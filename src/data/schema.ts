@@ -55,6 +55,8 @@ export const UnitKind = z.enum([
   "tma", "sfu", "ldst", "texture",
   "hbm", "memory-controller", "nvlink", "nvswitch", "pcie", "link",
   "gigathread", "media",
+  // AMD CDNA: I/O die, accelerator complex die, compute unit and their internals.
+  "iod", "xcd", "cu", "simd", "matrix-core", "lds", "l1", "infinity-cache", "infinity-fabric", "ace", "scalar-unit",
 ]);
 export type UnitKind = z.infer<typeof UnitKind>;
 
@@ -141,7 +143,8 @@ export const DieNode: z.ZodType<DieNode, DieNodeInput> = z.lazy(() =>
 export const NodeLink = z.object({
   from: z.string(), // child id in the template
   to: z.string(),
-  kind: z.enum(["nvlink", "pcie"]),
+  /** nvlink / fabric (AMD Infinity Fabric) draw solid; pcie draws dashed. */
+  kind: z.enum(["nvlink", "fabric", "pcie"]),
   /** Relative stroke weight (1 = default). */
   weight: z.number().positive().default(1),
   label: z.string().optional(),
@@ -210,6 +213,28 @@ export const Innovation = z.object({
   sources: z.array(SourceRef).min(1),
 });
 
+/**
+ * Vendor vocabulary for text the engine writes itself (formulas, shares, labels). Defaults are
+ * NVIDIA's terms, so NVIDIA architectures need not set it.
+ */
+export const Terms = z.object({
+  /** The compute block whose count every per-unit number divides by: "SM", "CU". */
+  block: z.string().default("SM"),
+  blocks: z.string().default("SMs"),
+  /** Matrix engine: "Tensor Core", "Matrix Core". */
+  matrixUnit: z.string().default("Tensor Core"),
+  matrixUnits: z.string().default("Tensor Cores"),
+  /** Suffix for matrix precisions in the selector: "FP64 TC", "FP64 Matrix". */
+  matrixShort: z.string().default("TC"),
+  /** Where non-matrix precisions run: "CUDA cores", "SIMD vector units". */
+  vectorEngine: z.string().default("CUDA cores"),
+  /** GPU-level count of FP32 lanes: "FP32 CUDA cores", "Stream processors". */
+  vectorCores: z.string().default("FP32 CUDA cores"),
+  /** Kind-badge overrides, e.g. { scheduler: "Scheduler" }. */
+  kindNames: z.record(z.string(), z.string()).default({}),
+});
+export type Terms = z.infer<typeof Terms>;
+
 export const Architecture = z.object({
   id: z.string(), // "hopper"
   name: z.string(), // "Hopper"
@@ -217,6 +242,8 @@ export const Architecture = z.object({
   year: z.number(),
   summary: z.string(),
   computeCapability: z.string().optional(),
+  /** Vendor vocabulary (defaults: NVIDIA's). */
+  terms: Terms.default(Terms.parse({})), // = DEFAULT_TERMS in data/terms.ts (kept zod-free for the client)
   /** Architecture-specific notes shown in every SM panel (e.g. which clock NVIDIA's peaks assume). */
   smNotes: z.array(z.string()).optional(),
   /** Per-clock and per-SM facts shared by every product of the family. */

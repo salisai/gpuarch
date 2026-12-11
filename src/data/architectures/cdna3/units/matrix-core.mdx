@@ -1,0 +1,6 @@
+export const summary =
+  "Matrix Cores execute matrix fused multiply-add (MFMA) instructions: dense tile math in FP64, FP32, TF32, BF16, FP16, FP8 and INT8, with optional 2:4 sparsity.";
+
+export const sources = ["cdna3-whitepaper", "cdna3-isa", "mi300x-datasheet"];
+
+Almost all the FLOPs in training and inference are matrix multiplications, and they run here. Each CU's Matrix Cores do 2,048 FP16 or 4,096 FP8 operations per clock, and up to 8K with structured sparsity. GEMM and attention kernels are written around keeping them fed with data.

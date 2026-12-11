@@ -12,13 +12,13 @@ GPU Atlas is an open-source, interactive explainer of GPU architectures. Click t
 
 ## Features
 
-- **Zoom from the rack to the Tensor Core:** node (8 GPUs + interconnect) → GPU die (GH100 / GA100) → GPC → TPC → SM → SM sub-partition → unit detail. Every level has its own URL, so deep links open straight at that level.
+- **Zoom from the rack to the Tensor Core:** node (8 GPUs + interconnect) → GPU die (GH100 / GA100) → GPC → TPC → SM → SM sub-partition → unit detail. On AMD MI300X: node → package → I/O die → XCD → Compute Unit → unit detail (SIMDs, Matrix Cores, LDS …). Every level has its own URL, so deep links open straight at that level.
 - **Real, cited metrics:** peak FLOPS per precision (dense and 2:4 sparse), bandwidth, capacity and counts. Every number carries a provenance badge (`Datasheet` · `Whitepaper` · `Derived` · `Measured` · `Not published`), and derived values show their formula.
-- **Two architectures, four products:** H100 SXM5, PCIe and NVL (Hopper) and A100 SXM4 80GB (Ampere, on an HGX A100 board with six NVSwitches). Switching keeps your place. Fused-off units hatch in or out and numbers count to their new values. The node view shows why NVSwitch (SXM5, A100) differs from NVLink-bridged pairs (PCIe/NVL).
+- **Three architectures, five products:** H100 SXM5, PCIe and NVL (Hopper), A100 SXM4 80GB (Ampere, on an HGX A100 board with six NVSwitches) and AMD Instinct MI300X (CDNA 3, eight GPUs fully connected by Infinity Fabric). Switching keeps your place. Fused-off units hatch in or out and numbers count to their new values. The node view shows why NVSwitch (SXM5, A100) differs from NVLink-bridged pairs (PCIe/NVL) and from a switchless, fully connected mesh (MI300X).
 - **Dark and light themes:** both first-class, with a circular reveal on toggle.
 - **Mobile:** tap to select, tap again to zoom, pinch and pan, plus a bottom sheet with snap points.
 - **Accessible:** full keyboard navigation (`Enter`, `Esc`, arrows, `?`, `Ctrl/⌘ K`), a screen-reader mirror of the hierarchy, `prefers-reduced-motion` support and WCAG AA contrast (tested).
-- **Every page is static and crawlable:** server-rendered panel text, per-unit Open Graph images, a sitemap, and a glossary of 30 terms.
+- **Every page is static and crawlable:** server-rendered panel text, per-unit Open Graph images, a sitemap, and a glossary of 41 terms.
 
 ## Quick start
 
@@ -56,19 +56,19 @@ Accuracy is the product. Every number has a provenance:
 
 | Provenance | Meaning |
 |---|---|
-| `datasheet` | Printed in an NVIDIA datasheet or product page |
-| `whitepaper` | Stated in the architecture whitepaper or NVIDIA technical blog |
+| `datasheet` | Printed in the vendor's datasheet or product page |
+| `whitepaper` | Stated in the vendor's architecture whitepaper, technical blog or official documentation |
 | `derived` | Computed from cited numbers; the formula is shown (e.g. `989.4 TFLOPS ÷ 132 SMs`) |
 | `measured` | From a peer-reviewed or reproducible microbenchmark |
-| `unpublished` | NVIDIA has not published it. Stored as `null` and shown as "Not published by NVIDIA" |
+| `unpublished` | The vendor has not published it. Stored as `null` and shown as "Not published by NVIDIA" (or AMD) |
 
-Per-unit metrics are always **the datasheet total divided by the enabled units**, never per-clock rate × boost clock. For H100, NVIDIA quotes Tensor Core peaks at a lower clock than the FP32 boost clock, and the explorer shows that quirk (A100's peaks all use its 1,410 MHz boost clock). The layout of fused-off SMs is illustrative: the real disabled SMs vary from chip to chip, and the UI says so. Found a wrong number? Open a [data correction](https://github.com/salisai/gpuarch/issues/new?template=data-correction.yml) with a source.
+Per-unit metrics are always **the datasheet total divided by the enabled units**, never per-clock rate × boost clock. For H100, NVIDIA quotes Tensor Core peaks at a lower clock than the FP32 boost clock, and the explorer shows that quirk (A100's peaks all use its 1,410 MHz boost clock; MI300X's all use its 2,100 MHz peak engine clock). The layout of fused-off SMs and CUs is illustrative: the real disabled units vary from chip to chip, and the UI says so. Found a wrong number? Open a [data correction](https://github.com/salisai/gpuarch/issues/new?template=data-correction.yml) with a source.
 
 ## Roadmap
 
 - NVIDIA Ampere: A100 PCIe and A100 40GB (A100 SXM4 80GB is live)
-- NVIDIA Blackwell (B200)
-- AMD CDNA 3 (MI300X)
+- NVIDIA Blackwell (B200), once NVIDIA publishes its GPC/TPC layout
+- AMD CDNA 3: MI325X and MI300A (MI300X is live)
 - DGX SuperPOD level (256 GPUs over the NVLink Switch System)
 - Data-flow animations (a GEMM tile moving HBM → L2 → SMEM → Tensor Core)
 - Internationalization
@@ -88,7 +88,7 @@ Pages revalidate once a day so the GitHub star count in the top bar stays fresh.
 
 ## Disclaimer
 
-Independent educational project. Not affiliated with or endorsed by NVIDIA. NVIDIA, Hopper, H100, Ampere and A100 are trademarks of NVIDIA Corporation.
+Independent educational project. Not affiliated with or endorsed by NVIDIA or AMD. NVIDIA, Hopper, H100, Ampere and A100 are trademarks of NVIDIA Corporation. AMD, Instinct, CDNA, Infinity Cache and Infinity Fabric are trademarks of Advanced Micro Devices, Inc.
 
 ## License
 

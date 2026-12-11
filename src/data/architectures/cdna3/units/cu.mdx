@@ -1,0 +1,6 @@
+export const summary =
+  "The Compute Unit runs your workgroups: four SIMD vector units, four Matrix Cores, a scalar unit, 512 KB of vector registers, a 64 KB Local Data Share and a 32 KB L1 cache.";
+
+export const sources = ["cdna3-whitepaper", "hip-hardware", "rocm-gpu-specs"];
+
+A HIP kernel's workgroup runs on one CU, in wavefronts of 64 threads. Occupancy, LDS tiling and register pressure are CU-level concerns, exactly as they are SM-level concerns on NVIDIA GPUs. Peak MI300X throughput is the per-CU rate times 304 CUs times the 2.1 GHz peak engine clock.

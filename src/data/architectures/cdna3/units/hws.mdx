@@ -1,0 +1,6 @@
+export const summary =
+  "The hardware scheduler (HWS) is one of each XCD's shared global resources, alongside the hardware queues and the four Asynchronous Compute Engines.";
+
+export const sources = ["cdna3-whitepaper", "rocm-mi300-microarch"];
+
+Work reaches the GPU through hardware queues, and the XCD's global resources turn those queues into workgroups for its Compute Units. AMD names the HWS in its XCD diagram but does not publish how many queues it manages or how it arbitrates between them.

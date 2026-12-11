@@ -1,0 +1,6 @@
+export const summary =
+  "The fourth-generation Hopper Tensor Core multiplies small matrix tiles in one operation, in FP64, TF32, BF16, FP16, FP8 and INT8.";
+
+export const sources = ["hopper-in-depth", "h200-datasheet"];
+
+Nearly all of the H200's headline FLOPS come from Tensor Cores, and they are the same Tensor Cores as in H100: NVIDIA prints identical peaks for H200 SXM and H100 SXM5. FP8 doubles throughput over FP16 and halves the bytes moved per value. On H200, the larger and faster HBM3e keeps these Tensor Cores busier on memory-bound work.

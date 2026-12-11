@@ -1,0 +1,6 @@
+export const summary =
+  "This Compute Unit exists on the XCD but is disabled in this product.";
+
+export const sources = ["cdna3-whitepaper", "rocm-mi300-microarch"];
+
+Each XCD is built with 40 CUs, and AMD disables 2 of them for yield management, so MI300X ships with 38 per XCD, 304 in total. Which two are disabled varies from chip to chip and is not published; this layout disables the last two of each XCD as a deterministic illustration.

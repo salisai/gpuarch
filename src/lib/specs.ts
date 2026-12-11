@@ -5,7 +5,7 @@
 import type { Metric } from "@/data/schema";
 import type { ResolvedTree } from "@/lib/build-tree";
 import { gpuPeak, unitMetrics } from "@/lib/metrics";
-import { DEFAULT_PRECISION, availablePrecisions, hasSparse } from "@/lib/precision";
+import { DEFAULT_PRECISION, availablePrecisions, hasSparse, precisionLabel } from "@/lib/precision";
 
 export interface SpecRow {
   key: string;
@@ -23,7 +23,8 @@ function sectionsFor(tree: ResolvedTree): { title: string; metrics: { key: strin
   const compute: { key: string; label: string; metric: Metric }[] = [];
   for (const p of availablePrecisions(tree.variant)) {
     const dense = gpuPeak(tree, p.id, "dense");
-    const name = p.engine === "tensor" ? `${p.label.replace(/ TC$/, "")} Tensor Core` : p.label;
+    const t = tree.architecture.terms;
+    const name = p.engine === "tensor" ? `${p.label.replace(/ TC$/, "")} ${t.matrixUnit}` : precisionLabel(p, t);
     if (dense) compute.push({ key: `peak.${p.id}.dense`, label: name, metric: dense });
     if (hasSparse(tree.variant, p.id)) {
       const sparse = gpuPeak(tree, p.id, "sparse");
@@ -35,6 +36,16 @@ function sectionsFor(tree: ResolvedTree): { title: string; metrics: { key: strin
     metrics: g.metrics.map((m) => ({ key: m.key, label: m.label, metric: m })),
   }));
   return [{ title: "Peak compute (per GPU)", metrics: compute }, ...rest];
+}
+
+/**
+ * One row label that is true for every column when products label a row differently:
+ * product-specific parentheses go ("GPU memory (HBM3)" / "(HBM2e)" → "GPU memory"), vendor
+ * names for the matrix engine merge ("Tensor / Matrix Core"), and what still differs is joined.
+ */
+function mergedLabel(labels: string[]): string {
+  const norm = labels.map((l) => l.replace(/\s*\([^)]*\)$/, "").replace(/\b(Tensor|Matrix) Core\b/, "Tensor / Matrix Core"));
+  return [...new Set(norm)].join(" / ");
 }
 
 export function specSections(trees: readonly ResolvedTree[]): SpecSection[] {
@@ -54,7 +65,7 @@ export function specSections(trees: readonly ResolvedTree[]): SpecSection[] {
       title,
       rows: keys.map(({ key, label }) => ({
         key,
-        label: labelsOf(key).size > 1 ? label.replace(/\s*\([^)]*\)$/, "") : label,
+        label: labelsOf(key).size > 1 ? mergedLabel([...labelsOf(key)]) : label,
         cells: per.map((secs) => secs.find((s) => s.title === title)?.metrics.find((m) => m.key === key)?.metric ?? null),
       })),
     };

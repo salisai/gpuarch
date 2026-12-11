@@ -4,6 +4,7 @@
  */
 import { crumbLabel, describeUnit, kindName } from "@/lib/describe";
 import type { ResolvedNode, ResolvedTree } from "@/lib/build-tree";
+import { isGroup } from "@/lib/roles";
 import { NODE_PATH, explorerHref } from "@/lib/paths";
 
 export interface SearchItem {
@@ -34,11 +35,11 @@ export function buildSearchIndex(tree: ResolvedTree): SearchItem[] {
         out.push({
           id: `level:${target}`,
           label: n.target ? "GPU" : crumbLabel(tree, n),
-          hint: n.enabled ? kindName(n.kind) : `${kindName(n.kind)} · fused off`,
-          keywords: [kindName(n.kind), n.kind, describeUnit(n)],
+          hint: n.enabled ? kindName(n.kind, tree.architecture.terms) : `${kindName(n.kind, tree.architecture.terms)} · fused off`,
+          keywords: [kindName(n.kind, tree.architecture.terms), n.kind, describeUnit(n, tree.architecture.terms)],
           href: explorerHref(v, target),
           group: "Levels",
-          suggested: n.kind === "gpu" || (n.kind === "gpc" && n.id === "gpc-0") || n.path === NODE_PATH,
+          suggested: n.kind === "gpu" || (n.parent === "gpu" && isGroup(n.kind) && n.id.endsWith("-0")) || n.path === NODE_PATH,
         });
       }
     } else {
@@ -49,12 +50,12 @@ export function buildSearchIndex(tree: ResolvedTree): SearchItem[] {
         seenKinds.add(key);
         out.push({
           id: `unit:${n.path}`,
-          label: deep ? kindName(n.kind) : n.label,
-          hint: deep ? `in ${crumbLabel(tree, tree.index.get(parent) ?? tree.node)}` : kindName(n.kind),
-          keywords: [kindName(n.kind), n.kind, n.label],
+          label: deep ? kindName(n.kind, tree.architecture.terms) : n.label,
+          hint: deep ? `in ${crumbLabel(tree, tree.index.get(parent) ?? tree.node)}` : kindName(n.kind, tree.architecture.terms),
+          keywords: [kindName(n.kind, tree.architecture.terms), n.kind, n.label],
           href: explorerHref(v, parent, { unit: unitId(n) }),
           group: "Units",
-          suggested: ["tensor-core", "l2", "hbm", "l1-smem", "tma", "register-file"].includes(n.kind) && (deep || n.id.endsWith("-0")),
+          suggested: ["tensor-core", "matrix-core", "l2", "infinity-cache", "hbm", "l1-smem", "lds", "tma", "register-file"].includes(n.kind) && (deep || n.id.endsWith("-0")),
         });
       }
     }

@@ -1,0 +1,6 @@
+export const summary =
+  "The instruction cache: 64 KB, shared by a pair of neighbouring CUs.";
+
+export const sources = ["cdna3-whitepaper", "rocm-gpu-specs"];
+
+Neighbouring CUs usually run the same kernel, so AMD shares one larger instruction cache between two CUs instead of giving each a small one. Instruction misses rarely matter for GEMM-style kernels, but very large unrolled kernels can feel it.

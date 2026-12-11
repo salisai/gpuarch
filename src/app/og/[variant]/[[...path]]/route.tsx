@@ -58,7 +58,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ variant
         <div style={{ position: "absolute", left: 64, top: 64, display: "flex", flexDirection: "column", width: 540 }}>
           <div style={{ fontSize: 22, letterSpacing: 2, color: c.accentText, display: "flex" }}>{siteConfig.wordmark}</div>
           <div style={{ fontSize: 22, color: c.muted, marginTop: 48, display: "flex" }}>
-            {tree.variant.name} · {kindName(node.kind)}
+            {tree.variant.name} · {kindName(node.kind, tree.architecture.terms)}
           </div>
           <div style={{ fontSize: 64, fontWeight: 700, marginTop: 12, lineHeight: 1.05, display: "flex" }}>{crumbLabel(tree, node)}</div>
           {headline && (
@@ -88,7 +88,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ variant
           ) : null,
         )}
         <div style={{ position: "absolute", left: 64, bottom: 48, fontSize: 18, color: c.subtle, display: "flex" }}>
-          Independent educational project · not affiliated with NVIDIA
+          Independent educational project · not affiliated with NVIDIA or AMD
         </div>
       </div>
     ),

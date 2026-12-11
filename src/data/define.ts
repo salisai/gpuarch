@@ -14,6 +14,7 @@ import type {
   Variant,
   VariantInput,
 } from "@/data/schema";
+import { DEFAULT_TERMS } from "@/data/terms";
 
 /**
  * Zod-free constructors for data files. They apply exactly the defaults declared in
@@ -62,4 +63,4 @@ export const defineVariant = ({ nodeTotals, ...v }: VariantInput): Variant => ({
   notes: v.notes ?? [],
 });
 
-export const defineArchitecture = (a: ArchitectureInput): Architecture => ({ ...a, metrics: metrics(a.metrics) });
+export const defineArchitecture = (a: ArchitectureInput): Architecture => ({ ...a, terms: { ...DEFAULT_TERMS, ...a.terms, kindNames: { ...DEFAULT_TERMS.kindNames, ...a.terms?.kindNames } }, metrics: metrics(a.metrics) });

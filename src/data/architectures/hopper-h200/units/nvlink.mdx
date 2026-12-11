@@ -1,0 +1,6 @@
+export const summary =
+  "NVLink is NVIDIA's GPU-to-GPU link; H200 has eighteen fourth-generation links for 900 GB/s per GPU.";
+
+export const sources = ["h200-datasheet", "h200-nvl-product-brief", "hopper-in-depth"];
+
+Tensor-parallel and expert-parallel workloads exchange data between GPUs inside every layer, so their speed depends directly on NVLink bandwidth. NVLink is several times faster than PCIe (NVIDIA puts the H200 NVL bridge at 14× PCIe Gen5 x16), which is why multi-GPU inference of large models is usually limited to GPUs that share it.

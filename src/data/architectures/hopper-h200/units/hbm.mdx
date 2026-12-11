@@ -1,0 +1,6 @@
+export const summary =
+  "A stack of HBM3e DRAM dies placed next to the GPU die on the same package; H200 has 141 GB in total.";
+
+export const sources = ["h200-datasheet", "h200-nvl-product-brief"];
+
+HBM capacity decides which models fit on one GPU, and HBM bandwidth decides how fast memory-bound work runs. Generating one token of an LLM reads every weight once, so decode speed is roughly bandwidth divided by model size. H200's 4.8 TB/s is 1.4× the H100 SXM5's 3.35 TB/s with the same compute, which is why NVIDIA's H200 gains are largest on LLM inference.

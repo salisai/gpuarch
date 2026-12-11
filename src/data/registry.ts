@@ -5,22 +5,28 @@
 import { ampereArchitecture } from "@/data/architectures/ampere/architecture";
 import { ga100Die } from "@/data/architectures/ampere/die-ga100";
 import { a100Sxm4 } from "@/data/architectures/ampere/variants/a100-sxm4-80gb";
+import { cdna3Architecture } from "@/data/architectures/cdna3/architecture";
+import { mi300xDie } from "@/data/architectures/cdna3/die-mi300x";
+import { mi300x } from "@/data/architectures/cdna3/variants/mi300x";
 import { hopperArchitecture } from "@/data/architectures/hopper/architecture";
 import { gh100Die } from "@/data/architectures/hopper/die-gh100";
 import { h100Nvl } from "@/data/architectures/hopper/variants/h100-nvl";
 import { h100Pcie } from "@/data/architectures/hopper/variants/h100-pcie";
 import { h100Sxm } from "@/data/architectures/hopper/variants/h100-sxm";
+import { hopperH200Architecture } from "@/data/architectures/hopper-h200/architecture";
+import { gh100H200Die } from "@/data/architectures/hopper-h200/die-gh100-h200";
+import { h200Nvl } from "@/data/architectures/hopper-h200/variants/h200-nvl";
+import { h200Sxm } from "@/data/architectures/hopper-h200/variants/h200-sxm";
 import type { Architecture, Die, NodeTemplate, Variant } from "@/data/schema";
 
-export const architectures: readonly Architecture[] = [hopperArchitecture, ampereArchitecture];
-export const dies: readonly Die[] = [gh100Die, ga100Die];
+export const architectures: readonly Architecture[] = [hopperArchitecture, hopperH200Architecture, ampereArchitecture, cdna3Architecture];
+export const dies: readonly Die[] = [gh100Die, gh100H200Die, ga100Die, mi300xDie];
 /** Order = order in the variant switcher (which lists the variants of one architecture). */
-export const variants: readonly Variant[] = [h100Sxm, h100Pcie, h100Nvl, a100Sxm4];
+export const variants: readonly Variant[] = [h100Sxm, h100Pcie, h100Nvl, h200Sxm, h200Nvl, a100Sxm4, mi300x];
 
 /** Architectures we want next; shown as "Contribute this" cards. */
 export const plannedArchitectures = [
   { id: "blackwell", name: "Blackwell", product: "B200", vendor: "NVIDIA", year: 2024 },
-  { id: "cdna3", name: "CDNA 3", product: "MI300X", vendor: "AMD", year: 2023 },
 ] as const;
 
 export const liveVariants: readonly Variant[] = variants.filter((v) => v.status === "live");

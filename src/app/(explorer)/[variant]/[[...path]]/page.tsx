@@ -40,7 +40,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const title = titleOf(tree, node);
   return {
     title,
-    description: `${title}: ${kindName(node.kind)} in NVIDIA ${tree.variant.name}, explained with cited metrics.`,
+    description: `${title}: ${kindName(node.kind, tree.architecture.terms)} in ${tree.architecture.vendor} ${tree.variant.name}, explained with cited metrics.`,
     alternates: { canonical: explorerHref(tree.variant.id, node.path) },
     openGraph: {
       title,
@@ -58,7 +58,7 @@ export default async function ExplorerPage(props: Props) {
       data={{
         "@type": "TechArticle",
         headline: title,
-        description: `${kindName(node.kind)} in NVIDIA ${tree.variant.name}.`,
+        description: `${kindName(node.kind, tree.architecture.terms)} in ${tree.architecture.vendor} ${tree.variant.name}.`,
         url: `${siteConfig.url}${explorerHref(tree.variant.id, node.path)}`,
         about: { "@type": "Thing", name: tree.variant.name },
         isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.url },

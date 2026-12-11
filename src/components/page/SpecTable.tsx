@@ -4,7 +4,8 @@ import type { SpecSection } from "@/lib/specs";
 import { cn } from "@/lib/utils";
 
 /** Spec / comparison table: one value column per variant, provenance on every number. */
-export function SpecTable({ sections, columns }: { sections: SpecSection[]; columns: string[] }) {
+/** `vendors` holds one entry per column (default NVIDIA), for "Not published by …" text. */
+export function SpecTable({ sections, columns, vendors = [] }: { sections: SpecSection[]; columns: string[]; vendors?: string[] }) {
   return (
     <div className="space-y-10">
       {sections.map((s) => (
@@ -39,9 +40,9 @@ export function SpecTable({ sections, columns }: { sections: SpecSection[]; colu
                         {m ? (
                           <span className="inline-flex items-center justify-end gap-2">
                             <span className={cn("num font-mono text-[13px]", m.value === null ? "text-fg-subtle" : "text-fg")}>
-                              {formatMetric(m.value, m.unit)}
+                              {formatMetric(m.value, m.unit, vendors[i])}
                             </span>
-                            <ProvenanceBadge metric={m} />
+                            <ProvenanceBadge metric={m} vendor={vendors[i]} />
                           </span>
                         ) : (
                           <span className="text-fg-subtle">—</span>

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { motionTokens } from "@/config/motion";
 import type { Metric } from "@/data/schema";
-import { NOT_PUBLISHED, formatNumber, formatValue } from "@/lib/format";
+import { formatNumber, formatValue, notPublished } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 /** Parse a formatted number ("1,979") back to a float. */
@@ -13,9 +13,9 @@ const parse = (s: string) => Number(s.replace(/,/g, ""));
 
 /**
  * A metric value that counts to its new value when the variant or precision changes
- * (motionTokens.number). Null values read "Not published by NVIDIA".
+ * (motionTokens.number). Null values read "Not published by <vendor>".
  */
-export function MetricValue({ value, unit, className, unitClassName }: { value: Metric["value"]; unit: Metric["unit"]; className?: string; unitClassName?: string }) {
+export function MetricValue({ value, unit, vendor, className, unitClassName }: { value: Metric["value"]; unit: Metric["unit"]; vendor?: string; className?: string; unitClassName?: string }) {
   const reduced = useReducedMotion() ?? false;
   const [shown, setShown] = useState<number | null>(value);
   const last = useRef<number | null>(value);
@@ -31,7 +31,7 @@ export function MetricValue({ value, unit, className, unitClassName }: { value: 
     return () => controls.stop();
   }, [value, reduced]);
 
-  if (value === null) return <span className={cn("text-fg-subtle", className)}>{NOT_PUBLISHED}</span>;
+  if (value === null) return <span className={cn("text-fg-subtle", className)}>{notPublished(vendor)}</span>;
 
   // Format in the target's scale so the unit never flips mid-animation.
   const target = formatValue(value, unit);

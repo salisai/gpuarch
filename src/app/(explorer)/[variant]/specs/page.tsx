@@ -33,7 +33,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const title = `${tree.variant.name} specifications`;
   return {
     title,
-    description: `Every published ${tree.variant.name} number (peak TFLOPS per precision, memory, bandwidth, interconnect, power) with its NVIDIA source or derivation.`,
+    description: `Every published ${tree.variant.name} number (peak TFLOPS per precision, memory, bandwidth, interconnect, power) with its ${tree.architecture.vendor} source or derivation.`,
     alternates: { canonical: `/${tree.variant.id}/specs` },
   };
 }
@@ -47,7 +47,7 @@ export default async function SpecsPage(props: Props) {
       <PageHeader
         eyebrow={`${tree.architecture.name} · ${tree.die.name}`}
         title={`${v.name} specifications`}
-        lead="Per-GPU figures as NVIDIA publishes them, plus the numbers derived from them. Dense Tensor Core figures are half of NVIDIA's “with sparsity” figures. Hover a badge for its source or formula."
+        lead={`Per-GPU figures as ${tree.architecture.vendor} publishes them, plus the numbers derived from them. Where only a “with sparsity” figure is printed, the dense figure is half of it. Hover a badge for its source or formula.`}
       >
         <div className="flex flex-wrap gap-2 pt-2">
           <Button asChild variant="primary">
@@ -59,7 +59,7 @@ export default async function SpecsPage(props: Props) {
         </div>
       </PageHeader>
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
-        <SpecTable sections={specSections([tree])} columns={[v.name]} />
+        <SpecTable sections={specSections([tree])} columns={[v.name]} vendors={[tree.architecture.vendor]} />
         <aside className="min-w-0 space-y-8 text-small">
           <section className="space-y-2">
             <h2 className="text-h3">At a glance</h2>

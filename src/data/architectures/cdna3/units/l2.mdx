@@ -1,0 +1,6 @@
+export const summary =
+  "The L2 cache of one XCD: 4 MB, 16 channels, 16-way set associative, shared by its 38 Compute Units.";
+
+export const sources = ["cdna3-whitepaper", "rocm-gpu-specs"];
+
+Each XCD has its own L2, so MI300X has eight of them (32 MB in total) rather than one big L2. It is the last cache that is private to a die and the point where coherency is kept automatically; data shared between XCDs is resolved further out, in the Infinity Cache's snoop filter.

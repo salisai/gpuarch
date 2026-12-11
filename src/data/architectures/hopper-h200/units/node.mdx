@@ -1,0 +1,6 @@
+export const summary =
+  "A server node holds eight H200 GPUs and the links that connect them to each other and to the host CPUs.";
+
+export const sources = ["h200-datasheet", "dgx-h100-guide", "h200-nvl-product-brief"];
+
+Large models do not fit on one GPU, so inference and training split work across GPUs that constantly exchange activations, gradients and KV-cache. How the GPUs are wired decides how fast that exchange is. On HGX H200 boards every GPU reaches every other GPU through NVSwitch at the full 900 GB/s. In H200 NVL servers, one NVLink bridge joins two or four cards, and traffic between bridge groups crosses PCIe.

@@ -1,0 +1,6 @@
+export const summary =
+  "The MI300X package: eight compute dies (XCDs) stacked on four I/O dies, with eight HBM3 stacks around them, working as one GPU.";
+
+export const sources = ["cdna3-whitepaper", "mi300x-datasheet"];
+
+To software it is one device with 304 Compute Units and 192 GB of memory, enough for the 140 GB of weights of a 70-billion-parameter model in FP16. Physically it is a dozen chiplets: each XCD keeps its own L2 coherent, and coherency between XCDs is resolved in the Infinity Cache on the I/O dies. The GPU can also be split into up to eight partitions, one per XCD (CPX mode), each with its own die and L2.

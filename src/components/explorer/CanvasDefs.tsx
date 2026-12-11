@@ -4,6 +4,7 @@ import { memo } from "react";
 
 import type { ResolvedNode } from "@/lib/build-tree";
 import type { Rect } from "@/lib/layout";
+import { isGroup } from "@/lib/roles";
 import { disabledStyle, styleFor } from "@/lib/unit-style";
 
 interface CanvasDefsProps {
@@ -19,7 +20,7 @@ function DieThumb({ gpu, dieRects, dieSize }: Omit<CanvasDefsProps, "scale">) {
   const blocks: ResolvedNode[] = [];
   for (const c of gpu.children) {
     blocks.push(c);
-    if (c.kind === "gpc") blocks.push(...c.children);
+    if (isGroup(c.kind)) blocks.push(...c.children);
   }
   return (
     <symbol id="die-thumb" viewBox={`0 0 ${dieSize.w} ${dieSize.h}`} preserveAspectRatio="none">

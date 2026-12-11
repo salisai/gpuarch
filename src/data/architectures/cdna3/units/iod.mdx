@@ -1,0 +1,6 @@
+export const summary =
+  "An I/O die: the 6 nm base die under a pair of XCDs, holding a quarter of the Infinity Cache, the HBM3 interface to two memory stacks, and two Infinity Fabric links.";
+
+export const sources = ["cdna3-whitepaper"];
+
+The IODs are where the memory hierarchy outside the CUs lives. Their Infinity Cache slices and HBM3 interfaces are shared by all eight XCDs over AMD Infinity Fabric, so any CU can reach any memory address. The XCDs sit on top of the IOD (3D stacking); this view draws them side by side.

@@ -1,0 +1,8 @@
+export const title = "HBM3e";
+export const summary =
+  "HBM3e is the generation of High Bandwidth Memory after HBM3. On the H200 it gives 141 GB at 4.8 TB/s, nearly twice the capacity of H100 and 1.4× its bandwidth.";
+export const explore = {"path": "gpu", "unit": "hbm-0"};
+export const related = ["hbm", "hbm3", "memory-bandwidth"];
+export const sources = ["h200-datasheet", "h200-nvl-product-brief"];
+
+The H200 was the first GPU to ship with HBM3e. Its compute matches the H100 SXM5, so the extra capacity and bandwidth show up directly in memory-bound work such as LLM decoding and long-context KV-caches. The H200 NVL product brief lists a 6,016-bit memory bus at 3,201 MHz, for a peak of 4,813 GB/s.

@@ -1,0 +1,6 @@
+export const summary =
+  "An HBM3 stack: 24 GB of DRAM next to the package, connected through an I/O die.";
+
+export const sources = ["cdna3-whitepaper", "mi300x-datasheet"];
+
+Eight stacks give 192 GB, enough to serve large models on fewer GPUs, and 5.3 TB/s of bandwidth. For LLM inference, generating each token means reading every weight once, so tokens per second at low batch size is roughly memory bandwidth divided by model size.

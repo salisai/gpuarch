@@ -1,0 +1,6 @@
+export const summary =
+  "The GigaThread Engine distributes thread blocks to SMs and manages Multi-Instance GPU (MIG) partitions.";
+
+export const sources = ["hopper-in-depth", "h200-datasheet", "mig-guide-profiles"];
+
+It decides where each block of a kernel runs and places whole thread block clusters on one GPC. With MIG it splits one H200 into up to seven isolated GPU instances of 18 GB (SXM) or 16.5 GB (NVL) each, enough to serve a mid-sized model per instance.

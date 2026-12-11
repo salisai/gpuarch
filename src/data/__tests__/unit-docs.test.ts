@@ -14,6 +14,12 @@ describe("unit docs (MDX)", () => {
     const files = readdirSync(dir).filter((f) => f.endsWith(".mdx"));
     const keys = new Set(files.map((f) => f.slice(0, -4)));
     const index = readFileSync(join(dir, "index.ts"), "utf8");
+    // An architecture may reuse another's docs by spreading them (H200 reuses Hopper's).
+    for (const [, name, base] of index.matchAll(/import \{ (\w+) \} from "@\/data\/architectures\/([\w-]+)\/units";/g)) {
+      if (name && base && index.includes(`...${name}`)) {
+        for (const f of readdirSync(unitsDir(base))) if (f.endsWith(".mdx")) keys.add(f.slice(0, -4));
+      }
+    }
 
     it(`${arch.id}: every unit kind used by a live variant has a doc, plus fused-off`, () => {
       const needed = new Set<string>(["fused-off"]);

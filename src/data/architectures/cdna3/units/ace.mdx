@@ -1,0 +1,6 @@
+export const summary =
+  "Asynchronous Compute Engines send compute workgroups from hardware queues to the Compute Units.";
+
+export const sources = ["cdna3-whitepaper", "rocm-mi300-microarch"];
+
+Each XCD has four ACEs. Having several engines dispatching in parallel keeps the 38 CUs busy when many small kernels or streams run concurrently, a common pattern in inference serving where launches are short and frequent.

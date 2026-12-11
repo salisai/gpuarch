@@ -33,6 +33,7 @@ src/
       _template/       copy this to add an architecture
       hopper/          architecture.ts, die-gh100.ts, variants/, units/*.mdx, glossary/*.mdx
       ampere/          architecture.ts, die-ga100.ts, variants/, units/*.mdx, glossary/*.mdx
+      cdna3/           AMD MI300X: architecture.ts, die-mi300x.ts, variants/, units/*.mdx, glossary/*.mdx
   lib/                 pure logic: build-tree, layout, metrics, format, paths, unit-style
   styles/
     theme.css          the ONLY file with color values
@@ -43,9 +44,9 @@ scripts/               check-colors, validate-data
 ## Adding an architecture (step by step)
 
 1. **Copy the template.** `cp -r src/data/architectures/_template src/data/architectures/<family>` (e.g. `ampere`), then rename the `.ts.txt` files to `.ts`.
-2. **`architecture.ts`:** family-level facts: per-clock throughput per SM, innovations and sources. Use `defineArchitecture(...)`.
+2. **`architecture.ts`:** family-level facts: per-clock throughput per SM (or CU), innovations and sources. Use `defineArchitecture(...)`. For a non-NVIDIA vendor, set `terms` so the explorer speaks its vocabulary (see `cdna3/architecture.ts`: CU, Matrix Core, stream processors).
 3. **`die-<chip>.ts`:** the **full physical topology** of the chip (every GPC/TPC/SM slot, memory sites, controllers, cache partitions) plus the node templates it ships in. Use `defineDie(...)`. Layouts are data: `grid`, weighted `rows`, or hand-tuned `absolute` boxes.
-4. **`variants/<product>.ts`:** one file per SKU. List which units are enabled, then add NVIDIA's printed **per-GPU totals** (FLOPS per precision, memory, bandwidth, clocks, TDP, interconnect). Use `defineVariant(...)`. Tensor Core precisions use `peak.<p>.sparse` from the datasheet; dense values are derived automatically.
+4. **`variants/<product>.ts`:** one file per SKU. List which units are enabled, then add the vendor's printed **per-GPU totals** (FLOPS per precision, memory, bandwidth, clocks, TDP, interconnect). Use `defineVariant(...)`. Tensor Core precisions use `peak.<p>.sparse` from the datasheet; dense values are derived automatically.
 5. **Unit text.** Add `units/<kind>.mdx` (exports `summary`, `sources`; the body is "Why it matters") for any unit kind that isn't covered yet, and register it in `units/index.ts`. Optionally add glossary terms in `glossary/`.
 6. **Register.** Add the architecture, die and variants to `src/data/registry.ts`, with `status: "draft"` until it is reviewed.
 7. **Validate.** Run `pnpm validate:data && pnpm test`. The tests check, among other things:
@@ -56,14 +57,15 @@ scripts/               check-colors, validate-data
 **No component changes are needed.** If you find yourself writing `if (variant === "…")` in a component, move that difference into data instead.
 
 **The one exception: a new unit kind** (e.g. a new kind of on-die accelerator). That touches code:
-1. Add the kind to `UnitKind` in `src/data/schema.ts`.
+1. Add the kind to `UnitKind` in `src/data/schema.ts` and give it a name in `KIND_NAMES` (`src/lib/describe.ts`).
 2. Map it to fill/stroke tokens in `src/lib/unit-style.ts` (only `var(--…)` strings).
-3. If no existing token fits, add one to `src/styles/theme.css` (derived from `--hue-accent` / `--hue-data` with `color-mix`).
+3. If it is a compute block or a container of compute blocks (like an SM/CU or a GPC/XCD), add it to `src/lib/roles.ts` so per-unit numbers divide correctly.
+4. If no existing token fits, add one to `src/styles/theme.css` (derived from `--hue-accent` / `--hue-data` with `color-mix`).
 
 ## Data rules
 
 - **Cite everything.** Every `datasheet`, `whitepaper` or `measured` number references a source in `src/data/sources.ts` (add a locator such as "Table 3" when you can).
-- **Never invent a number.** If NVIDIA (or the vendor) hasn't published it, store `value: null` with `provenance: "unpublished"`. The UI shows "Not published by NVIDIA".
+- **Never invent a number.** If NVIDIA (or the vendor) hasn't published it, store `value: null` with `provenance: "unpublished"`. The UI shows "Not published by <vendor>" (e.g. "Not published by NVIDIA").
 - **Use the right provenance:**
 
   | Provenance | Use for |

@@ -15,7 +15,8 @@ import { getSource } from "@/data/sources";
 import type { ResolvedNode, ResolvedTree } from "@/lib/build-tree";
 import { unitMetrics } from "@/lib/metrics";
 import { NODE_PATH } from "@/lib/paths";
-import { getPrecision, type Sparsity } from "@/lib/precision";
+import { getPrecision, precisionLabel as labelOf, type Sparsity } from "@/lib/precision";
+import { isInactiveKind } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 
 export interface UnitDocView {
@@ -90,7 +91,9 @@ function PanelContentImpl({
         cited.set(ref.id, e);
       }
 
-  const precisionLabel = m.precision ? m.precision.label : getPrecision(precision)?.label;
+  const vendor = tree.architecture.vendor;
+  const shown = m.precision ?? getPrecision(precision);
+  const precisionLabel = shown ? labelOf(shown, tree.architecture.terms) : precision;
 
   return (
     <AnimatePresence mode="wait" initial={false}>
@@ -105,10 +108,10 @@ function PanelContentImpl({
       >
         <header className="space-y-2">
           <p className="label-mono text-fg-subtle">
-            {kindName(node.kind)}
+            {kindName(node.kind, tree.architecture.terms)}
             {!node.enabled && (
               <span className="ml-2 text-fg-muted">
-                · {node.kind === "hbm" || node.kind === "memory-controller" ? "Inactive" : "Fused off"}
+                · {isInactiveKind(node.kind) ? "Inactive" : "Fused off"}
               </span>
             )}
           </p>
@@ -146,9 +149,10 @@ function PanelContentImpl({
                   <MetricValue
                     value={m.headline.value}
                     unit={m.headline.unit}
+                    vendor={vendor}
                     className="text-metric text-fg"
                   />
-                  <ProvenanceBadge metric={m.headline} />
+                  <ProvenanceBadge metric={m.headline} vendor={vendor} />
                 </div>
               </div>
             )}
@@ -180,7 +184,7 @@ function PanelContentImpl({
           </ul>
         )}
 
-        {m.groups.length > 0 && <MetricsGrid groups={m.groups} />}
+        {m.groups.length > 0 && <MetricsGrid groups={m.groups} vendor={vendor} />}
 
         {doc && (
           <Section title="Why it matters">
@@ -198,7 +202,7 @@ function PanelContentImpl({
                     <button
                       type="button"
                       onClick={() => (zoom ? zoomTo(c.target ?? c.path) : select(unitIdOf(c)))}
-                      aria-label={describeUnit(c)}
+                      aria-label={describeUnit(c, tree.architecture.terms)}
                       className={cn(
                         "group flex w-full cursor-pointer items-center justify-between gap-3 py-2 text-left text-small transition-colors hover:text-fg",
                         c.enabled ? "text-fg-muted" : "text-fg-subtle",

@@ -1,0 +1,6 @@
+export const summary =
+  "The Local Data Share: 64 KB of software-managed scratchpad memory per CU, shared by the threads of a workgroup.";
+
+export const sources = ["cdna3-whitepaper", "hip-hardware", "rocm-gpu-specs"];
+
+LDS is AMD's equivalent of CUDA shared memory. GEMM and attention kernels stage tiles of their inputs here so that every wavefront in a workgroup can reuse them without going back to L2 or HBM. Its size caps how large those tiles can be, and how many workgroups fit on a CU.

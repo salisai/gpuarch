@@ -1,6 +1,7 @@
 import type { Architecture, Die, DieNode, Layout, Metric, NodeLink, NodeTemplate, UnitKind, Variant } from "@/data/schema";
 import { resolveVariant } from "@/data/registry";
 import { NODE_PATH, joinPath, parentPath } from "@/lib/paths";
+import { isBlock, isGroup } from "@/lib/roles";
 
 export interface ResolvedNode {
   id: string;
@@ -22,7 +23,7 @@ export interface ResolvedNode {
   children: ResolvedNode[];
   parent: string | null;
   depth: number;
-  /** SMs inside this subtree. */
+  /** Compute blocks (SMs, CUs) inside this subtree. */
   sms: { enabled: number; total: number };
   /** For GPU slots in the node view: the path a click navigates to. */
   target?: string;
@@ -41,7 +42,7 @@ export interface ResolvedTree {
   totalSms: number;
 }
 
-/** "gpu/gpc-0/tpc-1/sm-0" → "gpc-0/tpc-1/sm-0" (the form used in variant.enabled.sms). */
+/** "gpu/gpc-0/tpc-1/sm-0" → "gpc-0/tpc-1/sm-0" (the form used in variant.enabled.sms, which lists compute blocks: SMs or CUs). */
 export function dieRelative(path: string): string {
   return path.startsWith("gpu/") ? path.slice(4) : path;
 }
@@ -55,18 +56,18 @@ interface Ctx {
 
 function resolve(node: DieNode, path: string, depth: number, parentEnabled: boolean, ctx: Ctx): ResolvedNode {
   let enabled = parentEnabled;
-  if (node.kind === "sm") enabled = parentEnabled && ctx.smSet.has(dieRelative(path));
+  if (isBlock(node.kind)) enabled = parentEnabled && ctx.smSet.has(dieRelative(path));
   if (node.kind === "hbm") enabled = ctx.hbm.has(node.id);
   if (node.kind === "memory-controller") enabled = ctx.mc.has(node.id);
 
   const children = (node.children ?? []).map((c) => resolve(c, joinPath(path, c.id), depth + 1, enabled, ctx));
 
   let sms = { enabled: 0, total: 0 };
-  if (node.kind === "sm") sms = { enabled: enabled ? 1 : 0, total: 1 };
+  if (isBlock(node.kind)) sms = { enabled: enabled ? 1 : 0, total: 1 };
   else for (const c of children) sms = { enabled: sms.enabled + c.sms.enabled, total: sms.total + c.sms.total };
 
-  // Containers above the SM are enabled when any SM inside them is.
-  if ((node.kind === "tpc" || node.kind === "gpc") && sms.total > 0) enabled = sms.enabled > 0;
+  // Containers of compute blocks are enabled when any block inside them is.
+  if (isGroup(node.kind) && sms.total > 0) enabled = sms.enabled > 0;
 
   const resolved: ResolvedNode = {
     id: node.id,

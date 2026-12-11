@@ -64,6 +64,18 @@ export const unitStyles: Record<UnitKind, UnitStyle> = {
   nvlink: leaf("link", "interconnect", DATA),
   link: leaf("link", "interconnect", DATA),
   nvswitch: leaf("switch", "interconnect", DATA),
+  // AMD CDNA 3: same tokens, by role.
+  iod: container,
+  xcd: container,
+  cu: container,
+  simd: leaf("fp32", "compute", ACCENT),
+  "matrix-core": leaf("tensor", "compute", ACCENT),
+  lds: leaf("cache", "memory", DATA),
+  l1: leaf("cache", "memory", DATA),
+  "infinity-cache": leaf("cache", "memory", DATA),
+  "infinity-fabric": leaf("link", "interconnect", DATA),
+  ace: control,
+  "scalar-unit": control,
 };
 
 export const disabledStyle = {

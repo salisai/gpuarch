@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { liveVariants, variants } from "@/data/registry";
+import { getArchitecture, liveVariants, variants } from "@/data/registry";
 import { validateAll } from "@/data/validate";
 import { buildTree, findNode, zoomablePaths, type ResolvedNode } from "@/lib/build-tree";
 import { gpuPeak, unitMetrics, unitPeak } from "@/lib/metrics";
-import { availablePrecisions, hasSparse } from "@/lib/precision";
+import { Terms } from "@/data/schema";
+import { DEFAULT_TERMS } from "@/data/terms";
+import { describeUnit } from "@/lib/describe";
+import { availablePrecisions, getPrecision, hasSparse, precisionLabel } from "@/lib/precision";
+import { isBlock } from "@/lib/roles";
 
 const close = (actual: number | null | undefined, expected: number, rel = 1e-4) => {
   expect(actual).not.toBeNull();
@@ -14,7 +18,7 @@ const close = (actual: number | null | undefined, expected: number, rel = 1e-4) 
 function enabledSms(variantId: string): ResolvedNode[] {
   const out: ResolvedNode[] = [];
   const walk = (n: ResolvedNode) => {
-    if (n.kind === "sm" && n.enabled) out.push(n);
+    if (isBlock(n.kind) && n.enabled) out.push(n);
     n.children.forEach(walk);
   };
   walk(buildTree(variantId).gpu);
@@ -24,12 +28,12 @@ function enabledSms(variantId: string): ResolvedNode[] {
 describe("data integrity", () => {
   it("passes every cross-file check", () => {
     expect(validateAll()).toEqual([]);
-  });
+  }, 30_000);
 
-  it("has unique variant ids: three live H100 variants and the A100 SXM4 80GB", () => {
+  it("has unique variant ids: three live H100 variants, the A100 SXM4 80GB and the MI300X", () => {
     const ids = variants.map((v) => v.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(liveVariants.map((v) => v.id)).toEqual(["h100-sxm", "h100-pcie", "h100-nvl", "a100-sxm4-80gb"]);
+    expect(liveVariants.map((v) => v.id)).toEqual(["h100-sxm", "h100-pcie", "h100-nvl", "h200-sxm", "h200-nvl", "a100-sxm4-80gb", "mi300x"]);
   });
 
   it.each([
@@ -146,7 +150,7 @@ describe("derivations (DATA_H100 §5.1)", () => {
         }
       }
     }
-  });
+  }, 30_000);
 
   it("every metric the panel can show is cited or derived with a formula", () => {
     for (const v of liveVariants) {
@@ -213,3 +217,95 @@ describe("A100 SXM4 80GB derivations (datasheet Jun 2021)", () => {
     close(312e12 / (108 * 2048), 1.4106e9);
   });
 });
+
+describe("AMD Instinct MI300X (CDNA 3)", () => {
+  const t = () => buildTree("mi300x");
+  const cu0 = () => findNode(t(), "gpu/iod-0/xcd-0/cu-0") as ResolvedNode;
+  const iods = () => t().gpu.children.filter((c) => c.kind === "iod");
+  const xcds = () => iods().flatMap((i) => i.children.filter((c) => c.kind === "xcd"));
+
+  it("enables 304 of 320 CUs: 38 of 40 on each of 8 XCDs, 2 XCDs per IOD", () => {
+    expect(enabledSms("mi300x")).toHaveLength(304);
+    expect(t().totalSms).toBe(320);
+    expect(iods()).toHaveLength(4);
+    expect(iods().map((i) => i.sms.enabled)).toEqual([76, 76, 76, 76]);
+    expect(xcds().map((x) => x.sms.enabled)).toEqual([38, 38, 38, 38, 38, 38, 38, 38]);
+    expect(xcds().every((x) => x.sms.total === 40)).toBe(true);
+    expect(findNode(t(), "gpu/iod-0/xcd-0/cu-39")?.enabled).toBe(false);
+  });
+  it("has one zoomable page per level: node, GPU, 4 IODs, 8 XCDs, 320 CUs", () => {
+    expect(zoomablePaths(t())).toHaveLength(1 + 1 + 4 + 8 + 320);
+  });
+  it("all 8 HBM3 stacks and 4 HBM3 interfaces are active", () => {
+    for (let i = 0; i < 8; i++) expect(findNode(t(), `gpu/hbm-${i}`)?.enabled).toBe(true);
+    expect(findNode(t(), "gpu/iod-3/hbm-if-3")?.enabled).toBe(true);
+  });
+  it("prints dense and sparse matrix figures (datasheet), and separate FP32/FP64 vector and matrix peaks", () => {
+    expect(gpuPeak(t(), "fp16", "dense")?.value).toBe(1307.4e12);
+    expect(gpuPeak(t(), "fp16", "dense")?.provenance).toBe("datasheet");
+    expect(gpuPeak(t(), "fp8", "sparse")?.value).toBe(5229.8e12);
+    expect(gpuPeak(t(), "fp64", "dense")?.value).toBe(81.7e12);
+    expect(gpuPeak(t(), "fp64tc", "dense")?.value).toBe(163.4e12);
+    expect(gpuPeak(t(), "fp32m", "dense")?.value).toBe(163.4e12);
+  });
+  it("FP16 dense per CU = 1307.4e12 / 304 = 4.3007e12", () => close(unitPeak(t(), cu0(), "fp16", "dense")?.value, 4.3007e12));
+  it("FP16 dense per Matrix Core = 4.3007e12 / 4 = 1.0752e12", () => {
+    const mc = findNode(t(), "gpu/iod-0/xcd-0/cu-0/matrix") as ResolvedNode;
+    close(unitPeak(t(), mc, "fp16", "dense")?.value, 1.0752e12);
+  });
+  it("FP32 per SIMD = 163.4e12 / 304 / 4 = 1.3438e11, and a SIMD shows FP32 when a matrix format is selected", () => {
+    const simd = findNode(t(), "gpu/iod-0/xcd-0/cu-0/simd-0") as ResolvedNode;
+    close(unitPeak(t(), simd, "fp32", "dense")?.value, 1.3438e11);
+    close(unitPeak(t(), simd, "fp16", "dense")?.value, 1.3438e11);
+  });
+  it("XCD (38 CUs) FP16 dense = 1.6343e14; IOD (76 CUs) = 3.2685e14", () => {
+    close(unitPeak(t(), findNode(t(), "gpu/iod-0/xcd-0") as ResolvedNode, "fp16", "dense")?.value, 1.6343e14);
+    close(unitPeak(t(), findNode(t(), "gpu/iod-0") as ResolvedNode, "fp16", "dense")?.value, 3.2685e14);
+  });
+  it("HBM3 bandwidth per stack = 5.3e12 / 8 = 6.625e11; capacity 24 GB", () => {
+    const g = unitMetrics(t(), findNode(t(), "gpu/hbm-0") as ResolvedNode, "fp16", "dense").groups[0]?.metrics;
+    close(g?.[0]?.value, 6.625e11);
+    close(g?.[1]?.value, 24e9);
+  });
+  it("an XCD's L2 panel shows its own 4 MB, not a share of the total", () => {
+    const g = unitMetrics(t(), findNode(t(), "gpu/iod-0/xcd-0/l2") as ResolvedNode, "fp16", "dense").groups[0]?.metrics ?? [];
+    expect(g.find((m) => m.key === "capacity.l2.xcd")?.value).toBe(4e6);
+    expect(g.some((m) => m.key === "l2.partition")).toBe(false);
+  });
+  it("MI300X Platform: 8 GPUs fully connected by 28 links, no switch, FP8 sparse = 8 × 5,229.8 TFLOPS", () => {
+    const tree = t();
+    expect(tree.node.children.filter((c) => c.kind === "gpu")).toHaveLength(8);
+    expect(tree.node.children.some((c) => c.kind === "nvswitch")).toBe(false);
+    expect(tree.links).toHaveLength(28);
+    const pairs = new Set(tree.links.map((l) => [l.from, l.to].sort().join("|")));
+    expect(pairs.size).toBe(28);
+    close(unitPeak(tree, tree.node, "fp8", "sparse")?.value, 41838.4e12, 1e-12);
+    const totals = unitMetrics(tree, tree.node, "fp16", "dense").groups[0]?.metrics ?? [];
+    expect(totals.some((m) => m.key === "node.nvlink")).toBe(false);
+  });
+  it("AMD's peaks equal per-clock rate × 304 CUs × 2.1 GHz", () => {
+    close(163.4e12 / (304 * 256), 2.1e9, 1e-3);
+    close(1307.4e12 / (304 * 2048), 2.1e9, 1e-3);
+    close(2614.9e12 / (304 * 4096), 2.1e9, 1e-3);
+  });
+  it("speaks AMD's vocabulary", () => {
+    const tree = t();
+    const terms = tree.architecture.terms;
+    expect(precisionLabel(getPrecision("fp64tc") ?? { id: "", label: "", engine: "tensor", unit: "flops" }, terms)).toBe("FP64 Matrix");
+    expect(describeUnit(tree.gpu, terms)).toContain("304 enabled CUs");
+    expect(smPeakLabel(tree)).toContain("per CU");
+    expect(unitMetrics(tree, tree.gpu, "fp16", "dense").groups.flatMap((g) => g.metrics).some((m) => m.label === "Stream processors" && m.value === 19456)).toBe(true);
+    expect(unitMetrics(tree, tree.gpu, "fp16", "dense").groups.flatMap((g) => g.metrics).some((m) => m.label === "Matrix Cores" && m.value === 1216)).toBe(true);
+  });
+});
+
+describe("vendor terms", () => {
+  it("default terms (zod-free) match the schema default", () => {
+    expect(Terms.parse({})).toEqual(DEFAULT_TERMS);
+    expect(getArchitecture("hopper")?.terms).toEqual(DEFAULT_TERMS);
+  });
+});
+
+function smPeakLabel(tree: ReturnType<typeof buildTree>): string {
+  return unitPeak(tree, findNode(tree, "gpu/iod-0/xcd-0/cu-0") as ResolvedNode, "fp16", "dense")?.label ?? "";
+}

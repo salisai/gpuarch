@@ -1,0 +1,6 @@
+export const summary =
+  "A SIMD unit: 16 single-precision lanes that run a 64-thread wavefront's vector instructions. Each CU has four.";
+
+export const sources = ["hip-hardware", "mi300x-datasheet"];
+
+Vector instructions (FP32, FP64, integer) execute here. The four SIMDs together give a CU 64 stream processors, and 304 CUs give MI300X its 19,456. Non-matrix code such as element-wise operations and normalization runs on these lanes, not on the Matrix Cores.

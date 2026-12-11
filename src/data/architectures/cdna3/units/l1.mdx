@@ -1,0 +1,6 @@
+export const summary =
+  "A first-level data cache in the Compute Unit: 32 KB for vector loads with 128-byte lines, or the 16 KB scalar cache shared by two CUs.";
+
+export const sources = ["cdna3-whitepaper", "rocm-gpu-specs", "hip-hardware"];
+
+CDNA 3 doubled the vector L1 to 32 KB and its lines to 128 bytes to keep up with the CU's higher throughput. It is not coherent across CUs without explicit synchronization, so kernels that share data between workgroups rely on L2 or atomics.

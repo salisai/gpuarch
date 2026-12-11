@@ -1,0 +1,6 @@
+export const summary =
+  "The vector memory path turns each thread's address into memory requests, coalesces them, and moves data between registers, LDS, the L1 cache and beyond.";
+
+export const sources = ["hip-hardware"];
+
+How threads in a wavefront access memory decides how many requests this unit issues: neighbouring threads reading neighbouring addresses coalesce into a few wide requests, while scattered accesses multiply the traffic. AMD does not publish how many load/store units a CU has.

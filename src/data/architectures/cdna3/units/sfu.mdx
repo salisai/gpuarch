@@ -1,0 +1,6 @@
+export const summary =
+  "Transcendental units compute functions such as exp, log, sin, cos, reciprocal and square root.";
+
+export const sources = ["hip-hardware"];
+
+Softmax, GELU and other activation functions lean on exp and log. AMD says CDNA 3 tuned these for deep learning, with exp and log pipelined to finish in a few cycles per lane, but it does not publish the unit count or rate.

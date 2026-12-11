@@ -5,7 +5,7 @@ import { PageBody, PageHeader } from "@/components/page/PageHeader";
 
 export const metadata: Metadata = {
   title: "GPU architectures",
-  description: "Every GPU architecture in GPU Atlas. NVIDIA Hopper (H100) and Ampere (A100) are live; B200 and MI300X are open for contributors.",
+  description: "Every GPU architecture in GPU Atlas. NVIDIA Hopper (H100), Ampere (A100) and AMD CDNA 3 (MI300X) are live; B200 is open for contributors.",
   alternates: { canonical: "/architectures" },
 };
 

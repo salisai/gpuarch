@@ -1,0 +1,8 @@
+export const title = "Infinity Cache";
+export const summary =
+  "AMD's last-level, memory-side cache. On MI300X it is 256 MB, spread over the four I/O dies in front of the HBM3 stacks, with 17.2 TB/s peak bandwidth.";
+export const explore = {"path": "gpu/iod-0", "unit": "ic-0"};
+export const related = ["l2-cache", "hbm3", "memory-bandwidth"];
+export const sources = ["cdna3-whitepaper", "mi300x-datasheet"];
+
+It catches repeated reads before they reach DRAM. Because it only caches memory contents and never holds dirty lines from the L2s, it does not take part in coherency.

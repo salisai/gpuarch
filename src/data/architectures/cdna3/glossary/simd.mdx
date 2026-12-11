@@ -1,0 +1,8 @@
+export const title = "SIMD unit";
+export const summary =
+  "A vector unit in an AMD Compute Unit with 16 single-precision lanes; each CU has four, which together give it 64 stream processors.";
+export const explore = {"path": "gpu/iod-0/xcd-0/cu-0", "unit": "simd-0"};
+export const related = ["compute-unit", "wavefront", "cuda-core"];
+export const sources = ["hip-hardware", "mi300x-datasheet"];
+
+FP32, FP64 and integer vector instructions run here. A 64-thread wavefront passes through a 16-lane SIMD in four cycles, so a new instruction can issue to each SIMD every cycle when enough wavefronts are ready.

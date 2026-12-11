@@ -257,6 +257,7 @@ export function Explorer({ variantId, routePath, renderPanel, bottomInset = 0 }:
   }, [focusPath, tree, router, href]);
 
   const zoomTo = useCallback((path: string) => navigate(path), [navigate]);
+  const ariaLabelFor = useCallback((n: ResolvedNode) => describeUnit(n, tree.architecture.terms), [tree]);
   const zoomOut = useMemo(() => {
     const p = parentPath(focusPath);
     if (p === null) return null;
@@ -486,13 +487,13 @@ export function Explorer({ variantId, routePath, renderPanel, bottomInset = 0 }:
           camera={camera}
           initialView={initialView}
           reducedMotion={reducedMotion}
-          ariaLabelFor={describeUnit}
+          ariaLabelFor={ariaLabelFor}
           onActivate={stableActivate}
           onBackgroundClick={() => unit && router.replace(href(focusPath), { scroll: false })}
         />
         {/* Keyboard handling for the canvas lives on a wrapper so arrow keys reach it. */}
         <div className="sr-only" aria-live="polite">
-          {describeUnit(tree.index.get(focusPath) ?? tree.node)}
+          {describeUnit(tree.index.get(focusPath) ?? tree.node, tree.architecture.terms)}
         </div>
         <ScreenReaderTree tree={tree} focusPath={focusPath} href={href} />
 
@@ -502,6 +503,7 @@ export function Explorer({ variantId, routePath, renderPanel, bottomInset = 0 }:
             <VariantSwitcher variantId={variantId} architecture={tree.architecture.id} onChange={onVariant} />
             <PrecisionSelect
               variant={tree.variant}
+              terms={tree.architecture.terms}
               value={precision}
               onChange={(p) => {
                 setPrecision(p);
@@ -510,6 +512,7 @@ export function Explorer({ variantId, routePath, renderPanel, bottomInset = 0 }:
             />
             <SparsityToggle
               value={sparsity}
+              vendor={tree.architecture.vendor}
               available={sparseAvailable}
               onChange={(sp) => {
                 setSparsity(sp);

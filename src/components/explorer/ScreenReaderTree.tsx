@@ -25,7 +25,7 @@ export function ScreenReaderTree({ tree, focusPath, href }: ScreenReaderTreeProp
         {focus.children.map((c) => (
           <li key={c.path}>
             <Link href={c.zoomable && c.enabled ? href(c.target ?? c.path) : href(focus.path, c.path.startsWith("@") ? c.path.slice(1) : c.id)} scroll={false}>
-              {describeUnit(c)}
+              {describeUnit(c, tree.architecture.terms)}
             </Link>
           </li>
         ))}

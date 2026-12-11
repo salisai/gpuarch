@@ -115,6 +115,86 @@ export const sources = {
     publisher: "NVIDIA",
     url: "https://docs.nvidia.com/dgx/dgxa100-user-guide/introduction-to-dgxa100.html",
   },
+  "h200-product-page": {
+    id: "h200-product-page",
+    title: "NVIDIA H200 Tensor Core GPU: product specifications (SXM, NVL)",
+    publisher: "NVIDIA",
+    url: "https://www.nvidia.com/en-us/data-center/h200/",
+  },
+  "h200-datasheet": {
+    id: "h200-datasheet",
+    title: "NVIDIA H200 Tensor Core GPU Datasheet (H200 SXM and H200 NVL; Nov 2024)",
+    publisher: "NVIDIA",
+    url: "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf",
+    note: "Linked as \"View Datasheet\" from the H200 product page. NVIDIA marks the specifications preliminary.",
+  },
+  "h200-nvl-product-brief": {
+    id: "h200-nvl-product-brief",
+    title: "NVIDIA H200 NVL GPU Product Brief (PB-12128-001_v01, April 2025)",
+    publisher: "NVIDIA",
+    url: "https://dam-cdn.nvd.orangelogic.com/AssetLink/7n7vya4684sdccfyy6kv37ek5lw702h7.pdf",
+    note: "Linked as \"View H200 NVL Product Brief\" from the H200 product page.",
+  },
+  "gtc24-cuda-optimization": {
+    id: "gtc24-cuda-optimization",
+    title: "Introduction to CUDA Performance Optimization (NVIDIA DevTech, GTC, March 2024)",
+    publisher: "NVIDIA",
+    url: "https://developer-blogs.nvidia.com/wp-content/uploads/2024/08/CUDA-Programming-and-Optimization.pdf",
+  },
+  "hgx-ai-factory-components": {
+    id: "hgx-ai-factory-components",
+    title: "NVIDIA HGX AI Factory reference architecture (H100, H200, B200): Components",
+    publisher: "NVIDIA",
+    url: "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components",
+  },
+  "mig-guide-profiles": {
+    id: "mig-guide-profiles",
+    title: "NVIDIA Multi-Instance GPU User Guide: Supported MIG Profiles",
+    publisher: "NVIDIA",
+    url: "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/supported-mig-profiles.html",
+  },
+  "cdna3-whitepaper": {
+    id: "cdna3-whitepaper",
+    title: "AMD CDNA 3 Architecture white paper (Introducing AMD CDNA 3 Architecture)",
+    publisher: "AMD",
+    url: "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf",
+  },
+  "mi300x-datasheet": {
+    id: "mi300x-datasheet",
+    title: "AMD Instinct MI300X Accelerator data sheet",
+    publisher: "AMD",
+    url: "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf",
+  },
+  "mi300x-platform-datasheet": {
+    id: "mi300x-platform-datasheet",
+    title: "AMD Instinct MI300X Platform data sheet (8 × OAM on UBB 2.0)",
+    publisher: "AMD",
+    url: "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-platform-data-sheet.pdf",
+  },
+  "rocm-gpu-specs": {
+    id: "rocm-gpu-specs",
+    title: "ROCm documentation: AMD GPU hardware specifications (AMD Instinct GPUs table)",
+    publisher: "AMD",
+    url: "https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html",
+  },
+  "rocm-mi300-microarch": {
+    id: "rocm-mi300-microarch",
+    title: "ROCm documentation: AMD Instinct MI300 series microarchitecture",
+    publisher: "AMD",
+    url: "https://rocm.docs.amd.com/en/docs-6.2.0/conceptual/gpu-arch/mi300.html",
+  },
+  "hip-hardware": {
+    id: "hip-hardware",
+    title: "HIP documentation: Hardware implementation (AMD CDNA compute unit)",
+    publisher: "AMD",
+    url: "https://rocm.docs.amd.com/projects/HIP/en/latest/understand/hardware_implementation.html",
+  },
+  "cdna3-isa": {
+    id: "cdna3-isa",
+    title: "AMD Instinct MI300 / CDNA 3 Instruction Set Architecture reference guide",
+    publisher: "AMD",
+    url: "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-mi300-cdna3-instruction-set-architecture.pdf",
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;

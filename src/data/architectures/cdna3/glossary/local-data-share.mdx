@@ -1,0 +1,8 @@
+export const title = "Local Data Share (LDS)";
+export const summary =
+  "64 KB of fast, software-managed memory per AMD Compute Unit, shared by the threads of a workgroup: AMD's equivalent of CUDA shared memory.";
+export const explore = {"path": "gpu/iod-0/xcd-0/cu-0", "unit": "lds"};
+export const related = ["shared-memory", "compute-unit"];
+export const sources = ["cdna3-whitepaper", "rocm-gpu-specs"];
+
+Kernels stage reusable tiles in the LDS so that every wavefront of a workgroup can read them without going back to cache or HBM.

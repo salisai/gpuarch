@@ -13,6 +13,7 @@ import { buildTree } from "@/lib/build-tree";
 import { dieLocalRects } from "@/lib/layout";
 import { formatMetric } from "@/lib/format";
 import { gpuPeak } from "@/lib/metrics";
+import { isGroup } from "@/lib/roles";
 
 export const metadata: Metadata = {
   title: { absolute: `${siteConfig.name}: zoom from a GPU server down to a single Tensor Core` },
@@ -38,7 +39,7 @@ export default function HomePage() {
     if (r) blocks.push({ key: c.path, kind: c.kind, enabled: c.enabled, level: 0, order: order++, ...r });
   }
   // TPCs enter together with their GPC, so the whole die is in place within ~2 s.
-  for (const gpc of tree.gpu.children.filter((c) => c.kind === "gpc")) {
+  for (const gpc of tree.gpu.children.filter((c) => isGroup(c.kind))) {
     const parentOrder = blocks.find((b) => b.key === gpc.path)?.order ?? 0;
     for (const tpc of gpc.children) {
       const r = rects.get(tpc.path);
@@ -65,7 +66,7 @@ export default function HomePage() {
             <p className="label-mono text-accent-text">Interactive GPU architecture explainer</p>
             <h1 className="text-display text-balance">Zoom from a rack of 8 GPUs down to a single Tensor Core.</h1>
             <p className="max-w-xl text-body text-fg-muted">
-              Click through the hardware hierarchy of NVIDIA&apos;s H100 and A100 with a smooth zoom. Every unit is labeled with real numbers (peak FLOPS
+              Click through the hardware hierarchy of NVIDIA&apos;s H100 and A100 and AMD&apos;s MI300X with a smooth zoom. Every unit is labeled with real numbers (peak FLOPS
               per precision, bandwidth, capacity and counts), each tagged with where it came from.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -75,7 +76,7 @@ export default function HomePage() {
                 </Link>
               </Button>
               <Button asChild variant="secondary" size="lg">
-                <Link href="/compare">Compare H100 and A100</Link>
+                <Link href="/compare">Compare H100, A100 and MI300X</Link>
               </Button>
             </div>
             <dl className="grid max-w-md grid-cols-3 gap-px border border-border bg-border text-small">

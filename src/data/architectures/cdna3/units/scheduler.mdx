@@ -1,0 +1,6 @@
+export const summary =
+  "The sequencer holds up to 40 wavefronts in four pools and issues instructions from them to the CU's execution units.";
+
+export const sources = ["hip-hardware"];
+
+Each cycle the CU can issue up to five instructions to different units (vector, vector memory, scalar, LDS, branch). Switching between resident wavefronts costs nothing, so with enough of them in flight the CU hides memory latency by running others while some wait.

@@ -3,12 +3,15 @@
 import { ChevronDown } from "lucide-react";
 
 import { Segmented } from "@/components/ui/segmented";
-import type { Variant } from "@/data/schema";
-import { availablePrecisions } from "@/lib/precision";
+import type { Terms, Variant } from "@/data/schema";
+import { availablePrecisions, precisionLabel } from "@/lib/precision";
 
 /** FP64 · FP64 TC · FP32 · TF32 · BF16 · FP16 · FP8 · INT8: segmented on wide screens, a select below xl. */
-export function PrecisionSelect({ variant, value, onChange }: { variant: Variant; value: string; onChange: (p: string) => void }) {
-  const options = availablePrecisions(variant).map((p) => ({ value: p.id, label: p.label, title: `${p.label} (${p.engine === "tensor" ? "Tensor Core" : "CUDA cores"})` }));
+export function PrecisionSelect({ variant, terms, value, onChange }: { variant: Variant; terms: Terms; value: string; onChange: (p: string) => void }) {
+  const options = availablePrecisions(variant).map((p) => {
+    const label = precisionLabel(p, terms);
+    return { value: p.id, label, title: `${label} (${p.engine === "tensor" ? terms.matrixUnits : terms.vectorEngine})` };
+  });
   return (
     <>
       <Segmented label="Precision" value={value} onChange={onChange} options={options} className="hidden 2xl:inline-flex" />

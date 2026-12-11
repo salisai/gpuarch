@@ -1,0 +1,8 @@
+export const title = "Compute Unit (CU)";
+export const summary =
+  "AMD's basic GPU building block: the unit a workgroup runs on, with four SIMD vector units, four Matrix Cores, registers, a Local Data Share and an L1 cache.";
+export const explore = {"path": "gpu/iod-0/xcd-0/cu-0", "unit": null};
+export const related = ["sm", "wavefront", "matrix-core", "local-data-share"];
+export const sources = ["cdna3-whitepaper", "hip-hardware"];
+
+The CU plays the role of NVIDIA's Streaming Multiprocessor. MI300X has 304 of them, 38 on each of its eight XCDs. Peak throughput is the per-CU rate times the number of CUs times the clock.

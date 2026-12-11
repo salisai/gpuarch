@@ -9,6 +9,9 @@ export interface FormattedValue {
 
 export const NOT_PUBLISHED = "Not published by NVIDIA";
 
+/** "Not published by NVIDIA" / "Not published by AMD". */
+export const notPublished = (vendor = "NVIDIA"): string => `Not published by ${vendor}`;
+
 const nf = (digits: number) =>
   new Intl.NumberFormat("en-US", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
 
@@ -65,8 +68,8 @@ export function formatValue(value: number, unit: MetricUnit): FormattedValue {
 }
 
 /** One string: "989.5 TFLOPS", "5,120-bit", "Not published by NVIDIA". */
-export function formatMetric(value: number | null, unit: MetricUnit): string {
-  if (value === null) return NOT_PUBLISHED;
+export function formatMetric(value: number | null, unit: MetricUnit, vendor?: string): string {
+  if (value === null) return notPublished(vendor);
   const f = formatValue(value, unit);
   if (!f.unit) return f.value;
   if (f.unit.startsWith("-")) return `${f.value}${f.unit}`;

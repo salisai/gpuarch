@@ -1,0 +1,8 @@
+export const title = "Wavefront";
+export const summary =
+  "A group of 64 threads that an AMD CDNA GPU schedules and executes together, the counterpart of a 32-thread warp on NVIDIA GPUs.";
+export const explore = {"path": "gpu/iod-0/xcd-0/cu-0", "unit": "scheduler"};
+export const related = ["warp", "compute-unit", "simd"];
+export const sources = ["cdna3-isa", "hip-hardware", "rocm-gpu-specs"];
+
+All 64 threads run the same instruction in lockstep on a 16-lane SIMD over four cycles. A CDNA 3 CU keeps up to 40 wavefronts resident and switches between them for free to hide memory latency.

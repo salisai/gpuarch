@@ -1,0 +1,8 @@
+export const title = "XCD (accelerator complex die)";
+export const summary =
+  "A compute chiplet in AMD's MI300 series: 40 Compute Units (38 active on MI300X), schedulers and a 4 MB L2 cache on one 5 nm die.";
+export const explore = {"path": "gpu/iod-0/xcd-0", "unit": null};
+export const related = ["compute-unit", "infinity-cache", "gpc"];
+export const sources = ["cdna3-whitepaper", "rocm-mi300-microarch"];
+
+MI300X stacks eight XCDs on four I/O dies. Each XCD can also run as its own GPU partition, which is how one MI300X can serve up to eight isolated jobs.

@@ -1,0 +1,6 @@
+export const summary =
+  "The vector register file: 512 KB per CU, split across the four SIMDs, holding each thread's private values and the Matrix Cores' accumulators.";
+
+export const sources = ["rocm-gpu-specs", "hip-hardware", "cdna3-isa"];
+
+Registers are the fastest storage on the GPU and the most contested. On CDNA 3 a wavefront can use architectural VGPRs plus accumulation VGPRs reserved for matrix instructions; the more a kernel uses, the fewer wavefronts fit on a CU, which reduces the latency the CU can hide.

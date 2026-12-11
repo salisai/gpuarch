@@ -1,0 +1,6 @@
+export const summary =
+  "An accelerator complex die: a 5 nm chiplet with 40 Compute Units (38 active), a hardware scheduler, four Asynchronous Compute Engines and a 4 MB L2 cache.";
+
+export const sources = ["cdna3-whitepaper", "rocm-mi300-microarch"];
+
+The XCD is MI300X's building block, roughly what a GPC is on NVIDIA parts, but on its own piece of silicon with its own L2. Workgroups dispatched by its ACEs run only on its 38 CUs, and its L2 coalesces their memory traffic before it leaves the die. In CPX mode each XCD becomes a separate GPU partition with 24 GB of memory, which isolates jobs from one another.

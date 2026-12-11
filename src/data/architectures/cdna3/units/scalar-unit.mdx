@@ -1,0 +1,6 @@
+export const summary =
+  "The scalar unit runs instructions that are the same for every thread in a wavefront: control flow, address arithmetic and constants, using 12.5 KB of scalar registers.";
+
+export const sources = ["hip-hardware", "rocm-gpu-specs", "cdna3-isa"];
+
+Work that is uniform across the 64 threads of a wavefront is done once in the scalar unit instead of 64 times in the vector units. Compilers move loop counters, pointers and kernel arguments there, which saves vector registers and vector ALU slots for the real math.

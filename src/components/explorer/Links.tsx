@@ -33,6 +33,25 @@ function edgePoints(a: Rect, b: Rect, index: number, count: number): [Point, Poi
   ];
 }
 
+/**
+ * Mesh links (every unit to every other): follow the centre-to-centre line, clipped to each
+ * rect's border, so a fully connected fabric reads as clean chords.
+ */
+function chordPoints(a: Rect, b: Rect): [Point, Point] {
+  const ac = { x: a.x + a.w / 2, y: a.y + a.h / 2 };
+  const bc = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+  const dx = bc.x - ac.x;
+  const dy = bc.y - ac.y;
+  // Fraction of the way from a centre to where the line leaves a rect of half-size (hw, hh).
+  const exit = (hw: number, hh: number) => Math.min(dx === 0 ? Infinity : hw / Math.abs(dx), dy === 0 ? Infinity : hh / Math.abs(dy));
+  const ta = exit(a.w / 2, a.h / 2);
+  const tb = exit(b.w / 2, b.h / 2);
+  return [
+    { x: ac.x + dx * ta, y: ac.y + dy * ta },
+    { x: bc.x - dx * tb, y: bc.y - dy * tb },
+  ];
+}
+
 interface LinksProps {
   links: readonly NodeLink[];
   rects: Map<string, Rect>;
@@ -56,8 +75,9 @@ function LinksImpl({ links, rects, pathOf, scale, dimmed }: LinksProps) {
         if (!a || !b) return null;
         const i = seen.get(l.from) ?? 0;
         seen.set(l.from, i + 1);
-        const [p, q] = edgePoints(a, b, i, fanOut.get(l.from) ?? 1);
-        const nv = l.kind === "nvlink";
+        const [p, q] = l.kind === "fabric" ? chordPoints(a, b) : edgePoints(a, b, i, fanOut.get(l.from) ?? 1);
+        // NVLink and Infinity Fabric are solid; PCIe is dashed.
+        const nv = l.kind !== "pcie";
         const fontSize = 12 / scale;
         return (
           <g key={`${l.from}-${l.to}`}>

@@ -8,8 +8,8 @@ import { buildTree } from "@/lib/build-tree";
 import { specSections } from "@/lib/specs";
 
 export const metadata: Metadata = {
-  title: "Compare H100 SXM5, PCIe, NVL and A100 SXM4 80GB",
-  description: "Side-by-side comparison of the H100 SXM5, H100 PCIe, H100 NVL and A100 SXM4 80GB: peak TFLOPS per precision, enabled SMs, memory, bandwidth, NVLink and power, each with its source.",
+  title: "Compare H100, A100 and MI300X",
+  description: "Side-by-side comparison of the H100 SXM5, H100 PCIe, H100 NVL, A100 SXM4 80GB and AMD Instinct MI300X: peak TFLOPS per precision, compute units, memory, bandwidth, interconnect and power, each with its source.",
   alternates: { canonical: "/compare" },
 };
 
@@ -19,8 +19,8 @@ export default function ComparePage() {
     <PageBody wide>
       <PageHeader
         eyebrow="Compare"
-        title="H100 vs A100"
-        lead="The three H100 products use the same GH100 die with different units enabled, memory, clocks and power limits; the A100 SXM4 80GB is the previous generation on the GA100 die. Every number links back to NVIDIA's documents or to a formula."
+        title="H100 vs A100 vs MI300X"
+        lead="The three H100 products use the same GH100 die with different units enabled, memory, clocks and power limits; the A100 SXM4 80GB is the previous generation on the GA100 die; the AMD Instinct MI300X is a chiplet GPU from another vendor. Each vendor counts its compute blocks differently (SMs vs CUs), so compare the GPU totals, not the counts. Every number links back to the vendor's documents or to a formula."
       >
         <p className="text-small text-fg-muted">
           Explore each one:{" "}
@@ -35,7 +35,7 @@ export default function ComparePage() {
         </p>
       </PageHeader>
       <div className="mt-10">
-        <SpecTable sections={specSections(trees)} columns={trees.map((t) => t.variant.name)} />
+        <SpecTable sections={specSections(trees)} columns={trees.map((t) => t.variant.name)} vendors={trees.map((t) => t.architecture.vendor)} />
       </div>
     </PageBody>
   );

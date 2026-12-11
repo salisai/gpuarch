@@ -13,13 +13,14 @@ const LABEL: Record<Metric["provenance"], string> = {
   unpublished: "Not published",
 };
 
-const EXPLAIN: Record<Metric["provenance"], string> = {
-  datasheet: "Printed in an NVIDIA datasheet or product page.",
-  whitepaper: "Stated in NVIDIA's architecture whitepaper or technical documentation.",
-  derived: "Computed from published numbers.",
-  measured: "Measured by independent microbenchmarks.",
-  unpublished: "NVIDIA has not published this value.",
-};
+const explain = (p: Metric["provenance"], vendor: string): string =>
+  ({
+    datasheet: `Printed in an ${vendor} datasheet or product page.`,
+    whitepaper: `Stated in ${vendor}'s architecture whitepaper or technical documentation.`,
+    derived: "Computed from published numbers.",
+    measured: "Measured by independent microbenchmarks.",
+    unpublished: `${vendor} has not published this value.`,
+  })[p];
 
 const STYLE: Record<Metric["provenance"], string> = {
   datasheet: "text-[var(--badge-datasheet-fg)] bg-[var(--badge-datasheet-bg)]",
@@ -30,7 +31,7 @@ const STYLE: Record<Metric["provenance"], string> = {
 };
 
 /** `Datasheet` · `Whitepaper` · `Derived` · `Measured` · `Not published`, with formula / sources on hover. */
-export function ProvenanceBadge({ metric, className }: { metric: Pick<Metric, "provenance" | "formula" | "sources">; className?: string }) {
+export function ProvenanceBadge({ metric, vendor = "NVIDIA", className }: { metric: Pick<Metric, "provenance" | "formula" | "sources">; vendor?: string; className?: string }) {
   const sources = metric.sources.map((s) => ({ ...s, source: getSource(s.id) })).filter((s) => s.source);
   return (
     <Tooltip>
@@ -47,7 +48,7 @@ export function ProvenanceBadge({ metric, className }: { metric: Pick<Metric, "p
         </button>
       </TooltipTrigger>
       <TooltipContent side="left" className="max-w-72 space-y-1 text-left">
-        <p>{EXPLAIN[metric.provenance]}</p>
+        <p>{explain(metric.provenance, vendor)}</p>
         {metric.formula && <p className="font-mono text-[11px]">{metric.formula}</p>}
         {sources.map((s) => (
           <p key={`${s.id}-${s.locator ?? ""}`} className="opacity-80">

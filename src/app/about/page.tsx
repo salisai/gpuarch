@@ -18,11 +18,11 @@ function H2({ children }: { children: ReactNode }) {
 }
 
 const PROVENANCE = [
-  ["datasheet", "Printed in an NVIDIA datasheet or product page. Example: H100 SXM5 memory bandwidth, 3.35 TB/s."],
-  ["whitepaper", "Stated in NVIDIA's architecture documentation (whitepaper, technical blog, CUDA programming guide). Example: 128 FP32 cores per SM."],
+  ["datasheet", "Printed in the vendor's datasheet or product page. Example: H100 SXM5 memory bandwidth, 3.35 TB/s."],
+  ["whitepaper", "Stated in the vendor's architecture documentation (whitepaper, technical blog, CUDA or ROCm documentation). Example: 128 FP32 cores per SM."],
   ["derived", "Computed from published numbers. Hover the badge to see the formula. Example: FP16 per SM = 989.5 TFLOPS ÷ 132 SMs."],
-  ["measured", "Measured by independent microbenchmarks. Used only where NVIDIA publishes nothing, and labeled as such."],
-  ["unpublished", "NVIDIA has not published this value. We show “Not published by NVIDIA” rather than guess."],
+  ["measured", "Measured by independent microbenchmarks. Used only where the vendor publishes nothing, and labeled as such."],
+  ["unpublished", "The vendor has not published this value. We show “Not published by NVIDIA” (or AMD) rather than guess."],
 ] as const;
 
 export default function AboutPage() {
@@ -54,11 +54,12 @@ export default function AboutPage() {
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong className="text-fg">The datasheet total per GPU is the source of truth.</strong> Per-unit compute is the GPU total times the share of
-            enabled SMs in that unit, so per-unit numbers always add up exactly to NVIDIA&apos;s figure. Automated tests check this for every precision and
+            enabled SMs (or, on AMD, CUs) in that unit, so per-unit numbers always add up exactly to the vendor&apos;s figure. Automated tests check this for every precision and
             product.
           </li>
           <li>SM = GPU total ÷ enabled SMs. TPC and GPC = SM value × enabled SMs inside. SMSP and Tensor Core = SM ÷ 4.</li>
           <li>FP32 core = SM FP32 ÷ 128; FP64 core = SM FP64 ÷ 64.</li>
+          <li>MI300X: CU = GPU total ÷ 304 enabled CUs. XCD and I/O die = CU value × enabled CUs inside. SIMD and Matrix Core = CU ÷ 4.</li>
           <li>
             NVIDIA quotes most Tensor Core peaks “with sparsity”. Dense = sparse ÷ 2, stored as derived. Dense is the default view because it is what
             ordinary models get.
@@ -71,16 +72,16 @@ export default function AboutPage() {
         <p>
           For H100, dividing NVIDIA&apos;s FP32 peak by (SMs × FLOP per clock) gives an implied clock close to the maximum boost clock, but the same
           calculation for Tensor Core peaks gives a lower clock. In other words, the published H100 Tensor Core figures are not simply “per-clock rate ×
-          boost clock”. (A100 is simpler: NVIDIA states that every A100 peak is based on the 1,410 MHz boost clock, and the arithmetic agrees.) That is
+          boost clock”. (A100 is simpler: NVIDIA states that every A100 peak is based on the 1,410 MHz boost clock, and the arithmetic agrees. So is MI300X: every AMD peak equals per-CU rate × 304 CUs × the 2,100 MHz peak engine clock.) That is
           why GPU Atlas never recomputes GPU totals from per-clock rates and only ever divides the published totals. We show the implied FP32 clock as a
           derived metric; per-SM Tensor Core rates appear only where NVIDIA states them in text (A100) and are marked unpublished otherwise (H100).
         </p>
 
         <H2>Fused-off units are illustrative</H2>
         <p>
-          The full GH100 die has 144 SMs; products enable 132 or 114. The full GA100 die has 128 SMs in 8 GPCs; A100 enables 108 SMs in 7 GPCs. Which
-          SMs are disabled varies from chip to chip and is not published. The explorer uses a fixed, deterministic layout (whole TPCs, highest indices
-          first) and says so wherever fused-off units appear.
+          The full GH100 die has 144 SMs; products enable 132 or 114. The full GA100 die has 128 SMs in 8 GPCs; A100 enables 108 SMs in 7 GPCs. Each
+          MI300X XCD has 40 CUs, of which 38 are active. Which units are disabled varies from chip to chip and is not published. The explorer uses a fixed, deterministic layout (whole TPCs
+          on NVIDIA, the last two CUs of each XCD on AMD; highest indices first) and says so wherever fused-off units appear.
         </p>
 
         <H2>Sources</H2>

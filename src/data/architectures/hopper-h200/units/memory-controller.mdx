@@ -1,0 +1,6 @@
+export const summary =
+  "Memory controllers schedule reads and writes to the HBM stacks; the Hopper die has twelve 512-bit controllers, two per stack site.";
+
+export const sources = ["hopper-whitepaper", "h200-nvl-product-brief"];
+
+Global memory addresses are interleaved across all controllers so that ordinary access patterns use the full bandwidth. H200 NVL's product brief lists a 6,016-bit memory bus, more than five 1,024-bit stacks can provide, so all six stack sites are in use.

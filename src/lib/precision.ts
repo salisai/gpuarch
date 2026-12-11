@@ -1,4 +1,4 @@
-import type { MetricUnit, Variant } from "@/data/schema";
+import type { MetricUnit, Terms, Variant } from "@/data/schema";
 
 export type Sparsity = "dense" | "sparse";
 
@@ -20,6 +20,7 @@ export const PRECISIONS: readonly PrecisionInfo[] = [
   { id: "fp64", label: "FP64", engine: "cuda", unit: "flops", coreKey: "count.fp64" },
   { id: "fp64tc", label: "FP64 TC", engine: "tensor", unit: "flops" },
   { id: "fp32", label: "FP32", engine: "cuda", unit: "flops", coreKey: "count.fp32" },
+  { id: "fp32m", label: "FP32 TC", engine: "tensor", unit: "flops" },
   { id: "tf32", label: "TF32", engine: "tensor", unit: "flops" },
   { id: "bf16", label: "BF16", engine: "tensor", unit: "flops" },
   { id: "fp16", label: "FP16", engine: "tensor", unit: "flops" },
@@ -32,6 +33,14 @@ export const DEFAULT_SPARSITY: Sparsity = "dense";
 
 export function getPrecision(id: string): PrecisionInfo | undefined {
   return PRECISIONS.find((p) => p.id === id);
+}
+
+/**
+ * Display label in the vendor's words: matrix variants of a vector precision carry the
+ * architecture's suffix ("FP64 TC" on NVIDIA, "FP64 Matrix" on AMD).
+ */
+export function precisionLabel(p: PrecisionInfo, terms?: Pick<Terms, "matrixShort">): string {
+  return terms ? p.label.replace(/ TC$/, ` ${terms.matrixShort}`) : p.label;
 }
 
 export function availablePrecisions(variant: Variant): PrecisionInfo[] {

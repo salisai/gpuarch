@@ -1,0 +1,8 @@
+export const title = "Matrix Core";
+export const summary =
+  "The unit in an AMD Compute Unit that executes matrix multiply-accumulate (MFMA) instructions, AMD's counterpart to NVIDIA's Tensor Core.";
+export const explore = {"path": "gpu/iod-0/xcd-0/cu-0", "unit": "matrix"};
+export const related = ["tensor-core", "fp8", "structured-sparsity"];
+export const sources = ["cdna3-whitepaper", "cdna3-isa"];
+
+On CDNA 3 the Matrix Cores support FP64, FP32, TF32, BF16, FP16, FP8 and INT8, plus 2:4 structured sparsity. Each CU has four; MI300X has 1,216.

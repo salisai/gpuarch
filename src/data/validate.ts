@@ -8,6 +8,7 @@ import { getSource } from "@/data/sources";
 import { buildTree, dieRelative, type ResolvedNode } from "@/lib/build-tree";
 import { gpuPeak, unitPeak } from "@/lib/metrics";
 import { availablePrecisions, hasSparse, type Sparsity } from "@/lib/precision";
+import { isBlock } from "@/lib/roles";
 
 function walkDie(n: DieNode, path: string, visit: (n: DieNode, path: string) => void) {
   visit(n, path);
@@ -90,7 +91,7 @@ export function validateAll(): string[] {
     const smPaths = new Set<string>();
     const ids = new Map<string, Set<string>>();
     walkDie(die.root, "gpu", (n, path) => {
-      if (n.kind === "sm") smPaths.add(dieRelative(path));
+      if (isBlock(n.kind)) smPaths.add(dieRelative(path));
       if (!ids.has(n.kind)) ids.set(n.kind, new Set());
       ids.get(n.kind)?.add(n.id);
     });
@@ -110,7 +111,7 @@ export function validateAll(): string[] {
     const tree = buildTree(v.id);
     const sms: ResolvedNode[] = [];
     const collect = (n: ResolvedNode) => {
-      if (n.kind === "sm" && n.enabled) sms.push(n);
+      if (isBlock(n.kind) && n.enabled) sms.push(n);
       n.children.forEach(collect);
     };
     collect(tree.gpu);

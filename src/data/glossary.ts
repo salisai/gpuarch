@@ -3,12 +3,16 @@
  * Register a new architecture's `glossary/index.ts` here.
  */
 import { ampereGlossary } from "@/data/architectures/ampere/glossary";
+import { cdna3Glossary } from "@/data/architectures/cdna3/glossary";
 import { hopperGlossary } from "@/data/architectures/hopper/glossary";
+import { hopperH200Glossary } from "@/data/architectures/hopper-h200/glossary";
 import type { GlossaryModule } from "@/data/glossary-types";
 
 const glossaryByArchitecture: Record<string, Record<string, GlossaryModule>> = {
   hopper: hopperGlossary,
+  "hopper-h200": hopperH200Glossary,
   ampere: ampereGlossary,
+  cdna3: cdna3Glossary,
 };
 
 export interface GlossaryEntry extends GlossaryModule {

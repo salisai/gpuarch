@@ -1,0 +1,6 @@
+export const summary =
+  "AMD Infinity Fabric links connect this GPU directly to each of its seven peers: one x16 link each, 128 GB/s bidirectional.";
+
+export const sources = ["cdna3-whitepaper", "mi300x-datasheet", "mi300x-platform-datasheet"];
+
+This is MI300X's scale-up network, the role NVLink plays on NVIDIA GPUs. Tensor- and expert-parallel layers exchange activations over it every step. Because each peer gets its own link, bandwidth between a single pair of GPUs is one link's 128 GB/s, while all-to-all traffic can use all seven at once.

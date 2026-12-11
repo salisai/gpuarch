@@ -1,0 +1,8 @@
+export const title = "Infinity Fabric";
+export const summary =
+  "AMD's interconnect, used both inside the MI300X package between chiplets and between GPUs, where each x16 link carries 128 GB/s.";
+export const explore = {"path": "", "unit": null};
+export const related = ["nvlink", "pcie-gen5", "xcd"];
+export const sources = ["cdna3-whitepaper", "mi300x-platform-datasheet"];
+
+On the MI300X Platform the eight GPUs are fully connected: each uses seven Infinity Fabric links, one to each peer, instead of going through a switch as NVLink does on NVIDIA HGX boards.

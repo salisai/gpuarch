@@ -91,7 +91,7 @@ export default async function ArchitecturePage(props: Props) {
           <h2 id="variants" className="text-h2">
             Products compared
           </h2>
-          <SpecTable sections={specSections(trees).slice(0, 3)} columns={trees.map((t) => t.variant.shortName)} />
+          <SpecTable sections={specSections(trees).slice(0, 3)} columns={trees.map((t) => t.variant.shortName)} vendors={trees.map((t) => t.architecture.vendor)} />
           <Link href="/compare" className="inline-block text-small text-data-text hover:underline">
             Full comparison →
           </Link>

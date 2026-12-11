@@ -1,5 +1,7 @@
 import type { ResolvedNode, ResolvedTree } from "@/lib/build-tree";
+import type { Terms } from "@/data/schema";
 import { NODE_PATH } from "@/lib/paths";
+import { isInactiveKind } from "@/lib/roles";
 
 /** Human label for a crumb or a heading ("GPU" rather than the die name at that level). */
 export function crumbLabel(tree: ResolvedTree, node: ResolvedNode): string {
@@ -37,16 +39,28 @@ const KIND_NAMES: Record<ResolvedNode["kind"], string> = {
   link: "Link",
   gigathread: "GigaThread Engine",
   media: "Media engines",
+  iod: "I/O die",
+  xcd: "Accelerator complex die",
+  cu: "Compute Unit",
+  simd: "SIMD unit",
+  "matrix-core": "Matrix Core",
+  lds: "Local data share",
+  l1: "L1 cache",
+  "infinity-cache": "Infinity Cache",
+  "infinity-fabric": "Infinity Fabric",
+  ace: "Asynchronous compute engine",
+  "scalar-unit": "Scalar unit",
 };
 
-export function kindName(kind: ResolvedNode["kind"]): string {
-  return KIND_NAMES[kind];
+/** Kind badge text, in the architecture's own words when it overrides one. */
+export function kindName(kind: ResolvedNode["kind"], terms?: Pick<Terms, "kindNames">): string {
+  return terms?.kindNames[kind] ?? KIND_NAMES[kind];
 }
 
 /** Accessible name for a unit button, e.g. "GPC 3, 9 TPCs, 16 enabled SMs". */
-export function describeUnit(node: ResolvedNode): string {
+export function describeUnit(node: ResolvedNode, terms?: Pick<Terms, "blocks">): string {
   const parts = [node.label];
-  if (!node.enabled) parts.push(node.kind === "hbm" || node.kind === "memory-controller" ? "inactive" : "fused off");
+  if (!node.enabled) parts.push(isInactiveKind(node.kind) ? "inactive" : "fused off");
   switch (node.kind) {
     case "gpc":
       parts.push(`${node.children.length} TPCs`, `${node.sms.enabled} enabled SMs`);
@@ -55,10 +69,19 @@ export function describeUnit(node: ResolvedNode): string {
       parts.push(`${node.sms.enabled} of ${node.sms.total} SMs enabled`);
       break;
     case "gpu":
-      parts.push(`${node.sms.enabled} enabled SMs`);
+      parts.push(`${node.sms.enabled} enabled ${terms?.blocks ?? "SMs"}`);
       break;
     case "sm":
       parts.push("4 sub-partitions");
+      break;
+    case "iod":
+      parts.push(`${node.children.filter((c) => c.kind === "xcd").length} XCDs`, `${node.sms.enabled} enabled CUs`);
+      break;
+    case "xcd":
+      parts.push(`${node.sms.enabled} of ${node.sms.total} CUs enabled`);
+      break;
+    case "cu":
+      parts.push("4 SIMD units, 4 Matrix Cores");
       break;
     default:
       if (node.repeat) parts.push(`${node.repeat} units`);
