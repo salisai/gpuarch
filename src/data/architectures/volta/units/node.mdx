@@ -1,0 +1,6 @@
+export const summary =
+  "DGX-1 with Tesla V100 joins eight V100 SXM2 GPUs directly with NVLink in a hybrid cube mesh, with no switch in between.";
+
+export const sources = ["dgx1-v100-whitepaper"];
+
+Without NVSwitch, bandwidth depends on the pair: doubly linked neighbours get 100 GB/s, singly linked ones 50 GB/s, and three of each GPU's seven peers have no direct link at all, so traffic to them hops through another GPU. NVIDIA ships NCCL tuned to this topology, and the mesh can be read as three interwoven rings of single links, which suits ring-based collectives. The switched HGX boards that followed (A100, H100) removed this asymmetry.

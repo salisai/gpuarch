@@ -1,0 +1,6 @@
+export const summary =
+  "INT32 cores execute integer arithmetic on a datapath separate from FP32, new in Volta.";
+
+export const sources = ["volta-whitepaper"];
+
+Separate INT32 cores let address arithmetic and loop counters run at the same time as floating-point math, instead of taking FP32 issue slots as on Pascal.

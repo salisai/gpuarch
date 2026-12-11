@@ -1,0 +1,6 @@
+export const summary =
+  "Each processing block has a 64 KB register file of 16,384 32-bit registers; the SM has 256 KB.";
+
+export const sources = ["volta-whitepaper"];
+
+Registers are the fastest storage on the GPU. The more each thread uses (up to 255), the fewer warps fit on the SM, and the less latency the scheduler can hide.

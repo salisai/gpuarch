@@ -1,0 +1,6 @@
+export const summary =
+  "Each SM has one 128 KB block that serves as L1 data cache and shared memory, with up to 96 KB as shared memory.";
+
+export const sources = ["volta-whitepaper"];
+
+Shared memory is where tiled kernels stage data for the Tensor Cores. Whatever a kernel does not claim as shared memory works as L1 cache, which made plain loads much faster than on Pascal.

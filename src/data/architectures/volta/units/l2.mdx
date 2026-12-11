@@ -1,0 +1,6 @@
+export const summary =
+  "The 6 MB L2 cache sits between the SMs and the memory controllers and is shared by the whole GPU.";
+
+export const sources = ["volta-whitepaper"];
+
+Every access to HBM2 passes through the L2. It absorbs reuse that does not fit in each SM's L1, such as weights shared by many thread blocks.

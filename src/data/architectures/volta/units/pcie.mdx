@@ -1,0 +1,6 @@
+export const summary =
+  "The PCI Express 3.0 host interface connects the GPU to the CPU and system memory.";
+
+export const sources = ["volta-whitepaper", "dgx1-v100-whitepaper"];
+
+In a DGX-1, each CPU reaches its four GPUs over PCIe Gen3 through PCIe switches, which also carry InfiniBand traffic with GPUDirect RDMA. GPU-to-GPU traffic stays on NVLink.

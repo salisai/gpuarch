@@ -1,0 +1,6 @@
+export const summary =
+  "Instruction caches keep recently fetched instructions close to the schedulers: an L1 per SM and a new L0 per processing block.";
+
+export const sources = ["volta-whitepaper"];
+
+Volta replaced the instruction buffers of earlier GPUs with an L0 instruction cache in each processing block, for higher efficiency. NVIDIA does not publish the cache sizes.

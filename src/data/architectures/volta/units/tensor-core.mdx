@@ -1,0 +1,6 @@
+export const summary =
+  "A first-generation Tensor Core multiplies two 4×4 FP16 matrices and adds the result to a 4×4 FP16 or FP32 matrix every clock: 64 FMAs.";
+
+export const sources = ["volta-whitepaper"];
+
+This is where V100's 125 TFLOPS come from, eight times the SM's FP32 rate. Mixed-precision training (FP16 math with FP32 accumulation and master weights) became standard practice to use them. Volta Tensor Cores support FP16 only; TF32, BF16 and INT8 arrived with later generations.

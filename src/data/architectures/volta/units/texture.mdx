@@ -1,0 +1,6 @@
+export const summary =
+  "Texture units sample and filter data through the L1 cache; each SM has four.";
+
+export const sources = ["volta-whitepaper"];
+
+Compute kernels rarely use texture filtering, but texture loads share the unified L1, so they benefit from the same cache.

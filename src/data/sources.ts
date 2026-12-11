@@ -153,6 +153,24 @@ export const sources = {
     publisher: "NVIDIA",
     url: "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/supported-mig-profiles.html",
   },
+  "volta-whitepaper": {
+    id: "volta-whitepaper",
+    title: "NVIDIA Tesla V100 GPU Architecture whitepaper (WP-08608-001_v1.1)",
+    publisher: "NVIDIA",
+    url: "https://images.nvidia.com/content/volta-architecture/pdf/volta-architecture-whitepaper.pdf",
+  },
+  "v100-datasheet": {
+    id: "v100-datasheet",
+    title: "NVIDIA V100 Tensor Core GPU datasheet (Jan 2020)",
+    publisher: "NVIDIA",
+    url: "https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf",
+  },
+  "dgx1-v100-whitepaper": {
+    id: "dgx1-v100-whitepaper",
+    title: "NVIDIA DGX-1 With Tesla V100 System Architecture whitepaper (WP-08437-002_v01)",
+    publisher: "NVIDIA",
+    url: "https://images.nvidia.com/content/pdf/dgx1-v100-system-architecture-whitepaper.pdf",
+  },
   "rubin-gpu-blog": {
     id: "rubin-gpu-blog",
     title: "Inside NVIDIA Rubin GPU Architecture: Powering the Era of Agentic AI (NVIDIA Technical Blog, Jul 2026)",

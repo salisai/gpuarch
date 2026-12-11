@@ -1,0 +1,6 @@
+export const summary =
+  "The Volta Streaming Multiprocessor runs warps of 32 threads on four processing blocks, each with its own scheduler, register file, CUDA cores and two Tensor Cores.";
+
+export const sources = ["volta-whitepaper"];
+
+Volta's SM has separate FP32 and INT32 cores, a 128 KB combined L1/shared memory, and eight Tensor Cores that deliver 1,024 FP16 FLOP per clock, eight times its FP32 rate. Getting near peak on V100 means keeping data flowing from shared memory into those Tensor Cores.

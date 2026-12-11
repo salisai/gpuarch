@@ -1,0 +1,8 @@
+export const title = "Hybrid cube mesh";
+export const summary =
+  "The hybrid cube mesh is the NVLink topology of DGX-1: eight GPUs on the corners of a cube, wired directly without switches.";
+export const explore = {"path": "", "unit": null};
+export const related = ["nvlink", "nvswitch"];
+export const sources = ["dgx1-v100-whitepaper"];
+
+All twelve cube edges carry NVLink, some doubled, and two faces add their diagonals, so GPUs 0–3 and 4–7 are each fully connected. It can also be read as three interwoven rings, which suits ring all-reduce. Peers that are not neighbours have no direct link.

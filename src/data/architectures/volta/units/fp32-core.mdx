@@ -1,0 +1,6 @@
+export const summary =
+  "FP32 cores execute single-precision floating-point arithmetic, one fused multiply-add per clock each; a V100 SM has 64.";
+
+export const sources = ["volta-whitepaper"];
+
+Everything that is not a matrix multiply, such as activations, normalization and softmax, runs here at 15.7 TFLOPS per V100, an eighth of the Tensor Core rate.

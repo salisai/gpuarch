@@ -7,6 +7,7 @@ import { cdna3Glossary } from "@/data/architectures/cdna3/glossary";
 import { hopperGlossary } from "@/data/architectures/hopper/glossary";
 import { hopperH200Glossary } from "@/data/architectures/hopper-h200/glossary";
 import { rubinGlossary } from "@/data/architectures/rubin/glossary";
+import { voltaGlossary } from "@/data/architectures/volta/glossary";
 import type { GlossaryModule } from "@/data/glossary-types";
 
 const glossaryByArchitecture: Record<string, Record<string, GlossaryModule>> = {
@@ -15,6 +16,7 @@ const glossaryByArchitecture: Record<string, Record<string, GlossaryModule>> = {
   ampere: ampereGlossary,
   cdna3: cdna3Glossary,
   rubin: rubinGlossary,
+  volta: voltaGlossary,
 };
 
 export interface GlossaryEntry extends GlossaryModule {

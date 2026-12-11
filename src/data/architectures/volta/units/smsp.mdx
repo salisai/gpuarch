@@ -1,0 +1,6 @@
+export const summary =
+  "A processing block is one quarter of the SM: one warp scheduler and dispatch unit, a 64 KB register file, 16 FP32, 16 INT32 and 8 FP64 cores and two Tensor Cores.";
+
+export const sources = ["volta-whitepaper"];
+
+Each warp lives in one processing block, and each block issues one warp-instruction per clock. With up to 16 resident warps per block, the scheduler hides memory latency by switching to a warp that is ready.

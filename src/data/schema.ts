@@ -150,6 +150,8 @@ export const NodeLink = z.object({
   /** Relative stroke weight (1 = default). */
   weight: z.number().positive().default(1),
   label: z.string().optional(),
+  /** "chord" draws the centre-to-centre line (meshes); default attaches to facing edges. */
+  route: z.enum(["edge", "chord"]).optional(),
 });
 export type NodeLink = z.infer<typeof NodeLink>;
 

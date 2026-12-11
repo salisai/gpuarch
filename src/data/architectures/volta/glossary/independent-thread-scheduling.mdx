@@ -1,0 +1,8 @@
+export const title = "Independent thread scheduling";
+export const summary =
+  "Independent thread scheduling, new in Volta, gives every thread its own program counter and call stack, so threads of one warp can diverge and reconverge at sub-warp granularity.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "scheduler"};
+export const related = ["warp", "warp-scheduler"];
+export const sources = ["volta-whitepaper"];
+
+Execution is still SIMT: each clock, a warp runs one instruction for its active threads. But a thread waiting on another in the same warp can now make progress, which makes lock-based algorithms safe on the GPU.

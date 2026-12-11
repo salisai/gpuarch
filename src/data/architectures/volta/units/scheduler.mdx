@@ -1,0 +1,6 @@
+export const summary =
+  "The warp scheduler picks a ready warp each clock and issues its next instruction for 32 threads.";
+
+export const sources = ["volta-whitepaper"];
+
+Volta's independent thread scheduling lets the scheduler interleave diverged paths of one warp, while still running converged threads together for full SIMT efficiency.

@@ -1,0 +1,8 @@
+export const title = "Mixed precision";
+export const summary =
+  "Mixed-precision training computes in FP16 on Tensor Cores while accumulating in FP32 and keeping an FP32 master copy of the weights.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "tensor-core"};
+export const related = ["tensor-core", "bf16", "fp8"];
+export const sources = ["volta-whitepaper"];
+
+Volta's Tensor Cores take FP16 inputs and accumulate in FP32, which is what made FP16 training accurate enough to use. The pattern carried over to BF16, FP8 and FP4 on later GPUs.

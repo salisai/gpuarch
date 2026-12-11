@@ -1,0 +1,8 @@
+export const title = "HBM2";
+export const summary =
+  "HBM2 is the second generation of High Bandwidth Memory: DRAM dies stacked on the GPU package. V100 uses four stacks for 16 GB at 900 GB/s.";
+export const explore = {"path": "gpu", "unit": "hbm-0"};
+export const related = ["hbm", "hbm2e", "memory-bandwidth"];
+export const sources = ["volta-whitepaper"];
+
+Stacking memory next to the GPU gives a very wide interface (4,096 bits on V100) at modest clock rates, so bandwidth is high and power per bit is low compared with GDDR5.

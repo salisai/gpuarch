@@ -75,7 +75,7 @@ function LinksImpl({ links, rects, pathOf, scale, dimmed }: LinksProps) {
         if (!a || !b) return null;
         const i = seen.get(l.from) ?? 0;
         seen.set(l.from, i + 1);
-        const [p, q] = l.kind === "fabric" ? chordPoints(a, b) : edgePoints(a, b, i, fanOut.get(l.from) ?? 1);
+        const [p, q] = l.kind === "fabric" || l.route === "chord" ? chordPoints(a, b) : edgePoints(a, b, i, fanOut.get(l.from) ?? 1);
         // NVLink and Infinity Fabric are solid; PCIe is dashed.
         const nv = l.kind !== "pcie";
         const fontSize = 12 / scale;
