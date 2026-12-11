@@ -1,0 +1,6 @@
+export const summary =
+  "Each SM has two FP64 cores, so FP64 runs at 1/64 of the FP32 rate.";
+
+export const sources = ["rtx-blackwell-whitepaper"];
+
+NVIDIA includes them so programs with FP64 code run correctly, not for speed: the RTX 5090 does about 1.6 TFLOPS FP64. Double-precision HPC belongs on data-center GPUs.

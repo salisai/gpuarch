@@ -153,6 +153,13 @@ export const sources = {
     publisher: "NVIDIA",
     url: "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/supported-mig-profiles.html",
   },
+  "rtx-blackwell-whitepaper": {
+    id: "rtx-blackwell-whitepaper",
+    title: "NVIDIA RTX Blackwell GPU Architecture whitepaper (v1.1)",
+    publisher: "NVIDIA",
+    url: "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf",
+    note: "Appendix A, Table 3 lists the GeForce RTX 5090 specifications. Peak rates are at the 2,407 MHz boost clock; figures after a slash use sparsity.",
+  },
   "volta-whitepaper": {
     id: "volta-whitepaper",
     title: "NVIDIA Tesla V100 GPU Architecture whitepaper (WP-08608-001_v1.1)",

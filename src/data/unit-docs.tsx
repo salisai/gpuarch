@@ -8,6 +8,7 @@ import { hopperUnitDocs } from "@/data/architectures/hopper/units";
 import { hopperH200UnitDocs } from "@/data/architectures/hopper-h200/units";
 import { rubinUnitDocs } from "@/data/architectures/rubin/units";
 import { voltaUnitDocs } from "@/data/architectures/volta/units";
+import { blackwellRtxUnitDocs } from "@/data/architectures/blackwell-rtx/units";
 import { getSource } from "@/data/sources";
 import type { UnitDocModule } from "@/data/unit-docs-types";
 
@@ -19,6 +20,7 @@ const unitDocsByArchitecture: Record<string, Record<string, UnitDocModule>> = {
   cdna3: cdna3UnitDocs,
   rubin: rubinUnitDocs,
   volta: voltaUnitDocs,
+  "blackwell-rtx": blackwellRtxUnitDocs,
 };
 
 export interface UnitDoc {

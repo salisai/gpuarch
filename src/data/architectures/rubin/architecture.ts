@@ -15,7 +15,7 @@ const rubin: ArchitectureInput = {
   name: "Rubin",
   vendor: "NVIDIA",
   year: 2026,
-  terms: { kindNames: { die: "Compute die", cpu: "Vera CPU" } },
+  terms: { kindNames: { die: "Compute die", cpu: "Vera CPU" }, precisionLabels: { fp4: "NVFP4" } },
   smNotes: [
     "NVIDIA has not published Rubin's SM block diagram. The SM view shows its 4 Tensor Cores (896 ÷ 224) and the units every NVIDIA SM has (CUDA cores, TMA, register file, L1/shared memory); their counts and sizes are marked not published.",
     "Illustrative: the 30/26 SMs-per-GPC split is a third-party reading of NVIDIA's block diagram (Wccftech). NVIDIA states only 224 SMs in 8 GPCs.",

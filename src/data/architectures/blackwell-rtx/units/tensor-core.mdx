@@ -1,0 +1,6 @@
+export const summary =
+  "Fifth-generation Tensor Cores run matrix multiply-accumulate in FP16, BF16, TF32, INT8, FP8 and now FP4 and FP6.";
+
+export const sources = ["rtx-blackwell-whitepaper"];
+
+On GeForce, Tensor Core rates halve when accumulating in FP32 instead of FP16: the RTX 5090 does 419 TFLOPS FP16 with FP16 accumulate but 209.5 with FP32 accumulate. FP4 reaches 1,676 TFLOPS dense (3,352 with sparsity), which is NVIDIA's "AI TOPS" figure.

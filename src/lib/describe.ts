@@ -52,6 +52,10 @@ const KIND_NAMES: Record<ResolvedNode["kind"], string> = {
   "scalar-unit": "Scalar unit",
   die: "Compute die",
   cpu: "CPU",
+  "rt-core": "RT Core",
+  raster: "Raster Engine",
+  rop: "ROP partition",
+  polymorph: "PolyMorph Engine",
 };
 
 /** Kind badge text, in the architecture's own words when it overrides one. */

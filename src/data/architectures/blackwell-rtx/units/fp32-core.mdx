@@ -1,0 +1,6 @@
+export const summary =
+  "CUDA cores run FP32 or INT32 arithmetic; on RTX Blackwell every core can do either, but only one per clock.";
+
+export const sources = ["rtx-blackwell-whitepaper"];
+
+Unifying the INT32 and FP32 datapaths doubles peak integer throughput over Ada for many instructions. The RTX 5090 reaches 104.8 TFLOPS FP32 with 21,760 cores.

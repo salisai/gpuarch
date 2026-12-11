@@ -10,4 +10,5 @@ export const DEFAULT_TERMS: Terms = {
   vectorEngine: "CUDA cores",
   vectorCores: "FP32 CUDA cores",
   kindNames: {},
+  precisionLabels: {},
 };

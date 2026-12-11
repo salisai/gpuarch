@@ -1,0 +1,6 @@
+export const summary =
+  "An SM sub-partition has a combined L0 I-cache, warp scheduler and dispatch unit, a 64 KB register file, 32 FP32/INT32 cores, one Tensor Core, four LD/ST units and an SFU.";
+
+export const sources = ["rtx-blackwell-whitepaper"];
+
+Each warp lives in one partition, which issues one warp-instruction (32 threads) per clock. Four partitions per SM keep the cores busy by switching among resident warps.

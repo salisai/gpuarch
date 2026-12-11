@@ -79,6 +79,11 @@ export const unitStyles: Record<UnitKind, UnitStyle> = {
   // Multi-die packages and host CPUs.
   die: container,
   cpu: control,
+  // Graphics fixed function.
+  "rt-core": leaf("fp64", "compute", ACCENT),
+  raster: control,
+  rop: control,
+  polymorph: control,
 };
 
 export const disabledStyle = {

@@ -1,0 +1,8 @@
+export const title = "RT Core";
+export const summary =
+  "An RT Core is the fixed-function ray-tracing unit in each SM of NVIDIA's RTX GPUs; it walks bounding-volume hierarchies and tests rays against geometry.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0", "unit": "rt-core"};
+export const related = ["sm", "tensor-core"];
+export const sources = ["rtx-blackwell-whitepaper"];
+
+Without RT Cores, ray traversal runs as ordinary shader code. RTX Blackwell's fourth-generation RT Core adds cluster engines for Mega Geometry and hardware Linear Swept Spheres for hair and fur.

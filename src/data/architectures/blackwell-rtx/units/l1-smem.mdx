@@ -1,0 +1,6 @@
+export const summary =
+  "Each SM has 128 KB of combined L1 data cache and shared memory.";
+
+export const sources = ["rtx-blackwell-whitepaper"];
+
+Shared memory is where kernels stage tiles for the Tensor Cores. The whitepaper does not publish how the 128 KB can be split between the two.

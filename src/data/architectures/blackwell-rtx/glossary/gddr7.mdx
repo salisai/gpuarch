@@ -1,0 +1,8 @@
+export const title = "GDDR7";
+export const summary =
+  "GDDR7 is graphics DRAM that uses three-level PAM3 signaling; the RTX 5090 runs it at 28 Gbps on a 512-bit bus for 1.792 TB/s.";
+export const explore = {"path": "gpu", "unit": "mc-0"};
+export const related = ["memory-bandwidth", "hbm"];
+export const sources = ["rtx-blackwell-whitepaper"];
+
+Unlike HBM, GDDR chips sit on the circuit board around the GPU, which makes them cheaper but limits bus width. PAM3 sends 1.5 bits per cycle instead of 1, raising bandwidth without raising the clock as much.

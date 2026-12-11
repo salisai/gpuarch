@@ -1,0 +1,8 @@
+export const title = "FP4";
+export const summary =
+  "FP4 is a 4-bit floating-point format for AI inference; RTX Blackwell's fifth-generation Tensor Cores run it at twice the FP8 rate.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0/smsp-0", "unit": "tensor-core"};
+export const related = ["fp8", "nvfp4", "tensor-core"];
+export const sources = ["rtx-blackwell-whitepaper"];
+
+Halving the bits of FP8 halves memory and bandwidth per weight, which matters most on a 32 GB consumer card. NVIDIA's example: FLUX.dev needs over 23 GB at FP16 but under 10 GB at FP4.

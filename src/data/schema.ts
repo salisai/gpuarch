@@ -59,6 +59,8 @@ export const UnitKind = z.enum([
   "iod", "xcd", "cu", "simd", "matrix-core", "lds", "l1", "infinity-cache", "infinity-fabric", "ace", "scalar-unit",
   // Multi-die packages (NVIDIA Rubin: two compute dies) and host CPUs drawn in a node view.
   "die", "cpu",
+  // Graphics fixed function (GeForce / RTX): ray-tracing cores, raster engines, ROP partitions, PolyMorph engines.
+  "rt-core", "raster", "rop", "polymorph",
 ]);
 export type UnitKind = z.infer<typeof UnitKind>;
 
@@ -238,6 +240,8 @@ export const Terms = z.object({
   vectorCores: z.string().default("FP32 CUDA cores"),
   /** Kind-badge overrides, e.g. { scheduler: "Scheduler" }. */
   kindNames: z.record(z.string(), z.string()).default({}),
+  /** Precision-selector label overrides in the vendor's words, e.g. { fp4: "NVFP4" }. */
+  precisionLabels: z.record(z.string(), z.string()).default({}),
 });
 export type Terms = z.infer<typeof Terms>;
 

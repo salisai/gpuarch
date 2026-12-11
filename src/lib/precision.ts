@@ -25,7 +25,7 @@ export const PRECISIONS: readonly PrecisionInfo[] = [
   { id: "bf16", label: "BF16", engine: "tensor", unit: "flops" },
   { id: "fp16", label: "FP16", engine: "tensor", unit: "flops" },
   { id: "fp8", label: "FP8", engine: "tensor", unit: "flops" },
-  { id: "fp4", label: "NVFP4", engine: "tensor", unit: "flops" },
+  { id: "fp4", label: "FP4", engine: "tensor", unit: "flops" },
   { id: "int8", label: "INT8", engine: "tensor", unit: "ops" },
 ];
 
@@ -40,8 +40,9 @@ export function getPrecision(id: string): PrecisionInfo | undefined {
  * Display label in the vendor's words: matrix variants of a vector precision carry the
  * architecture's suffix ("FP64 TC" on NVIDIA, "FP64 Matrix" on AMD).
  */
-export function precisionLabel(p: PrecisionInfo, terms?: Pick<Terms, "matrixShort">): string {
-  return terms ? p.label.replace(/ TC$/, ` ${terms.matrixShort}`) : p.label;
+export function precisionLabel(p: PrecisionInfo, terms?: Pick<Terms, "matrixShort"> & Partial<Pick<Terms, "precisionLabels">>): string {
+  const label = terms?.precisionLabels?.[p.id] ?? p.label;
+  return terms ? label.replace(/ TC$/, ` ${terms.matrixShort}`) : label;
 }
 
 export function availablePrecisions(variant: Variant): PrecisionInfo[] {

@@ -54,6 +54,11 @@ interface Ctx {
   index: Map<string, ResolvedNode>;
 }
 
+function disableSubtree(n: ResolvedNode): void {
+  n.enabled = false;
+  for (const c of n.children) disableSubtree(c);
+}
+
 function resolve(node: DieNode, path: string, depth: number, parentEnabled: boolean, ctx: Ctx): ResolvedNode {
   let enabled = parentEnabled;
   if (isBlock(node.kind)) enabled = parentEnabled && ctx.smSet.has(dieRelative(path));
@@ -68,6 +73,8 @@ function resolve(node: DieNode, path: string, depth: number, parentEnabled: bool
 
   // Containers of compute blocks are enabled when any block inside them is.
   if (isGroup(node.kind) && sms.total > 0) enabled = sms.enabled > 0;
+  // A fused-off group takes its fixed-function units (raster engine, ROPs, PolyMorph …) with it.
+  if (!enabled) for (const c of children) disableSubtree(c);
 
   const resolved: ResolvedNode = {
     id: node.id,

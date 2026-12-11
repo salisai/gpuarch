@@ -8,6 +8,7 @@ import { hopperGlossary } from "@/data/architectures/hopper/glossary";
 import { hopperH200Glossary } from "@/data/architectures/hopper-h200/glossary";
 import { rubinGlossary } from "@/data/architectures/rubin/glossary";
 import { voltaGlossary } from "@/data/architectures/volta/glossary";
+import { blackwellRtxGlossary } from "@/data/architectures/blackwell-rtx/glossary";
 import type { GlossaryModule } from "@/data/glossary-types";
 
 const glossaryByArchitecture: Record<string, Record<string, GlossaryModule>> = {
@@ -17,6 +18,7 @@ const glossaryByArchitecture: Record<string, Record<string, GlossaryModule>> = {
   cdna3: cdna3Glossary,
   rubin: rubinGlossary,
   volta: voltaGlossary,
+  "blackwell-rtx": blackwellRtxGlossary,
 };
 
 export interface GlossaryEntry extends GlossaryModule {

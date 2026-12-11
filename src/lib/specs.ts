@@ -24,7 +24,7 @@ function sectionsFor(tree: ResolvedTree): { title: string; metrics: { key: strin
   for (const p of availablePrecisions(tree.variant)) {
     const dense = gpuPeak(tree, p.id, "dense");
     const t = tree.architecture.terms;
-    const name = p.engine === "tensor" ? `${p.label.replace(/ TC$/, "")} ${t.matrixUnit}` : precisionLabel(p, t);
+    const name = p.engine === "tensor" ? `${precisionLabel(p, t).replace(new RegExp(` ${t.matrixShort}$`), "")} ${t.matrixUnit}` : precisionLabel(p, t);
     if (dense) compute.push({ key: `peak.${p.id}.dense`, label: name, metric: dense });
     if (hasSparse(tree.variant, p.id)) {
       const sparse = gpuPeak(tree, p.id, "sparse");

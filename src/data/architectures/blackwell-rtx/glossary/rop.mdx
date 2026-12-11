@@ -1,0 +1,8 @@
+export const title = "ROP";
+export const summary =
+  "ROPs (raster operation units) blend shaded fragments and write the final pixels to memory; they set a GPU's pixel fill rate.";
+export const explore = {"path": "gpu/gpc-0", "unit": "rop-0"};
+export const related = ["gpc"];
+export const sources = ["rtx-blackwell-whitepaper"];
+
+On RTX Blackwell each GPC has two ROP partitions of eight ROPs. The RTX 5090's 176 ROPs fill 423.6 billion pixels per second.

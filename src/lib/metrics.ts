@@ -212,7 +212,8 @@ function gpuGroups(tree: ResolvedTree): MetricGroup[] {
     ] },
     { title: "Interconnect", metrics: pick(["bandwidth.nvlink", "bandwidth.fabric", "bandwidth.pcie", "bandwidth.io"]) },
     { title: "Power and clocks", metrics: pick(["power.tdp", "clock.boost"]) },
-    { title: "Engines", metrics: pick(["count.nvdec", "count.nvjpg", "count.ofa", "count.decoders", "count.jpeg", "count.mig", "count.partitions"]) },
+    { title: "Graphics", metrics: pick(["peak.rt", "count.rop", "rate.pixel", "rate.texel"]) },
+    { title: "Engines", metrics: pick(["count.nvenc", "count.nvdec", "count.nvjpg", "count.ofa", "count.decoders", "count.jpeg", "count.mig", "count.partitions"]) },
   ];
   if (fp32?.value != null) {
     const perClk = tree.architecture.metrics.find((m) => m.key === "perclk.fp32");
@@ -354,6 +355,17 @@ export function unitMetrics(tree: ResolvedTree, node: ResolvedNode, precisionId:
       // Engine counts live in the variant totals as `count.<unit id>` (count.nvdec, count.nvjpg, count.ofa, count.decoders, count.jpeg).
       const m = totalMetric(tree, `count.${node.id}`);
       groups.push({ title: "Engines", metrics: [...(m ? [m] : []), ...node.metrics] });
+      break;
+    }
+    case "rt-core": {
+      // Per RT Core: the product's RT TFLOPS ÷ (enabled SMs × RT Cores per SM).
+      const rt = totalMetric(tree, "peak.rt");
+      const per = perSmCount(tree, "count.rt") ?? 1;
+      const n = tree.enabledSms * per;
+      groups.push({ title: "Ray tracing", metrics: [
+        ...node.metrics,
+        ...(rt?.value != null ? [derived("peak.rt.core", "RT TFLOPS per RT Core", rt.value / n, "flops", `${fmt(rt.value, "flops")} ÷ ${n} RT Cores`, rt.sources)] : []),
+      ] });
       break;
     }
     case "gigathread": {
