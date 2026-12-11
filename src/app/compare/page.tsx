@@ -8,8 +8,8 @@ import { buildTree } from "@/lib/build-tree";
 import { specSections } from "@/lib/specs";
 
 export const metadata: Metadata = {
-  title: "Compare H100 SXM5, PCIe and NVL",
-  description: "Side-by-side comparison of the H100 SXM5, H100 PCIe and H100 NVL: peak TFLOPS per precision, enabled SMs, memory, bandwidth, NVLink and power, each with its source.",
+  title: "Compare H100 SXM5, PCIe, NVL and A100 SXM4 80GB",
+  description: "Side-by-side comparison of the H100 SXM5, H100 PCIe, H100 NVL and A100 SXM4 80GB: peak TFLOPS per precision, enabled SMs, memory, bandwidth, NVLink and power, each with its source.",
   alternates: { canonical: "/compare" },
 };
 
@@ -19,8 +19,8 @@ export default function ComparePage() {
     <PageBody wide>
       <PageHeader
         eyebrow="Compare"
-        title="H100 SXM5 vs PCIe vs NVL"
-        lead="The three H100 products use the same GH100 die with different units enabled, memory, clocks and power limits. Every number links back to NVIDIA's documents or to a formula."
+        title="H100 vs A100"
+        lead="The three H100 products use the same GH100 die with different units enabled, memory, clocks and power limits; the A100 SXM4 80GB is the previous generation on the GA100 die. Every number links back to NVIDIA's documents or to a formula."
       >
         <p className="text-small text-fg-muted">
           Explore each one:{" "}
@@ -35,7 +35,7 @@ export default function ComparePage() {
         </p>
       </PageHeader>
       <div className="mt-10">
-        <SpecTable sections={specSections(trees)} columns={trees.map((t) => t.variant.shortName)} />
+        <SpecTable sections={specSections(trees)} columns={trees.map((t) => t.variant.name)} />
       </div>
     </PageBody>
   );

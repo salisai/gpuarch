@@ -1,0 +1,6 @@
+export const summary =
+  "A server node holds eight A100 SXM4 GPUs on an HGX baseboard, all connected through six NVSwitch chips.";
+
+export const sources = ["dgx-a100-blog", "hgx-a100-blog", "a100-datasheet"];
+
+Large models do not fit on one GPU, so training and inference split work across GPUs that constantly exchange activations, gradients and KV-cache. On HGX A100 every GPU reaches every other GPU at the full 600 GB/s of NVLink, ten times a PCIe Gen4 x16 link, so collective operations do not depend on which GPUs a job lands on.

@@ -1,0 +1,6 @@
+export const summary =
+  "FP32 CUDA cores execute ordinary single-precision floating-point instructions, one fused multiply-add per core per clock.";
+
+export const sources = ["ampere-in-depth", "ampere-whitepaper"];
+
+Everything that is not a matrix multiply, such as activations, normalization, softmax, reductions and elementwise ops, runs here. An A100 SM has 64 of them, half of Hopper's 128, which is why FP32 peak is only 19.5 TFLOPS. On A100, TF32 Tensor Cores run FP32 matrix math eight times faster than these cores.

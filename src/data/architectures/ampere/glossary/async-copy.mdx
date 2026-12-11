@@ -1,0 +1,8 @@
+export const title = "Asynchronous copy (cp.async)";
+export const summary =
+  "An instruction, new in A100, that copies data from global memory straight into shared memory without passing through registers, while the warp keeps executing.";
+export const explore = {"path": "gpu/gpc-0/tpc-0/sm-0", "unit": "l1-smem"};
+export const related = ["shared-memory", "tma", "register-file"];
+export const sources = ["ampere-whitepaper", "ampere-in-depth"];
+
+It lets a kernel prefetch the next tile into shared memory while computing on the current one, with an asynchronous barrier signalling when the data has landed. Hopper's Tensor Memory Accelerator takes the same idea further by moving whole tiles with one instruction.

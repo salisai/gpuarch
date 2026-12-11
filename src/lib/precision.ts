@@ -44,6 +44,13 @@ export function hasSparse(variant: Variant, precision: string): boolean {
   return variant.totals.some((m) => m.key === `peak.${precision}.sparse`);
 }
 
+/** The selected precision if this product offers it, otherwise the default (e.g. FP8 on A100 → FP16). */
+export function resolvePrecision(variant: Variant, id: string): string {
+  const available = availablePrecisions(variant);
+  if (available.some((p) => p.id === id)) return id;
+  return available.some((p) => p.id === DEFAULT_PRECISION) ? DEFAULT_PRECISION : (available[0]?.id ?? DEFAULT_PRECISION);
+}
+
 export function isPrecision(v: string | null | undefined): v is string {
   return !!v && PRECISIONS.some((p) => p.id === v);
 }

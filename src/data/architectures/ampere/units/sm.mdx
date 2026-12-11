@@ -1,0 +1,6 @@
+export const summary =
+  "The Streaming Multiprocessor is the unit that runs your thread blocks: four sub-partitions of cores and a Tensor Core each, sharing 192 KB of L1 cache and shared memory.";
+
+export const sources = ["ampere-whitepaper", "cuda-guide-cc80"];
+
+A CUDA kernel is a grid of thread blocks, and each block runs on exactly one SM until it finishes. Occupancy, shared-memory tiling, register pressure and Tensor Core utilization are all SM-level concerns. Peak GPU throughput is simply the per-SM rate times the number of enabled SMs: 108 on A100.

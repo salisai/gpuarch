@@ -217,6 +217,8 @@ export const Architecture = z.object({
   year: z.number(),
   summary: z.string(),
   computeCapability: z.string().optional(),
+  /** Architecture-specific notes shown in every SM panel (e.g. which clock NVIDIA's peaks assume). */
+  smNotes: z.array(z.string()).optional(),
   /** Per-clock and per-SM facts shared by every product of the family. */
   metrics: z.array(Metric),
   innovations: z.array(Innovation),

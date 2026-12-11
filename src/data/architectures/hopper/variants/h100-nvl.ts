@@ -1,4 +1,4 @@
-import { enabledSms, range } from "@/data/architectures/hopper/variants/enabled";
+import { enabledSms, range } from "@/data/enabled";
 import { defineVariant } from "@/data/define";
 import type { Variant, VariantInput } from "@/data/schema";
 import { cite } from "@/data/sources";
@@ -35,7 +35,7 @@ const data: VariantInput = {
     { key: "bandwidth.hbm", label: "Memory bandwidth", value: 3.9e12, unit: "bytes_per_s", provenance: "datasheet", sources: sheet, note: "The product brief lists peak memory bandwidth as 3,938 GB/s." },
     { key: "power.tdp", label: "Max TDP", value: 400, unit: "watts", provenance: "datasheet", sources: [...sheet, ...brief("Table 1")], note: "350–400 W (configurable)." },
     { key: "bandwidth.nvlink", label: "NVLink bridge", value: 600e9, unit: "bytes_per_s", provenance: "datasheet", sources: [...sheet, ...brief("Table 6")] },
-    { key: "bandwidth.pcie", label: "PCIe Gen5", value: 128e9, unit: "bytes_per_s", provenance: "datasheet", sources: sheet },
+    { key: "bandwidth.pcie", label: "Host link (PCIe Gen5)", value: 128e9, unit: "bytes_per_s", provenance: "datasheet", sources: sheet },
     { key: "count.nvdec", label: "NVDEC", value: 7, unit: "count", provenance: "datasheet", sources: sheet },
     { key: "count.nvjpg", label: "NVJPG", value: 7, unit: "count", provenance: "datasheet", sources: sheet },
     { key: "count.mig", label: "MIG instances (max)", value: 7, unit: "count", provenance: "datasheet", sources: sheet, note: "Up to 7 MIGs @ 12 GB each." },

@@ -2,11 +2,13 @@
  * Glossary registry (DATA_H100 §8). Each architecture contributes MDX terms; slugs are global.
  * Register a new architecture's `glossary/index.ts` here.
  */
+import { ampereGlossary } from "@/data/architectures/ampere/glossary";
 import { hopperGlossary } from "@/data/architectures/hopper/glossary";
 import type { GlossaryModule } from "@/data/glossary-types";
 
 const glossaryByArchitecture: Record<string, Record<string, GlossaryModule>> = {
   hopper: hopperGlossary,
+  ampere: ampereGlossary,
 };
 
 export interface GlossaryEntry extends GlossaryModule {

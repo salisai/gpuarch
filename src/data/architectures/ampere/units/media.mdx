@@ -1,0 +1,6 @@
+export const summary =
+  "Fixed-function media engines decode video (NVDEC), JPEG images (NVJPG) and estimate optical flow (OFA) without using the SMs.";
+
+export const sources = ["ampere-whitepaper"];
+
+A100 has five NVDEC units, a 5-core JPEG decoder and an Optical Flow Accelerator. Vision and video pipelines can decode their input on the GPU, avoiding a CPU and PCIe bottleneck in data loading.

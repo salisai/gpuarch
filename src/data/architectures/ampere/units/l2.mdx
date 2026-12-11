@@ -1,0 +1,6 @@
+export const summary =
+  "The L2 cache is shared by every SM and sits between them and HBM: 40 MB on A100, split into two partitions.";
+
+export const sources = ["ampere-whitepaper"];
+
+At 40 MB, 6.7 times V100's, the L2 can hold a meaningful working set: weights shared by many tiles or a small KV-cache. A100 added residency controls, so a program can reserve part of the L2 for data it will reuse, and Compute Data Compression, which raises effective L2 and DRAM bandwidth for compressible data.

@@ -21,6 +21,9 @@ const hopper: ArchitectureInput = {
   vendor: "NVIDIA",
   year: 2022,
   computeCapability: "9.0",
+  smNotes: [
+    "NVIDIA's Tensor Core peaks are quoted at a lower clock than the boost clock used for FP32, so GPU totals are never recomputed from per-clock rates. Every per-unit number here divides the datasheet total instead.",
+  ],
   summary:
     "NVIDIA's 2022 data-center architecture: fourth-generation Tensor Cores with FP8 and the Transformer Engine, the Tensor Memory Accelerator, thread block clusters with distributed shared memory, HBM3 and fourth-generation NVLink.",
   metrics: [

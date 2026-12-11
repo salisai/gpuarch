@@ -1,0 +1,6 @@
+export const summary =
+  "The dispatch unit sends the issued instruction of a warp to the execution units for all 32 of its threads.";
+
+export const sources = ["ampere-whitepaper"];
+
+Dispatch width is one reason divergent branches are costly: when threads of a warp take different paths, the paths are issued one after the other with the inactive threads masked off.

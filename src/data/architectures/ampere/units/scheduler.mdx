@@ -1,0 +1,6 @@
+export const summary =
+  "The warp scheduler picks a ready warp of 32 threads in its sub-partition and issues its next instruction.";
+
+export const sources = ["ampere-whitepaper"];
+
+When a warp stalls on memory, the scheduler simply switches to another ready warp at no cost. This is how GPUs hide latency: by keeping many warps resident rather than by caching aggressively. Too few resident warps, and stalls show up directly as idle cycles.

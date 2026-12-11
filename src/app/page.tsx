@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 const STEPS = [
   ["Node", "Eight GPUs and how they connect: an NVSwitch fabric, or NVLink-bridged pairs over PCIe."],
-  ["GPU", "The GH100 die: 8 GPCs, the L2 cache, HBM stacks, NVLink and PCIe."],
+  ["GPU", "The die (GH100 or GA100): 8 GPCs, the L2 cache, HBM stacks, NVLink and PCIe."],
   ["GPC → TPC → SM", "Clusters of Streaming Multiprocessors, with the fused-off units shown honestly."],
   ["SM sub-partition", "Warp scheduler, registers, CUDA cores and one Tensor Core, each with a real number."],
 ] as const;
@@ -65,7 +65,7 @@ export default function HomePage() {
             <p className="label-mono text-accent-text">Interactive GPU architecture explainer</p>
             <h1 className="text-display text-balance">Zoom from a rack of 8 GPUs down to a single Tensor Core.</h1>
             <p className="max-w-xl text-body text-fg-muted">
-              Click through the hardware hierarchy of NVIDIA&apos;s H100 with a smooth zoom. Every unit is labeled with real numbers (peak FLOPS
+              Click through the hardware hierarchy of NVIDIA&apos;s H100 and A100 with a smooth zoom. Every unit is labeled with real numbers (peak FLOPS
               per precision, bandwidth, capacity and counts), each tagged with where it came from.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ export default function HomePage() {
                 </Link>
               </Button>
               <Button asChild variant="secondary" size="lg">
-                <Link href="/compare">Compare SXM5, PCIe and NVL</Link>
+                <Link href="/compare">Compare H100 and A100</Link>
               </Button>
             </div>
             <dl className="grid max-w-md grid-cols-3 gap-px border border-border bg-border text-small">

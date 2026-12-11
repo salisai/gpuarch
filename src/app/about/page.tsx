@@ -69,16 +69,18 @@ export default function AboutPage() {
 
         <H2>The clock quirk</H2>
         <p>
-          Dividing NVIDIA&apos;s FP32 peak by (SMs × FLOP per clock) gives an implied clock close to the maximum boost clock, but the same calculation for
-          Tensor Core peaks gives a lower clock. In other words, the published Tensor Core figures are not simply “per-clock rate × boost clock”. That is
+          For H100, dividing NVIDIA&apos;s FP32 peak by (SMs × FLOP per clock) gives an implied clock close to the maximum boost clock, but the same
+          calculation for Tensor Core peaks gives a lower clock. In other words, the published H100 Tensor Core figures are not simply “per-clock rate ×
+          boost clock”. (A100 is simpler: NVIDIA states that every A100 peak is based on the 1,410 MHz boost clock, and the arithmetic agrees.) That is
           why GPU Atlas never recomputes GPU totals from per-clock rates and only ever divides the published totals. We show the implied FP32 clock as a
-          derived metric; NVIDIA&apos;s per-SM Tensor Core rates could not be verified from a public source, so they are marked unpublished.
+          derived metric; per-SM Tensor Core rates appear only where NVIDIA states them in text (A100) and are marked unpublished otherwise (H100).
         </p>
 
         <H2>Fused-off units are illustrative</H2>
         <p>
-          The full GH100 die has 144 SMs; products enable 132 or 114. Which SMs are disabled varies from chip to chip and is not published. The explorer
-          uses a fixed, deterministic layout (whole TPCs, highest indices first) and says so wherever fused-off units appear.
+          The full GH100 die has 144 SMs; products enable 132 or 114. The full GA100 die has 128 SMs in 8 GPCs; A100 enables 108 SMs in 7 GPCs. Which
+          SMs are disabled varies from chip to chip and is not published. The explorer uses a fixed, deterministic layout (whole TPCs, highest indices
+          first) and says so wherever fused-off units appear.
         </p>
 
         <H2>Sources</H2>

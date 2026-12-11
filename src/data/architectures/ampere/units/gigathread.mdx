@@ -1,0 +1,6 @@
+export const summary =
+  "The GigaThread Engine distributes thread blocks to SMs and manages Multi-Instance GPU (MIG) partitions.";
+
+export const sources = ["ampere-whitepaper", "a100-datasheet"];
+
+It decides where each block of a kernel runs. MIG, new in A100, lets it split one GPU into as many as seven isolated instances, each with its own SMs, L2 slices, memory controllers and DRAM, which is useful for serving many small models on one card.

@@ -1,0 +1,6 @@
+export const summary =
+  "Load/store units issue memory accesses to shared memory, the L1 cache and global memory on behalf of each warp.";
+
+export const sources = ["ampere-whitepaper"];
+
+How a warp's 32 addresses line up decides how many memory transactions one load becomes. Coalesced and bank-conflict-free access patterns are the first optimization for memory-bound kernels. NVIDIA does not publish the per-SM count in text.

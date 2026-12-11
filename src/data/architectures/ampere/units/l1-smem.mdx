@@ -1,0 +1,6 @@
+export const summary =
+  "A 192 KB block of on-chip SRAM per SM, split between L1 data cache and programmer-managed shared memory (up to 164 KB).";
+
+export const sources = ["ampere-whitepaper", "cuda-guide-cc80"];
+
+Shared memory is where tiled kernels stage the data that Tensor Cores reuse many times, turning HBM bandwidth into on-chip bandwidth. A100 added an asynchronous copy instruction that loads global memory straight into shared memory, bypassing registers, so a kernel can prefetch the next tile while computing on the current one. CUTLASS's multistage GEMMs on A100 are built on this pattern.

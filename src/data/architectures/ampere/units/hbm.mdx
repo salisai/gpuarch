@@ -1,0 +1,6 @@
+export const summary =
+  "A stack of High Bandwidth Memory DRAM dies placed next to the GPU die on the same package.";
+
+export const sources = ["ampere-whitepaper", "a100-datasheet"];
+
+HBM capacity decides which models fit on one GPU, and HBM bandwidth decides how fast memory-bound work runs. Generating one token of an LLM reads every weight once, so decode speed is roughly bandwidth divided by model size. A100 uses five of GA100's six HBM sites; the 80 GB version moves from HBM2 to HBM2e and raises bandwidth from 1,555 to 2,039 GB/s.

@@ -1,0 +1,6 @@
+export const summary =
+  "A Graphics Processing Cluster groups eight Texture Processing Clusters (sixteen SM slots) that share scheduling and a slice of the on-chip network.";
+
+export const sources = ["ampere-whitepaper", "ampere-in-depth"];
+
+GPCs are also what MIG partitions are built from: each of A100's seven "GPU slices" holds one GPC, and in MIG mode every slice runs with exactly 7 TPCs (14 SMs) so all slices perform the same. A100 ships with 7 of GA100's 8 GPCs active, each with 7 or 8 working TPCs.

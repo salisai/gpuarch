@@ -1,0 +1,6 @@
+export const summary =
+  "NVLink is NVIDIA's GPU-to-GPU link; A100 has twelve third-generation links at 25 GB/s per direction each.";
+
+export const sources = ["ampere-in-depth", "a100-datasheet"];
+
+Tensor-parallel and pipeline-parallel workloads exchange data between GPUs inside every step, so their speed depends directly on NVLink bandwidth. A100's 600 GB/s is twice V100's and two-thirds of H100's 900 GB/s.

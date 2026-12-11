@@ -1,0 +1,6 @@
+export const summary =
+  "The GA100 die: eight Graphics Processing Clusters of Streaming Multiprocessors, a 40 MB L2 cache in two partitions, HBM2e memory controllers and the links to other GPUs and the host.";
+
+export const sources = ["ampere-whitepaper", "ampere-in-depth", "a100-datasheet"];
+
+Almost every performance question about a kernel comes down to two numbers on this level: peak Tensor Core throughput and HBM bandwidth. On A100 80GB SXM4 that is 312 TFLOPS of dense FP16 against 2,039 GB/s, so a kernel needs roughly 150 FLOP per byte loaded to be compute-bound. Large matrix multiplies get there; decoding a single LLM token does not.

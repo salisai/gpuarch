@@ -1,0 +1,6 @@
+export const summary =
+  "NVSwitch is a switch chip that connects every GPU on an HGX board to every other GPU over NVLink.";
+
+export const sources = ["dgx-a100-blog", "hgx-a100-blog"];
+
+HGX A100 uses six second-generation NVSwitch chips, and each GPU sends two of its twelve links to each of them. Any GPU reaches any other at full NVLink bandwidth, so all-reduce and all-to-all do not depend on GPU placement. Two baseboards can be joined to connect 16 GPUs.

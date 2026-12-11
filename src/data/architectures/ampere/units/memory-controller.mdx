@@ -1,0 +1,6 @@
+export const summary =
+  "Memory controllers schedule reads and writes to the HBM stacks; GA100 has twelve 512-bit controllers, two per stack site.";
+
+export const sources = ["ampere-whitepaper"];
+
+Global memory addresses are interleaved across all controllers so that ordinary access patterns use the full bandwidth. A100 enables ten of them for its five active stacks, a 5,120-bit interface. Eight 512 KB L2 slices are attached to each controller.

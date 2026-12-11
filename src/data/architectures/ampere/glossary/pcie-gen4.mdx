@@ -1,0 +1,8 @@
+export const title = "PCIe Gen4";
+export const summary =
+  "PCI Express 4.0, the host interface of A100: a x16 link carries 64 GB/s, twice PCIe Gen3.";
+export const explore = {"path": "gpu", "unit": "pcie"};
+export const related = ["pcie-gen5", "nvlink"];
+export const sources = ["a100-datasheet", "ampere-whitepaper"];
+
+Host-to-device copies and data loading cross this link. NVLink gives each A100 roughly ten times as much bandwidth to other GPUs, so frameworks keep GPU-to-GPU traffic on NVLink.

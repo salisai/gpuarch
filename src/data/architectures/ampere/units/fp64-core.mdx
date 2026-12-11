@@ -1,0 +1,6 @@
+export const summary =
+  "FP64 cores execute double-precision floating-point instructions for scientific and engineering workloads.";
+
+export const sources = ["ampere-in-depth", "a100-datasheet"];
+
+ML rarely uses FP64, but simulation and HPC codes do. A100 added IEEE-compliant FP64 matrix math to its Tensor Cores, which is why the FP64 Tensor Core figure (19.5 TFLOPS) is twice the plain FP64 figure (9.7 TFLOPS).

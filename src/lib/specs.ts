@@ -46,11 +46,15 @@ export function specSections(trees: readonly ResolvedTree[]): SpecSection[] {
     for (const secs of per)
       for (const m of secs.find((s) => s.title === title)?.metrics ?? [])
         if (!keys.some((k) => k.key === m.key)) keys.push({ key: m.key, label: m.label });
+    // When products label the same row differently ("GPU memory (HBM3)" vs "(HBM2e)"), drop the
+    // product-specific part so the row label is true for every column.
+    const labelsOf = (key: string) =>
+      new Set(per.map((secs) => secs.find((s) => s.title === title)?.metrics.find((m) => m.key === key)?.label).filter((l): l is string => !!l));
     return {
       title,
       rows: keys.map(({ key, label }) => ({
         key,
-        label,
+        label: labelsOf(key).size > 1 ? label.replace(/\s*\([^)]*\)$/, "") : label,
         cells: per.map((secs) => secs.find((s) => s.title === title)?.metrics.find((m) => m.key === key)?.metric ?? null),
       })),
     };

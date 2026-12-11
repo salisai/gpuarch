@@ -59,6 +59,62 @@ export const sources = {
     url: "https://arxiv.org/abs/2402.13499",
     note: "Used only for `measured` values.",
   },
+
+  /* ------------------------------- Ampere -------------------------------- */
+  "a100-datasheet": {
+    id: "a100-datasheet",
+    title: "NVIDIA A100 Tensor Core GPU Datasheet (SXM4 and PCIe, 40 GB and 80 GB; Jun 2021)",
+    publisher: "NVIDIA",
+    url: "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf",
+  },
+  "a100-product-page": {
+    id: "a100-product-page",
+    title: "NVIDIA A100 Tensor Core GPU: product specifications",
+    publisher: "NVIDIA",
+    url: "https://www.nvidia.com/en-us/data-center/a100/",
+  },
+  "ampere-whitepaper": {
+    id: "ampere-whitepaper",
+    title: "NVIDIA A100 Tensor Core GPU Architecture (whitepaper)",
+    publisher: "NVIDIA",
+    url: "https://images.nvidia.com/aem-dam/en-zz/Solutions/data-center/nvidia-ampere-architecture-whitepaper.pdf",
+  },
+  "ampere-in-depth": {
+    id: "ampere-in-depth",
+    title: "NVIDIA Ampere Architecture In-Depth (NVIDIA Technical Blog, May 2020)",
+    publisher: "NVIDIA",
+    url: "https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/",
+  },
+  "cuda-guide-cc80": {
+    id: "cuda-guide-cc80",
+    title: "CUDA Programming Guide: Compute Capabilities (8.0)",
+    publisher: "NVIDIA",
+    url: "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html",
+  },
+  "dgx-a100-blog": {
+    id: "dgx-a100-blog",
+    title: "Defining AI Innovation with NVIDIA DGX A100 (NVIDIA Technical Blog, May 2020)",
+    publisher: "NVIDIA",
+    url: "https://developer.nvidia.com/blog/defining-ai-innovation-with-dgx-a100/",
+  },
+  "hgx-a100-blog": {
+    id: "hgx-a100-blog",
+    title: "Introducing NVIDIA HGX A100 (NVIDIA Technical Blog, May 2020)",
+    publisher: "NVIDIA",
+    url: "https://developer.nvidia.com/blog/introducing-hgx-a100-most-powerful-accelerated-server-platform-for-ai-hpc/",
+  },
+  "dgx-a100-datasheet": {
+    id: "dgx-a100-datasheet",
+    title: "NVIDIA DGX A100 Datasheet (May 2020, 320 GB system)",
+    publisher: "NVIDIA",
+    url: "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-dgx-a100-datasheet.pdf",
+  },
+  "dgx-a100-guide": {
+    id: "dgx-a100-guide",
+    title: "NVIDIA DGX A100 User Guide: Introduction",
+    publisher: "NVIDIA",
+    url: "https://docs.nvidia.com/dgx/dgxa100-user-guide/introduction-to-dgxa100.html",
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;

@@ -12,9 +12,9 @@ GPU Atlas is an open-source, interactive explainer of GPU architectures. Click t
 
 ## Features
 
-- **Zoom from the rack to the Tensor Core:** node (8 GPUs + interconnect) → GH100 die → GPC → TPC → SM → SM sub-partition → unit detail. Every level has its own URL, so deep links open straight at that level.
+- **Zoom from the rack to the Tensor Core:** node (8 GPUs + interconnect) → GPU die (GH100 / GA100) → GPC → TPC → SM → SM sub-partition → unit detail. Every level has its own URL, so deep links open straight at that level.
 - **Real, cited metrics:** peak FLOPS per precision (dense and 2:4 sparse), bandwidth, capacity and counts. Every number carries a provenance badge (`Datasheet` · `Whitepaper` · `Derived` · `Measured` · `Not published`), and derived values show their formula.
-- **Three H100 variants:** SXM5, PCIe and NVL. Switching keeps your place. Fused-off units hatch in or out and numbers count to their new values. The node view shows why NVSwitch (SXM5) differs from NVLink-bridged pairs (PCIe/NVL).
+- **Two architectures, four products:** H100 SXM5, PCIe and NVL (Hopper) and A100 SXM4 80GB (Ampere, on an HGX A100 board with six NVSwitches). Switching keeps your place. Fused-off units hatch in or out and numbers count to their new values. The node view shows why NVSwitch (SXM5, A100) differs from NVLink-bridged pairs (PCIe/NVL).
 - **Dark and light themes:** both first-class, with a circular reveal on toggle.
 - **Mobile:** tap to select, tap again to zoom, pinch and pan, plus a bottom sheet with snap points.
 - **Accessible:** full keyboard navigation (`Enter`, `Esc`, arrows, `?`, `Ctrl/⌘ K`), a screen-reader mirror of the hierarchy, `prefers-reduced-motion` support and WCAG AA contrast (tested).
@@ -62,11 +62,11 @@ Accuracy is the product. Every number has a provenance:
 | `measured` | From a peer-reviewed or reproducible microbenchmark |
 | `unpublished` | NVIDIA has not published it. Stored as `null` and shown as "Not published by NVIDIA" |
 
-Per-unit metrics are always **the datasheet total divided by the enabled units**, never per-clock rate × boost clock. NVIDIA quotes Tensor Core peaks at a lower clock than the FP32 boost clock, and the explorer shows that quirk. The layout of fused-off SMs is illustrative: the real disabled SMs vary from chip to chip, and the UI says so. Found a wrong number? Open a [data correction](https://github.com/salisai/gpuarch/issues/new?template=data-correction.yml) with a source.
+Per-unit metrics are always **the datasheet total divided by the enabled units**, never per-clock rate × boost clock. For H100, NVIDIA quotes Tensor Core peaks at a lower clock than the FP32 boost clock, and the explorer shows that quirk (A100's peaks all use its 1,410 MHz boost clock). The layout of fused-off SMs is illustrative: the real disabled SMs vary from chip to chip, and the UI says so. Found a wrong number? Open a [data correction](https://github.com/salisai/gpuarch/issues/new?template=data-correction.yml) with a source.
 
 ## Roadmap
 
-- NVIDIA Ampere (A100 SXM4 / PCIe)
+- NVIDIA Ampere: A100 PCIe and A100 40GB (A100 SXM4 80GB is live)
 - NVIDIA Blackwell (B200)
 - AMD CDNA 3 (MI300X)
 - DGX SuperPOD level (256 GPUs over the NVLink Switch System)
@@ -88,7 +88,7 @@ Pages revalidate once a day so the GitHub star count in the top bar stays fresh.
 
 ## Disclaimer
 
-Independent educational project. Not affiliated with or endorsed by NVIDIA. NVIDIA, Hopper and H100 are trademarks of NVIDIA Corporation.
+Independent educational project. Not affiliated with or endorsed by NVIDIA. NVIDIA, Hopper, H100, Ampere and A100 are trademarks of NVIDIA Corporation.
 
 ## License
 

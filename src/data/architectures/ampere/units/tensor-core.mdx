@@ -1,0 +1,6 @@
+export const summary =
+  "The third-generation Tensor Core multiplies small matrix tiles in one operation, in FP64, TF32, BF16, FP16, INT8, INT4 and binary, with 2:4 structured sparsity.";
+
+export const sources = ["ampere-whitepaper", "a100-datasheet"];
+
+Each A100 Tensor Core does 256 FP16 FMAs per clock, and nearly all of the GPU's headline FLOPS come from them. TF32 lets FP32 training code use them with no changes, at 8 times FP32 CUDA-core throughput, and BF16 runs at the FP16 rate. A100 has no FP8; that arrived with Hopper.

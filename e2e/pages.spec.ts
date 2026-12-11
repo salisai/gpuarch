@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/architectures", "/architectures/hopper", "/compare", "/glossary", "/glossary/tensor-core", "/about", "/contribute", "/h100-sxm/specs", "/h100-sxm", "/h100-pcie/gpu", "/h100-sxm/gpu/gpc-6/tpc-0/sm-0/smsp-0"];
+const PAGES = ["/", "/architectures", "/architectures/hopper", "/compare", "/glossary", "/glossary/tensor-core", "/about", "/contribute", "/h100-sxm/specs", "/h100-sxm", "/h100-pcie/gpu", "/h100-sxm/gpu/gpc-6/tpc-0/sm-0/smsp-0", "/architectures/ampere", "/a100-sxm4-80gb", "/a100-sxm4-80gb/gpu", "/a100-sxm4-80gb/gpu/gpc-0/tpc-0/sm-0/smsp-0", "/a100-sxm4-80gb/specs", "/glossary/async-copy"];
 
 test.describe("pages", () => {
   for (const path of PAGES) {

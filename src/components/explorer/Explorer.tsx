@@ -22,7 +22,7 @@ import { motionConfig } from "@/config/motion";
 import { buildTree, nearestEnabled, type ResolvedNode } from "@/lib/build-tree";
 import { dieLocalRects, worldGeometry, type Rect } from "@/lib/layout";
 import { NODE_PATH, explorerHref, parentPath, segmentsToPath } from "@/lib/paths";
-import { DEFAULT_PRECISION, DEFAULT_SPARSITY, hasSparse, getPrecision, type Sparsity } from "@/lib/precision";
+import { DEFAULT_PRECISION, DEFAULT_SPARSITY, hasSparse, getPrecision, resolvePrecision, type Sparsity } from "@/lib/precision";
 import { renderWindow } from "@/lib/render-window";
 import { useExplorer } from "@/store/explorer";
 import { usePreferences } from "@/store/preferences";
@@ -96,7 +96,8 @@ export function Explorer({ variantId, routePath, renderPanel, bottomInset = 0 }:
 
   const activeGpu = usePreferences((s) => s.activeGpu);
   const setActiveGpu = usePreferences((s) => s.setActiveGpu);
-  const precision = usePreferences((s) => s.precision);
+  // The stored choice is kept (switching back to H100 restores FP8); products without it show the default.
+  const precision = resolvePrecision(tree.variant, usePreferences((s) => s.precision));
   const sparsity = usePreferences((s) => s.sparsity);
   const unit = useExplorer((s) => s.unit);
   const reducedMotion = useReducedMotion() ?? false;

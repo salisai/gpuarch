@@ -37,15 +37,19 @@ function derived(key: string, label: string, value: number | null, unit: Metric[
   return { key, label, value, unit, provenance: "derived", formula, sources, note };
 }
 
-/** Peak for one GPU at a precision/sparsity: datasheet (sparse / non-tensor) or derived (dense = sparse ÷ 2). */
+/**
+ * Peak for one GPU at a precision/sparsity. Printed figures win: `peak.<id>` is the dense (or
+ * non-tensor) value and `peak.<id>.sparse` the "with sparsity" value. When a product prints only
+ * the sparse figure (H100), dense is derived as sparse ÷ 2.
+ */
 export function gpuPeak(tree: ResolvedTree, precisionId: string, sparsity: Sparsity): Metric | null {
   const p = getPrecision(precisionId);
   if (!p) return null;
   const plain = totalMetric(tree, `peak.${p.id}`);
-  if (plain) return plain;
   const sparse = totalMetric(tree, `peak.${p.id}.sparse`);
+  if (sparsity === "sparse" && sparse) return { ...sparse, label: `${p.label} Tensor (sparse)` };
+  if (plain) return plain;
   if (!sparse) return null;
-  if (sparsity === "sparse") return { ...sparse, label: `${p.label} Tensor (sparse)` };
   return derived(
     `peak.${p.id}.dense`,
     `${p.label} Tensor (dense)`,
@@ -182,7 +186,7 @@ function gpuGroups(tree: ResolvedTree): MetricGroup[] {
     ] },
     { title: "Interconnect", metrics: pick(["bandwidth.nvlink", "bandwidth.pcie"]) },
     { title: "Power and clocks", metrics: pick(["power.tdp", "clock.boost"]) },
-    { title: "Engines", metrics: pick(["count.nvdec", "count.nvjpg", "count.mig"]) },
+    { title: "Engines", metrics: pick(["count.nvdec", "count.nvjpg", "count.ofa", "count.mig"]) },
   ];
   if (fp32?.value != null) {
     const perClk = tree.architecture.metrics.find((m) => m.key === "perclk.fp32");
@@ -203,7 +207,9 @@ function nodeGroups(tree: ResolvedTree): MetricGroup[] {
   const out: Metric[] = [];
   if (mem?.value) out.push(derived("node.hbm", "Total GPU memory", mem.value * g, "bytes", `${fmt(mem.value, "bytes")} × ${g} GPUs`, mem.sources));
   if (bw?.value) out.push(derived("node.bw", "Aggregate memory bandwidth", bw.value * g, "bytes_per_s", `${fmt(bw.value, "bytes_per_s")} × ${g} GPUs`, bw.sources));
-  if (nv?.value && tree.template.id === "hgx-8-nvswitch") {
+  // Only a switched fabric gives every GPU its full NVLink bandwidth at once.
+  const switched = tree.node.children.some((c) => c.kind === "nvswitch");
+  if (nv?.value && switched) {
     out.push(derived("node.nvlink", "Aggregate NVLink bandwidth", nv.value * g, "bytes_per_s", `${fmt(nv.value, "bytes_per_s")} × ${g} GPUs`, nv.sources));
   }
   const groups: MetricGroup[] = [
@@ -239,7 +245,7 @@ function memoryGroups(tree: ResolvedTree, node: ResolvedNode): MetricGroup[] {
     return [{ title: "L2 cache", metrics: [
       ...(l2 ? [l2] : []),
       derived("l2.partition", "This partition", l2?.value != null ? l2.value / 2 : null, "bytes", `${fmt(l2?.value ?? null, "bytes")} ÷ 2 partitions`, l2?.sources, l2?.value == null ? "Not stated in the NVIDIA sources we could verify." : undefined),
-      ...tree.die.metrics.filter((m) => m.key === "die.l2"),
+      ...tree.die.metrics.filter((m) => m.key === "die.l2" || m.key.startsWith("die.l2.")),
     ] }];
   }
   return [];
@@ -271,9 +277,7 @@ export function unitMetrics(tree: ResolvedTree, node: ResolvedNode, precisionId:
     case "sm": {
       groups.push({ title: "Inside one SM", metrics: node.metrics });
       groups.push({ title: "Per-clock rates (per SM)", metrics: tree.architecture.metrics });
-      notes.push(
-        "NVIDIA's Tensor Core peaks are quoted at a lower clock than the boost clock used for FP32, so GPU totals are never recomputed from per-clock rates. Every per-unit number here divides the datasheet total instead.",
-      );
+      notes.push(...(tree.architecture.smNotes ?? []));
       break;
     }
     case "hbm":
@@ -292,8 +296,9 @@ export function unitMetrics(tree: ResolvedTree, node: ResolvedNode, precisionId:
       break;
     }
     case "media": {
-      const m = totalMetric(tree, node.id === "nvjpg" ? "count.nvjpg" : "count.nvdec");
-      groups.push({ title: "Engines", metrics: m ? [m] : [] });
+      // Engine counts live in the variant totals as `count.<unit id>` (count.nvdec, count.nvjpg, count.ofa).
+      const m = totalMetric(tree, `count.${node.id}`);
+      groups.push({ title: "Engines", metrics: [...(m ? [m] : []), ...node.metrics] });
       break;
     }
     case "gigathread": {

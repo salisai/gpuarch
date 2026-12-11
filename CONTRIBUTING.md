@@ -32,6 +32,7 @@ src/
     architectures/
       _template/       copy this to add an architecture
       hopper/          architecture.ts, die-gh100.ts, variants/, units/*.mdx, glossary/*.mdx
+      ampere/          architecture.ts, die-ga100.ts, variants/, units/*.mdx, glossary/*.mdx
   lib/                 pure logic: build-tree, layout, metrics, format, paths, unit-style
   styles/
     theme.css          the ONLY file with color values

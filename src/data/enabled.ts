@@ -1,5 +1,5 @@
 /**
- * Deterministic, illustrative enabled-unit maps (DATA_H100 §4).
+ * Deterministic, illustrative enabled-unit maps, shared by every architecture.
  * Disabled units are always whole TPCs. The real fused-off SMs vary chip to chip.
  */
 

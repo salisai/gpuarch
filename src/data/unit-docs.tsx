@@ -2,6 +2,7 @@ import "server-only";
 
 import type { ReactNode } from "react";
 
+import { ampereUnitDocs } from "@/data/architectures/ampere/units";
 import { hopperUnitDocs } from "@/data/architectures/hopper/units";
 import { getSource } from "@/data/sources";
 import type { UnitDocModule } from "@/data/unit-docs-types";
@@ -9,6 +10,7 @@ import type { UnitDocModule } from "@/data/unit-docs-types";
 /** Unit text per architecture. Register a new architecture's `units/index.ts` here. */
 const unitDocsByArchitecture: Record<string, Record<string, UnitDocModule>> = {
   hopper: hopperUnitDocs,
+  ampere: ampereUnitDocs,
 };
 
 export interface UnitDoc {

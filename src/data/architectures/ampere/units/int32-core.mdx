@@ -1,0 +1,6 @@
+export const summary =
+  "INT32 cores execute integer instructions: address arithmetic, indexing, loop counters and bit manipulation.";
+
+export const sources = ["ampere-in-depth"];
+
+Every load needs an address, and many kernels spend a surprising number of instructions computing them. A100 keeps separate INT32 and FP32 cores, so address math can run at the same time as floating-point work.

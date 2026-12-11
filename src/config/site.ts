@@ -5,7 +5,7 @@ export const siteConfig = {
   wordmark: "GPU/ATLAS",
   tagline: "Zoom from a rack of 8 GPUs down to a single Tensor Core, with real numbers at every level.",
   description:
-    "An open-source, interactive, zoomable explainer of GPU architectures. Explore NVIDIA Hopper (H100 SXM5, PCIe and NVL) from the 8-GPU node down to a single Tensor Core, with cited metrics at every level.",
+    "An open-source, interactive, zoomable explainer of GPU architectures. Explore NVIDIA Hopper (H100 SXM5, PCIe and NVL) and Ampere (A100 SXM4 80GB) from the 8-GPU node down to a single Tensor Core, with cited metrics at every level.",
   /** Deployment URL. Set NEXT_PUBLIC_SITE_URL in production. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gpu-atlas.vercel.app").replace(/\/$/, ""),
   repo: {
@@ -15,7 +15,7 @@ export const siteConfig = {
   },
   license: "MIT",
   disclaimer:
-    "Independent educational project. Not affiliated with or endorsed by NVIDIA. NVIDIA, Hopper and H100 are trademarks of NVIDIA Corporation.",
+    "Independent educational project. Not affiliated with or endorsed by NVIDIA. NVIDIA, Hopper, H100, Ampere and A100 are trademarks of NVIDIA Corporation.",
   /** Default explorer entry point. */
   defaultVariant: "h100-sxm",
 } as const;

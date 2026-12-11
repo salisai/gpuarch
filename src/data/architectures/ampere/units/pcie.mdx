@@ -1,0 +1,6 @@
+export const summary =
+  "The PCIe Gen4 x16 interface connects the GPU to the host CPU, and through the host to network cards, storage and other GPUs.";
+
+export const sources = ["ampere-whitepaper", "a100-datasheet"];
+
+Data loading and host-to-device copies cross PCIe. At 64 GB/s it is about a tenth of NVLink, so frameworks keep GPU-to-GPU traffic on NVLink and overlap host copies with compute. A100 also supports SR-IOV for virtualized hosts.
